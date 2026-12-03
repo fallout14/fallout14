@@ -1,5 +1,7 @@
 <!-- #Misfits Add - Graffiti spray can selection window XAML layout. -->
 <DefaultWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.GraffitiSprayCan.UI.GraffitiSprayCanWindow"
                MinSize="320 420"
                SetSize="320 480"
                Title="{Loc 'graffiti-spray-can-window-title'}">

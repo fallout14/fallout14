@@ -1,6 +1,8 @@
 <!-- #Misfits Add - A single row in the global role ban list; includes Player and Role columns -->
 <BoxContainer
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.BanListAll.RoleBans.MisfitsRoleBanListAllLine"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     Orientation="Horizontal"
     HorizontalExpand="True"

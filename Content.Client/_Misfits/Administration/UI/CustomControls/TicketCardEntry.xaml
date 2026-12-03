@@ -2,6 +2,8 @@
      Replaces flat PlayerListEntry with a multi-row card showing
      username, ticket pill, charname, status dot, icons, and preview. -->
 <PanelContainer xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.CustomControls.TicketCardEntry"
                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 HorizontalExpand="True"
                 MinHeight="58">

@@ -1,6 +1,8 @@
 <!-- Focused quick-reply window for bwoinking a specific player from the info panel -->
 <ui:FancyWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.QuickBwoinkWindow"
     xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
     Title="Admin Help"
     MinSize="420 300"

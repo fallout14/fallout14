@@ -1,5 +1,7 @@
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.TicketAuditLogWindow"
     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     Title="{Loc 'ticket-audit-log-window-title'}"
     MinWidth="1000"

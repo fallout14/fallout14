@@ -2,6 +2,8 @@
      a summary row, one notice line, and tabs for "Wars" (see, join, ceasefire), "Declare War" and "My requests" (wars you are in).
      /warjoin opens this same window on the Wars tab. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionWar.UI.FactionWarWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-war-window-title'}"
                       MinSize="560 460"

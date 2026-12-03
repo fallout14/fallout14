@@ -3,6 +3,8 @@
      online member. Objective display uses the same colour language as the C character menu. -->
 <Control
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.Tabs.LoreMasterTab"
     Margin="4"
     MinSize="50 50">
     <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalExpand="True">

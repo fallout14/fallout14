@@ -3,6 +3,8 @@
      Extreme severity rows get a faint red background via code-behind.
      Clicking a row reveals an expandable detail panel with full entity IDs. -->
 <PanelContainer xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.Logs.AdminLogRow"
                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 HorizontalExpand="True"
                 MinHeight="24">

@@ -1,5 +1,7 @@
 <!-- #Misfits Change - Wasteland Map Viewer Window -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.WastelandMap.WastelandMapWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:viewport="clr-namespace:Content.Client.Viewport"
                       Title="Map"

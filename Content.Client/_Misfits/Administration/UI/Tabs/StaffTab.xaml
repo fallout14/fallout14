@@ -1,6 +1,8 @@
 <!-- #Misfits Change - Staff Panel tab: quick action buttons + Audit Log + Activity Log + Banlist (Round Ticket Stats removed — redundant with Audit Log) -->
 <Control
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.Tabs.StaffTab"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     Margin="4"
     MinSize="50 50">

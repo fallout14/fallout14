@@ -1,6 +1,8 @@
 <!-- #Misfits Refactor - Side review, laid out like the faction roster: one row per fighter,
      a Remove toggle on each, and a single confirm button at the bottom right. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionWar.UI.WarSideReviewWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-war-review-title'}"
                       MinSize="460 360"

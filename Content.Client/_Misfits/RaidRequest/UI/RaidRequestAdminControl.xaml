@@ -2,6 +2,8 @@
      Two-pane layout: left = round history list (color-coded by status),
      right = details + admin comment box + Approve/Deny buttons. -->
 <Control xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.RaidRequest.UI.RaidRequestAdminControl"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
 
     <PanelContainer>

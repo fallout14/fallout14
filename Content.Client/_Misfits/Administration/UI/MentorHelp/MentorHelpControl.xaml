@@ -6,6 +6,8 @@
      MentorHeader uses dark green (#0f3a1a) to distinguish from admin red. -->
 <Control
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.MentorHelp.MentorHelpControl"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
 

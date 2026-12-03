@@ -1,6 +1,8 @@
 <!-- #Misfits Add - Header row for global ban list; adds a Player column -->
 <ContainerButton
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.BanListAll.Bans.MisfitsBanListAllHeader"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls">
     <PanelContainer Name="BackgroundPanel" Access="Public">
         <BoxContainer

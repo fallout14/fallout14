@@ -1,6 +1,8 @@
 <!-- #Misfits Change - Currency wallet button embedded in status bar -->
 <widgets:CurrencyWalletGui
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Currency.Widgets.CurrencyWalletGui"
     xmlns:widgets="clr-namespace:Content.Client._Misfits.Currency.Widgets">
     <TextureButton
         Name="WalletButton"

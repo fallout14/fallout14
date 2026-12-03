@@ -1,6 +1,8 @@
 <!-- #Misfits Add - Scrollable ban list control for global ban list -->
 <bans:MisfitsBanListAllControl
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.BanListAll.Bans.MisfitsBanListAllControl"
     xmlns:bans="clr-namespace:Content.Client._Misfits.Administration.UI.BanListAll.Bans">
     <PanelContainer StyleClasses="BackgroundDark">
         <ScrollContainer>

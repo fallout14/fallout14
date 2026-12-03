@@ -1,4 +1,6 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.TreeOfLife.TreeOfLifeRitesWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc tree-of-life-rites-title}"
                       Resizable="True"

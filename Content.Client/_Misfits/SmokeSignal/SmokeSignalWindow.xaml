@@ -1,5 +1,7 @@
 <!-- // #Misfits Add — Smoke Signal text input window. Simple single-line input with a send/cancel pair. -->
 <DefaultWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.SmokeSignal.SmokeSignalWindow"
                Title="{Loc smoke-signal-window-title}"
                MinWidth="480"
                MinHeight="130"

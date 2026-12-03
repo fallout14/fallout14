@@ -1,5 +1,7 @@
 <!-- #Misfits Refactor - War invitation, laid out like the faction recruit offer dialog. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionWar.UI.WarInviteWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-war-invite-title'}"
                       MinSize="440 220"

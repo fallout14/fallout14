@@ -1,6 +1,8 @@
 <!-- #Misfits Add — Standalone ticket log window opened from the Staff tab -->
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.TicketLogWindow"
     SetSize="900 450"
     Title="{Loc misfits-ticket-log-window-title}">
     <BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="4">

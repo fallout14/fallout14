@@ -1,6 +1,8 @@
 <!-- #Cythisiax Add - Wendover Free Market Exchange -->
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Trade.Market.MarketWindow"
     SetSize="1120 700"
     MinSize="960 600"
     Title="{Loc 'market-window-title'}">

@@ -1,6 +1,8 @@
 <!-- // #Misfits Add — Spirit Board ghost response window.
      Grid of YES/NO/MAYBE/GOODBYE buttons plus full alphabet. -->
 <DefaultWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.SpiritBoard.SpiritBoardResponseWindow"
                Title="{Loc spirit-board-window-title}"
                MinWidth="280"
                MinHeight="320"

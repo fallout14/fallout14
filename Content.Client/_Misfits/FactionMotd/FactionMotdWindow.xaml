@@ -1,6 +1,8 @@
 <!-- #Cythisiax Added - Faction MOTD: message-of-the-day window, laid out like the faction roster / recruit offer.
      Members get the "Message" tab only; faction leadership also gets the "Edit" tab. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionMotd.FactionMotdWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-motd-window-title'}"
                       MinSize="480 340"

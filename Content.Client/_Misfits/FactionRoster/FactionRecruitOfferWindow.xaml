@@ -1,5 +1,7 @@
 <!-- #Cythisiax Added - Faction roster: recruitment consent dialog. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionRoster.FactionRecruitOfferWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-recruit-offer-title'}"
                       MinSize="460 260"

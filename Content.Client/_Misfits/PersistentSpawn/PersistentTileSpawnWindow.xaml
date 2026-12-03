@@ -3,6 +3,8 @@
      panel are saved to JSON and re-placed automatically on round restart. -->
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.PersistentSpawn.PersistentTileSpawnWindow"
     Title="{Loc misfits-persistent-tile-spawn-window-title}"
     SetSize="350 350"
     MinSize="300 200">

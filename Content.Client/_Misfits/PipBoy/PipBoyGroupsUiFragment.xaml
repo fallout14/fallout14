@@ -1,6 +1,8 @@
 <!-- #Misfits Add - PipBoy Groups program UI (split from PipBoy Hub). -->
 <pipboy:PipBoyGroupsUiFragment
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.PipBoy.PipBoyGroupsUiFragment"
     xmlns:pipboy="clr-namespace:Content.Client._Misfits.PipBoy"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     Orientation="Vertical"

@@ -4,6 +4,8 @@
      re-applied automatically on round restart. -->
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.PersistentSpawn.PersistentDecalSpawnWindow"
     Title="{Loc misfits-persistent-decal-spawn-window-title}"
     MinSize="250 550"
     SetSize="250 600">

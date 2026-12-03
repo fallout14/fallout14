@@ -1,5 +1,7 @@
 <!-- #Cythisiax Added - Faction roster: the faction roster, recruitment and oath window. -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.FactionRoster.FactionRosterWindow"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'faction-roster-window-title'}"
                       MinSize="760 480"

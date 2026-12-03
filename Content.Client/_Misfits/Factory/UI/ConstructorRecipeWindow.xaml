@@ -2,6 +2,8 @@
 <!-- Adapted from Goob Station / Trauma Station -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Factory.UI.ConstructorRecipeWindow"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     Title="{Loc constructor-window-title}" MinSize="300 400" SetSize="300 400">
     <BoxContainer Orientation="Vertical" Margin="4">

@@ -1,0 +1,25 @@
+name: Fork Path Validator
+
+on:
+  push:
+    branches: [ staging, trying ]
+  merge_group:
+  pull_request:
+
+jobs:
+  validate_fork_paths:
+    name: Validate fork file locations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3.6.0
+      - name: Reject files under the old fork folders
+        run: |
+          old='^(Content\.(Server|Shared|Client)/(.*/)?_Misfits/|Content\.IntegrationTests/Tests/_Misfits/|Content\.Tests/(Server/_Misfits|Shared/Misfits)/|Resources/(.*/)?_Misfits/)'
+          # Nested _Misfits folders in _Nuclear14 prototypes and plain documentation stay where they are.
+          exempt='^Resources/Prototypes/_Nuclear14/|\.(md|txt)$'
+          found=$(git -c core.quotepath=off ls-files | grep -E "$old" | grep -vE "$exempt" || true)
+          if [ -n "$found" ]; then
+            echo "::error::Fork files belong under Content.FT14/ (see CONVENTIONS.md). Move these:"
+            echo "$found"
+            exit 1
+          fi

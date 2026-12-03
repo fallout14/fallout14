@@ -1,6 +1,8 @@
 <!-- #Misfits Add — Audit log window: shows all current-round tickets with filtering, per-ticket stats, and chat access -->
 <DefaultWindow
     xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.AuditLogWindow"
     SetSize="1020 560"
     Title="{Loc misfits-audit-log-window-title}">
     <BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="4">

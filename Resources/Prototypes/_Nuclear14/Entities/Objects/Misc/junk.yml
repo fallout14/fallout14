@@ -247,15 +247,15 @@
   description: An old wooden crutch.
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Weapons/Melee/junkcrutch.rsi
+    sprite: _FT14/Objects/Weapons/Melee/junkcrutch.rsi
     state: icon
   - type: Item
     size: Normal #a shovel is "normal" size so oki
     shape:
     - 0,0,1,2
-    sprite: _Misfits/Objects/Weapons/Melee/junkcrutch.rsi
+    sprite: _FT14/Objects/Weapons/Melee/junkcrutch.rsi
   - type: Clothing
-    sprite: _Misfits/Objects/Weapons/Melee/junkcrutch.rsi
+    sprite: _FT14/Objects/Weapons/Melee/junkcrutch.rsi
     quickEquip: false
     slots:
     - Back

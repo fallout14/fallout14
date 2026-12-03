@@ -1,4 +1,4 @@
-// #Misfits Change: System moved to Content.Server/_Misfits/Clothing/LegionSlaveCollarSystem.cs
+// #Misfits Change: System moved to Content.FT14/Server/_FT14/Clothing/LegionSlaveCollarSystem.cs
 // so it can access ChatSystem for emote broadcasting. Only the component stays in Shared.
 // Keeping this file to preserve history — do not delete.
 /*

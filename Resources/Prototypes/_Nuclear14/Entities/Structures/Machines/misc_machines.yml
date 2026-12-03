@@ -38,7 +38,7 @@
   #   - Any Pip-Boy with a BOS holotag inserted (MisfitsWastelandMapCartridge via WastelandMapCartridgeSystem)
   # If adding new BOS map consumers, set tacticalFeed: Brotherhood on their WastelandMap component.
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Tactical Map - Wendover
     # #Misfits Fix - Use the corrected Wendover AABB so faction blips align with the rendered map image.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -96,7 +96,7 @@
   # All NCR dogtags inherit IdCardNCR from N14IDNCRDogtag, so every NCR
   # member appears as a blip on the feed regardless of who opens it.
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: NCR Tactical Map - Wendover
     # #Misfits Fix - Use the corrected Wendover AABB so NCR blips align with the rendered map image.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture

@@ -167,9 +167,9 @@
   description: The hood of an Acolyte's cloak.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/CaesarLegion/acolytehood.rsi
+    sprite: _FT14/Clothing/CaesarLegion/acolytehood.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/CaesarLegion/acolytehood.rsi
+    sprite: _FT14/Clothing/CaesarLegion/acolytehood.rsi
   - type: HideLayerClothing
     slots:
     - Hair

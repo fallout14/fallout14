@@ -1,5 +1,5 @@
 // #Misfits Change Add: Rain puddle spawning configuration fields for WeatherPrototype.
-// These fields are read by RainPuddleSystem (Content.Server/_Misfits/Weather/) to control
+// These fields are read by RainPuddleSystem (Content.FT14/Server/_FT14/Weather/) to control
 // how—and whether—a given weather prototype deposits water puddles on open outdoor tiles.
 using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Prototypes;

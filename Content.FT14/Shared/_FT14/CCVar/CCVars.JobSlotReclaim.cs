@@ -5,7 +5,7 @@ namespace Content.Shared._Misfits.CCVar;
 
 /// <summary>
 /// CVars for the Misfits job-slot reclaim + same-round respawn lock system.
-/// See <c>Content.Server/_Misfits/JobSlotReclaim/MisfitsJobSlotReclaimSystem.cs</c>.
+/// See <c>Content.FT14/Server/_FT14/JobSlotReclaim/MisfitsJobSlotReclaimSystem.cs</c>.
 /// </summary>
 [CVarDefs]
 public sealed class JobSlotReclaimCVars : CVars

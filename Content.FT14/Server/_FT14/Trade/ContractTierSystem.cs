@@ -14,7 +14,7 @@ public sealed partial class ContractTierSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
 
     // Badge entity prototype IDs awarded when each tier is first unlocked.
-    // Defined in Resources/Prototypes/_Misfits/Trade/ContractBadges.yml.
+    // Defined in Content.FT14/Resources/Prototypes/_FT14/Trade/ContractBadges.yml.
     private static readonly Dictionary<string, string> TierBadgeProtos = new()
     {
         { "Road Kill", "N14ContractBadgeRoadKill" },

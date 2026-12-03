@@ -35,7 +35,7 @@ public sealed class MisfitsDiscordLinkManager
     [Dependency] private readonly ISupporterManager _supporters = default!;
     [Dependency] private readonly IResourceManager _res = default!;
 
-    private static readonly ResPath SupporterRoleMappingsPath = new("/_Misfits/Supporter/discord_role_mappings.json");
+    private static readonly ResPath SupporterRoleMappingsPath = new("/_FT14/Supporter/discord_role_mappings.json");
     private readonly HttpClient _http = new();
     private ISawmill _sawmill = default!;
     private string _apiUrl = string.Empty;

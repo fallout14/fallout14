@@ -29,7 +29,7 @@ public sealed partial class GallowsComponent : Component
     public bool Hanging;
 
     [DataField]
-    public SoundSpecifier IdleSound = new SoundPathSpecifier("/Audio/_Misfits/Effects/noose_idle.ogg");
+    public SoundSpecifier IdleSound = new SoundPathSpecifier("/Audio/_FT14/Effects/noose_idle.ogg");
 
     [DataField]
     public List<string> StruggleEmotes = new()

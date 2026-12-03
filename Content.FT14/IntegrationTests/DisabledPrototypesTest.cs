@@ -19,8 +19,8 @@ public sealed class DisabledPrototypesTest
         {
             var resources = pair.Server.ResolveDependency<IResourceManager>();
             var prototypes = pair.Server.ResolveDependency<IPrototypeManager>();
-            var recipes = new ResPath("/Prototypes/_Misfits/Recipes/Lathes/blueprint_recipes_enclave_ordnance_t4.yml");
-            var blueprint = new ResPath("/Prototypes/_Misfits/Entities/Objects/Blueprints/enclave_ordnance_t4_blueprint.yml");
+            var recipes = new ResPath("/Prototypes/_FT14/Recipes/Lathes/blueprint_recipes_enclave_ordnance_t4.yml");
+            var blueprint = new ResPath("/Prototypes/_FT14/Entities/Objects/Blueprints/enclave_ordnance_t4_blueprint.yml");
 
             Assert.Multiple(() =>
             {

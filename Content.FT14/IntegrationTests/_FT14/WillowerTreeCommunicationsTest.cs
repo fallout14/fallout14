@@ -60,7 +60,7 @@ public sealed class WillowerTreeCommunicationsTest
             var component = new WastelandMapComponent
             {
                 TacticalFeed = WastelandMapTacticalFeedKind.Tribe,
-                MapTexturePath = new ResPath("_Misfits/Maps/wendover_map.png"),
+                MapTexturePath = new ResPath("_FT14/Maps/wendover_map.png"),
                 WorldBounds = new Box2(-10f, -10f, 10f, 10f),
                 ActivatorJobs = ["TribalShaman", "TribalElder"],
             };

@@ -108,9 +108,9 @@
   - type: FlashImmunity
   - type: EyeProtection
   - type: Sprite
-    sprite: _Misfits/Clothing/Mask/ncr_commissarmask.rsi
+    sprite: _FT14/Clothing/Mask/ncr_commissarmask.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Mask/ncr_commissarmask.rsi
+    sprite: _FT14/Clothing/Mask/ncr_commissarmask.rsi
   - type: Armor
     modifiers:
       coefficients:

@@ -18,7 +18,7 @@ public sealed partial class SuicideVestComponent : Component
     public float MinDelay = 4f;
 
     [DataField]
-    public SoundSpecifier? DetonateSound = new SoundPathSpecifier("/Audio/_Misfits/IED/detonate.ogg");
+    public SoundSpecifier? DetonateSound = new SoundPathSpecifier("/Audio/_FT14/IED/detonate.ogg");
 
     [DataField]
     public EntProtoId DetonateAction = "MisfitsActionSuicideVestDetonate";

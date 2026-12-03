@@ -52,8 +52,8 @@ public static class RmcIgnoredComponents
         "AutoAssignHive",
         "Barbed",
         "BarbedWire",
-        // "Barricade", // #Misfits Change - implemented in Content.Shared/_Misfits/Entrenching/BarricadeComponent.cs
-        // "BarricadeSandbag", // #Misfits Change - implemented in Content.Shared/_Misfits/Entrenching/BarricadeSandbagComponent.cs
+        // "Barricade", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Entrenching/BarricadeComponent.cs
+        // "BarricadeSandbag", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Entrenching/BarricadeSandbagComponent.cs
         "BlockEntityStorage",
         "BlockExamine",
         "BlockIdExamine",
@@ -113,8 +113,8 @@ public static class RmcIgnoredComponents
         "CMVocalizeTrigger",
         "CPRDummy",
         "CameraSignalGranter",
-        // "Campfire", // #Misfits Change - implemented in Content.Shared/_Misfits/Campfire/CampfireComponent.cs
-        // "CampfireFuel", // #Misfits Change - implemented in Content.Shared/_Misfits/Campfire/CampfireFuelComponent.cs
+        // "Campfire", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Campfire/CampfireComponent.cs
+        // "CampfireFuel", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Campfire/CampfireFuelComponent.cs
         "CanBeFirePatted",
         "CanBeSupplyDropped",
         "CanBuildThickFromConstructNode",
@@ -207,9 +207,9 @@ public static class RmcIgnoredComponents
         "EggPlantingDistance",
         "EmitSoundOnAction",
         "EmoteCooldown",
-        // "EmptySandbag", // #Misfits Change - implemented in Content.Shared/_Misfits/Entrenching/EmptySandbagComponent.cs
+        // "EmptySandbag", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Entrenching/EmptySandbagComponent.cs
         "EntityStorageCloseOnMapInit",
-        // "EntrenchingTool", // #Misfits Change - implemented in Content.Shared/_Misfits/Entrenching/EntrenchingToolComponent.cs
+        // "EntrenchingTool", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Entrenching/EntrenchingToolComponent.cs
         "EvacuationComputer",
         "EvacuationDoor",
         "EvacuationPump",
@@ -228,7 +228,7 @@ public static class RmcIgnoredComponents
         "FlareSignal",
         "Fog",
         "ForTheHive",
-        // "FullSandbag", // #Misfits Change - implemented in Content.Shared/_Misfits/Entrenching/FullSandbagComponent.cs
+        // "FullSandbag", // #Misfits Change - implemented in Content.FT14/Shared/_FT14/Entrenching/FullSandbagComponent.cs
         "GhillieSuit",
         "GiveHands",
         "GrantAreaInfo",

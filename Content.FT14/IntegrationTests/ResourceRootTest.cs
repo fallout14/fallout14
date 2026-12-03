@@ -14,7 +14,7 @@ namespace Content.IntegrationTests.Tests._FT14;
 public sealed class ResourceRootTest
 {
     // One file of each kind that lives only in the fork resource root.
-    private static readonly ResPath Texture = new("/Textures/_Misfits/Actions/mutations.rsi/meta.json");
+    private static readonly ResPath Texture = new("/Textures/_FT14/Actions/mutations.rsi/meta.json");
     private static readonly ProtoId<OrePrototype> Prototype = "WildKokoa";
     private const string LocaleKey = "accent-british-prefix-1";
 

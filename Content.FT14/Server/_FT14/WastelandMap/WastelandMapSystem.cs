@@ -264,7 +264,7 @@ public sealed class WastelandMapSystem : EntitySystem
         }
 
         // Priority 4: compute from grids
-        var fallbackTex = comp.MapTexturePath ?? new ResPath("_Misfits/Maps/wendover_map.png");
+        var fallbackTex = comp.MapTexturePath ?? new ResPath("_FT14/Maps/wendover_map.png");
         var fallbackBounds = comp.WorldBounds != default ? comp.WorldBounds : ComputeMapBounds(mapId);
         return (fallbackTex, fallbackBounds);
     }

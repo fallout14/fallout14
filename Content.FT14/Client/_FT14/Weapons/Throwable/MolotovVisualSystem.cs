@@ -10,7 +10,7 @@ namespace Content.Client._Misfits.Weapons.Throwable;
 /// </summary>
 public sealed class MolotovVisualSystem : EntitySystem
 {
-    private static readonly ResPath Rsi = new("_Misfits/Objects/Weapons/Throwable/molotov_wick.rsi");
+    private static readonly ResPath Rsi = new("_FT14/Objects/Weapons/Throwable/molotov_wick.rsi");
     private static readonly SpriteSpecifier.Rsi UnlitWick = new(Rsi, "wick");
     private static readonly SpriteSpecifier.Rsi BurningWick = new(Rsi, "wick-burning");
 

@@ -46,13 +46,13 @@ public sealed partial class MolotovComponent : Component
     [DataField] public int MaximumSpreadRange = 2;
 
     /// <summary>Impact sound played when the bottle breaks and releases its contents.</summary>
-    [DataField] public SoundSpecifier BreakSound = new SoundPathSpecifier("/Audio/_Misfits/Effects/molotov.ogg");
+    [DataField] public SoundSpecifier BreakSound = new SoundPathSpecifier("/Audio/_FT14/Effects/molotov.ogg");
 
     /// <summary>Ordinary glass break used when the wick was never ignited.</summary>
     [DataField] public SoundSpecifier UnlitBreakSound = new SoundCollectionSpecifier("GlassBreak");
 
     /// <summary>Sound played when the wick is successfully ignited.</summary>
-    [DataField] public SoundSpecifier IgniteSound = new SoundPathSpecifier("/Audio/_Misfits/Effects/molotov_light.ogg");
+    [DataField] public SoundSpecifier IgniteSound = new SoundPathSpecifier("/Audio/_FT14/Effects/molotov_light.ogg");
 
     /// <summary>Replicated so clients can switch the wick to its burning animation.</summary>
     [DataField, AutoNetworkedField] public bool Ignited;

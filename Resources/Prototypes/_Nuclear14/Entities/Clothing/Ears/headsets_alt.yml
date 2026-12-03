@@ -74,9 +74,9 @@
   - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
     keysUnlocked: false
   - type: Sprite
-    sprite: _Misfits/Clothing/Ears/Headsets/vault.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/vault.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Ears/Headsets/vault.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/vault.rsi
 
 - type: entity
   parent: N14ClothingHeadsetAlt
@@ -201,9 +201,9 @@
   - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
     keysUnlocked: false
   - type: Sprite
-    sprite: _Misfits/Clothing/Ears/Headsets/enclave_headset.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/enclave_headset.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Ears/Headsets/enclave_headset.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/enclave_headset.rsi
 
 - type: entity
   parent: N14ClothingHeadsetAlt
@@ -219,9 +219,9 @@
   - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
     keysUnlocked: false
   - type: Sprite
-    sprite: _Misfits/Clothing/Ears/Headsets/ncr.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/ncr.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Ears/Headsets/ncr.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/ncr.rsi
 
 - type: entity
   parent: N14ClothingHeadsetNCR
@@ -308,9 +308,9 @@
   - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
     keysUnlocked: false
   - type: Sprite
-    sprite: _Misfits/Clothing/Ears/Headsets/legion.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/legion.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Ears/Headsets/legion.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/legion.rsi
 
 # #Misfits Add — Followers of the Apocalypse headset; grants both faction and wasteland channels
 - type: entity
@@ -330,7 +330,7 @@
   - type: EncryptionKeyHolder # #Cythisiax Changed - keys locked in again, like before the UR keys
     keysUnlocked: false
   - type: Sprite
-    sprite: _Misfits/Clothing/Ears/Headsets/followerslight.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/followerslight.rsi
     layers:
     - state: icon
     - state: light-icon
@@ -338,5 +338,5 @@
       visible: false
       map: [ "light" ]
   - type: Clothing
-    sprite: _Misfits/Clothing/Ears/Headsets/followerslight.rsi
+    sprite: _FT14/Clothing/Ears/Headsets/followerslight.rsi
     equippedPrefix: off

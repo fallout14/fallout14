@@ -1,7 +1,7 @@
 // #Misfits Add - Talent tree perk marker components.
 // One tiny marker component per talent-tree perk, grouped in a single file to avoid a
 // file-per-perk. Each is granted on spawn by the matching trait in
-// Resources/Prototypes/_Misfits/Traits/talents.yml via the existing TraitAddComponent
+// Content.FT14/Resources/Prototypes/_FT14/Traits/talents.yml via the existing TraitAddComponent
 // function (same pattern as RidingPerkComponent). Gameplay systems check
 // HasComp<TraitXComponent>() to apply each perk's effect. Networked so client-side
 // systems (e.g. gun spread prediction) see the markers too.

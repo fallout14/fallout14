@@ -24,7 +24,7 @@ public sealed partial class ModifyFeralization : EntityEffect
     
     protected override string? ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
-        // _Misfits/ghoulify.ftl
+        // _FT14/ghoulify.ftl
         return Loc.GetString(
             "reagent-effect-guidebook-modify-feralization",
             ("chance", Probability), ("delta", Delta), ("threshold", MinimumThreshold));

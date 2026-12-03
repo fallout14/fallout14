@@ -72,15 +72,15 @@ public sealed partial class VertibirdComponent : Component
     public int StartupEmoteIndex;
 
     [DataField]
-    public SoundSpecifier? StartupSound = new SoundPathSpecifier("/Audio/_Misfits/N14/Vehicles/vertibird_start.ogg",
+    public SoundSpecifier? StartupSound = new SoundPathSpecifier("/Audio/_FT14/N14/Vehicles/vertibird_start.ogg",
         AudioParams.Default.WithVolume(-1f).WithMaxDistance(18f));
 
     [DataField]
-    public SoundSpecifier? FlightLoopSound = new SoundPathSpecifier("/Audio/_Misfits/N14/Vehicles/vertibird_loop.ogg",
+    public SoundSpecifier? FlightLoopSound = new SoundPathSpecifier("/Audio/_FT14/N14/Vehicles/vertibird_loop.ogg",
         AudioParams.Default.WithLoop(true).WithVolume(-2f).WithMaxDistance(18f));
 
     [DataField]
-    public SoundSpecifier? LandingSound = new SoundPathSpecifier("/Audio/_Misfits/N14/Vehicles/vertibird_stop.ogg",
+    public SoundSpecifier? LandingSound = new SoundPathSpecifier("/Audio/_FT14/N14/Vehicles/vertibird_stop.ogg",
         AudioParams.Default.WithVolume(-1f).WithMaxDistance(18f));
 
     public EntityUid? StartupSoundStream;

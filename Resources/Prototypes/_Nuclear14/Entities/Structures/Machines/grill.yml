@@ -54,13 +54,13 @@
     minInterval: 20
     maxInterval: 45
     sound:
-      path: /Audio/_Misfits/Machines/steam_long.ogg
+      path: /Audio/_FT14/Machines/steam_long.ogg
       params:
         volume: -8
         maxDistance: 5
   - type: GrillHeaterSound
     startSound:
-      path: /Audio/_Misfits/Machines/grill.ogg
+      path: /Audio/_FT14/Machines/grill.ogg
 
 - type: entity
   id: N14CookingStoveWide
@@ -106,13 +106,13 @@
     minInterval: 20
     maxInterval: 45
     sound:
-      path: /Audio/_Misfits/Machines/steam_long.ogg
+      path: /Audio/_FT14/Machines/steam_long.ogg
       params:
         volume: -8
         maxDistance: 5
   - type: GrillHeaterSound
     startSound:
-      path: /Audio/_Misfits/Machines/grill.ogg
+      path: /Audio/_FT14/Machines/grill.ogg
   - type: ItemPlacer
     maxEntities: 4 # big grill, many steaks
     whitelist:

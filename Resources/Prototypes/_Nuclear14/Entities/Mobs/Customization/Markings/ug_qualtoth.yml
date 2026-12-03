@@ -14,7 +14,7 @@
   hidden: true
   renderOverClothing: true
   sprites:
-  - sprite: _Misfits/Mobs/Customization/ug_qualtoth_mutations.rsi
+  - sprite: _FT14/Mobs/Customization/ug_qualtoth_mutations.rsi
     state: stage_one
 
 - type: marking
@@ -24,7 +24,7 @@
   hidden: true
   renderOverClothing: true
   sprites:
-  - sprite: _Misfits/Mobs/Customization/ug_qualtoth_mutations.rsi
+  - sprite: _FT14/Mobs/Customization/ug_qualtoth_mutations.rsi
     state: stage_two
 
 - type: marking
@@ -34,5 +34,5 @@
   hidden: true
   renderOverClothing: true
   sprites:
-  - sprite: _Misfits/Mobs/Customization/ug_qualtoth_mutations.rsi
+  - sprite: _FT14/Mobs/Customization/ug_qualtoth_mutations.rsi
     state: stage_three

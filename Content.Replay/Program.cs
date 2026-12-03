@@ -15,8 +15,10 @@ internal static class Program
             DefaultWindowTitle = "SS14 Replay",
             UserDataDirectoryName = "Space Station 14",
             ConfigFileName = "replay.toml",
-            // FT14: second resource root
+#if !FULL_RELEASE
+            // FT14: second resource root in development builds; packaged builds merge it into Resources
             MountOptions = new MountOptions(new(), new() { "../../Content.FT14/Resources" })
+#endif
         });
     }
 }

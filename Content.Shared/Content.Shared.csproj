@@ -17,8 +17,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Content.Shared.Database\Content.Shared.Database.csproj" />
   </ItemGroup>
+  <!-- FT14: compile the fork shared tree (Content.FT14/Shared) into this assembly. -->
   <ItemGroup>
-    <Folder Include="_Misfits\Ghoul\" />
+    <Compile Include="..\Content.FT14\Shared\**\*.cs" LinkBase="Content.FT14" />
   </ItemGroup>
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
   <Import Project="..\RobustToolbox\MSBuild\Robust.CompNetworkGenerator.targets" />

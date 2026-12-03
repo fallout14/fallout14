@@ -21,5 +21,9 @@
     <ProjectReference Include="..\Content.Server\Content.Server.csproj" />
     <ProjectReference Include="..\Content.Shared\Content.Shared.csproj" />
   </ItemGroup>
+  <!-- FT14: compile the fork unit tests (Content.FT14/Tests) into this assembly. -->
+  <ItemGroup>
+    <Compile Include="..\Content.FT14\Tests\**\*.cs" LinkBase="Content.FT14" />
+  </ItemGroup>
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
 </Project>

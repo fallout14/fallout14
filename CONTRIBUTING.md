@@ -50,7 +50,8 @@ what:
 
 - **New files and new prototypes go in `Content.FT14/`.** Never create files in inherited
   zones; modifying an existing inherited file in place is acceptable when the change stays
-  limited.
+  limited. Maps are the exception: they stay in `Resources/Maps/Misfits/` and
+  `Resources/Prototypes/Maps/Misfits/`.
 - Prefer extension over modification (events and new systems over edits to inherited
   files, partial classes over inline blocks).
 - If your branch predates the move to `Content.FT14/`, move any files it adds under the old

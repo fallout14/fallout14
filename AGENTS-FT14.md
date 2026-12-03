@@ -67,7 +67,8 @@ Place new code, prototypes, and assets in `Content.FT14/`, the only
 fork-owned zone. Use `FT14`/`ft14-` identifiers for new work. Follow
 existing feature lineage and avoid unrelated moves between fork and
 inherited areas. A CI check rejects files under the old `_Misfits`
-locations.
+locations. Fork maps are the exception: they stay in
+`Resources/Maps/Misfits/` and `Resources/Prototypes/Maps/Misfits/`.
 
 Prefer events, partials, and supported overrides for inherited behavior.
 Keep unavoidable edits to inherited files small. `GameTicker`,

@@ -1,0 +1,6 @@
+# Fork prototypes that ship disabled. Each file's prototypes are loaded as abstract, so nothing spawns or crafts from them.
+
+# Enclave Ordnance (Tier 4) blueprint and recipes: kept for later, never enabled in game.
+# To enable, delete both lines and fix what the YAML linter then reports.
+- /Prototypes/_Misfits/Entities/Objects/Blueprints/enclave_ordnance_t4_blueprint.yml
+- /Prototypes/_Misfits/Recipes/Lathes/blueprint_recipes_enclave_ordnance_t4.yml

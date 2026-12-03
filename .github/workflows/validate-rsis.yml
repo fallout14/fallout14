@@ -24,3 +24,4 @@ jobs:
       - name: Validate RSIs
         run: |
           python3 RobustToolbox/Schemas/validate_rsis.py Resources/
+          python3 RobustToolbox/Schemas/validate_rsis.py Content.FT14/Resources/ # FT14: fork resource root

@@ -47,9 +47,9 @@ when they improve navigation.
 
 Paths under `Content.FT14/Resources/` must be unique across both
 resource roots. On a collision the main `Resources/` file wins silently.
-Keep fork resources under an inner `_FT14/` folder (new work) or the
-existing `_Misfits/` folder (moved work), so resource paths such as
-`/Textures/_Misfits/...` stay valid.
+Keep fork resources under an inner `_FT14/` folder, which gives resource
+paths such as `/Textures/_FT14/...`. When porting content from a Misfits
+repository, change its `_Misfits/` resource paths to `_FT14/`.
 
 Treat `RobustToolbox/` and its submodules as external dependencies.
 Changes require authorization covering that dependency. A workflow rejects
@@ -64,7 +64,8 @@ unapproved submodule bumps.
   use `ft14-` plus kebab-case. Preserve inherited identifiers
   (`N14...`, `Misfits...`, `M14...`, unprefixed job IDs). Do not rename
   them.
-- Moved code keeps its namespace (`Content.<Side>._Misfits.<Feature>`).
+- Code inherited from Misfits keeps its namespace
+  (`Content.<Side>._Misfits.<Feature>`), although its folder is `_FT14`.
   New fork code uses `Content.<Side>._FT14.<Feature>`.
 - Use file-scoped namespaces. Follow `.editorconfig` for `var`,
   expression bodies, indentation, and Allman braces.
@@ -118,7 +119,7 @@ block that already carries a `#Misfits` marker, keep that marker and add
 no second one.
 
 Two Harmony patches target engine internals
-(`Content.FT14/Server/_Misfits/Security/`). Do not add Harmony patches; re-check
+(`Content.FT14/Server/_FT14/Security/`). Do not add Harmony patches; re-check
 both after any engine update.
 
 ## Components and data

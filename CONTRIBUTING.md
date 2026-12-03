@@ -44,7 +44,7 @@ what:
 
 | Zone | Owner |
 | ---- | ----- |
-| `Content.FT14/` | Fallout 14: all fork-owned code and resources, including the `_Misfits` folders inside it |
+| `Content.FT14/` | Fallout 14: all fork-owned code and resources, in `_FT14` folders |
 | `_Nuclear14`, `_N14`, `_NC` | Nuclear 14 family: inherited |
 | `_Goobstation`, `_Shitmed`, `_NF`, `_RMC14`, `_MultiZ`, `Corvax`, `DeltaV`, `Nyanotrasen`, and everything else | Inherited (Einstein Engines, its donors, and Space Station 14) |
 

@@ -14,12 +14,12 @@ jobs:
       - uses: actions/checkout@v3.6.0
       - name: Reject files under the old fork folders
         run: |
-          old='^((Content\.(Server|Shared|Client|Tests|IntegrationTests)|Resources|Prototypes|Locale)/(.*/)?(_Misfits|_FT14|_F14)/|Content\.Tests/Shared/Misfits/)'
+          old='^((Content\.(Server|Shared|Client|Tests|IntegrationTests)|Resources|Prototypes|Locale)/(.*/)?(_Misfits|_FT14|_F14)/|Content\.Tests/Shared/Misfits/|Content\.FT14/(.*/)?_?Misfits/)'
           # Nested folders in _Nuclear14 prototypes stay where they are.
           exempt='^Resources/Prototypes/_Nuclear14/'
           found=$(git -c core.quotepath=off ls-files | grep -iE "$old" | grep -vE "$exempt" || true)
           if [ -n "$found" ]; then
-            echo "::error::Fork files belong under Content.FT14/ (see CONVENTIONS.md). Move these:"
+            echo "::error::Fork files belong in _FT14 folders under Content.FT14/ (see CONVENTIONS.md). Move these:"
             echo "$found"
             exit 1
           fi

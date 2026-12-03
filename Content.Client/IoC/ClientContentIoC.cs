@@ -71,6 +71,7 @@ namespace Content.Client.IoC
             collection.Register<NanoChatSystem>();
             collection.Register<MappingManager>();
             collection.Register<DebugMonitorManager>();
+            collection.Register<Content.Client.Parallax.MenuBackgroundFrames>(); // #Cythisiax Added - shared streamer for the menu background clips (issue #6)
             collection.Register<SponsorManager>(); // Forge-Change
             collection.Register<ISharedSponsorManager, SponsorManager>(); // Forge-Change
         }

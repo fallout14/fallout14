@@ -16,12 +16,12 @@ public sealed class ParallaxControl : Control
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IParallaxManager _parallaxManager = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MenuBackgroundFrames _menuFrames = default!; // #Cythisiax Fixed - frames now stream one at a time (issue #6)
+    [Dependency] private readonly MenuBackgroundFrames _menuFrames = default!; // #Cythisiax Fixed - background loads one picture at a time now, was freezing weaker PCs (issue #6)
 
     [ViewVariables(VVAccess.ReadWrite)] public Vector2 Offset { get; set; }
 
     // #Cythisiax Changed - Fallout 14 animated loading/menu background (ported from fallout14-old).
-    // MenuBackgroundFrames plays the clips; if no frame is ready the original FastSpace parallax below is drawn instead.
+    // MenuBackgroundFrames plays the clips, if there's no picture yet the old space background shows instead.
 
     public ParallaxControl()
     {
@@ -36,7 +36,7 @@ public sealed class ParallaxControl : Control
     // #Cythisiax Added - draws the current video frame, scaled to cover the control
     private bool DrawFrames(DrawingHandleScreen handle)
     {
-        // #Cythisiax Fixed - asks the shared streamer for the current frame instead of loading whole clips here (issue #6)
+        // #Cythisiax Fixed - grabs the one shared picture instead of loading the whole clip here (issue #6)
         var tex = _menuFrames.GetFrame();
         if (tex == null)
             return false;

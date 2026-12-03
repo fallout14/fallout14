@@ -12,7 +12,7 @@ Runtime systems should query `SharedSpecialSystem` instead of reading fields dir
 - `HasRequirement(entity, stat, minimum)` for perks, weapons, or future skill gates.
 - `TryModifyTemporary(entity, stat, modifier, duration, source)` for drugs, chems, injuries, perks, or equipment.
 
-Balance values are in `Resources/Prototypes/_Misfits/Special/special_tuning.yml`.
+Balance values are in `Content.FT14/Resources/Prototypes/_Misfits/Special/special_tuning.yml`.
 Initial effects are deliberately small because SS14 combat is real-time.
 Most gameplay effects use a curved delta from the effective stat instead of a flat point-for-point delta:
 

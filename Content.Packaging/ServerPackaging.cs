@@ -211,6 +211,8 @@ public static class ServerPackaging
             cancel: cancel);
 
         await RobustServerPackaging.WriteServerResources(contentDir, inputPassResources, cancel);
+        // FT14: merge the fork resource root (Content.FT14/Resources) into the same packaged Resources tree.
+        await RobustServerPackaging.WriteServerResources(Path.Combine(contentDir, "Content.FT14"), inputPassResources, cancel);
 
         if (hybridAcz)
         {

@@ -1,3 +1,4 @@
+using Content.Shared._Misfits.Nutrition;
 /*
 using System.Numerics;
 using Content.Server.NPC;
@@ -20,6 +21,7 @@ namespace Content.Server._NC.NPCTaming;
 // ReSharper disable once InconsistentNaming
 public sealed class NPCTamingOnTouchSystem : EntitySystem
 {
+    [Dependency] private readonly NpcNutritionSystem _nutrition = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly NPCSystem _npc = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
@@ -138,6 +140,7 @@ public sealed class NPCTamingOnTouchSystem : EntitySystem
         friendComp.Pet = owner;
 
         component.Friend = friend;
+        _nutrition.RefreshTamedNeeds(owner, true);
         var exception = EnsureComp<FactionExceptionComponent>(owner);
         exception.Ignored.Add(friend);
     }
@@ -164,6 +167,7 @@ public sealed class NPCTamingOnTouchSystem : EntitySystem
         var exception = EnsureComp<FactionExceptionComponent>(owner);
         exception.Ignored.Remove(friend);
         component.Friend = null;
+        _nutrition.RefreshTamedNeeds(owner, false);
     }
 
     public override void Update(float frameTime)

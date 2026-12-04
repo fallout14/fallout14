@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Server._Misfits.NPC;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared.Audio; // Misfit Add for SleepNPC and WakeNPC
@@ -29,6 +30,7 @@ namespace Content.Server.NPC.Systems
         [Dependency] private readonly IConfigurationManager _configurationManager = default!;
 
         [Dependency] private readonly HTNSystem _htn = default!;
+        [Dependency] private readonly NpcDormancySystem _dormancy = default!;
         [Dependency] private readonly MobStateSystem _mobState = default!;
         [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
         [Dependency] private readonly SharedEmitSoundSystem _emitSound = default!;
@@ -75,6 +77,7 @@ namespace Content.Server.NPC.Systems
             // Misfit change:
 
             SleepNPC(uid, component);
+            _dormancy.SetBodyDormant(uid, false);
             // [hotfix]TEMP!!!: player pets without proximityComp couldn't move without this
             // anything with htn being possessed get sound/movement no matter what
             // I didnt modify SleepNPC itself to not affect performance with
@@ -107,6 +110,7 @@ namespace Content.Server.NPC.Systems
         public void OnNPCMapInit(EntityUid uid, HTNComponent component, MapInitEvent args)
         {
             component.Blackboard.SetValue(NPCBlackboard.Owner, uid);
+            _dormancy.RefreshLivingMob(uid);
             /// Misfit Change: <see cref="_Misfits.NPC.ProximityNPCSystem"/> would sleep almost all NPCs on init anyway
             /// WakeNPC(uid, component);
         }
@@ -114,6 +118,7 @@ namespace Content.Server.NPC.Systems
         public void OnNPCShutdown(EntityUid uid, HTNComponent component, ComponentShutdown args)
         {
             SleepNPC(uid, component);
+            _dormancy.SetBodyDormant(uid, false);
         }
 
         /// <summary>
@@ -149,6 +154,7 @@ namespace Content.Server.NPC.Systems
             }
 
             Log.Debug($"Waking {ToPrettyString(uid)}");
+            component.CanWakeByProximity = false;
             // Misfit add: Reduce repeated code and maintain consistency
             //             calls to WakeNPC should always undo what SleepNPC does vice versa
 
@@ -156,6 +162,7 @@ namespace Content.Server.NPC.Systems
             // Add InputMover BEFORE wake so steering can write to it on the first tick.
             EnsureComp<InputMoverComponent>(uid);
             EnsureComp<ActiveNPCComponent>(uid);
+            _dormancy.RefreshLivingMob(uid);
             // re-Enable sound in-case SleepNPC disabled it
             _emitSound.SetEnabled((uid, (SpamEmitSoundComponent?) null), true);
             _ambient.SetAmbience(uid, true);
@@ -166,7 +173,7 @@ namespace Content.Server.NPC.Systems
         // TODO: on refactor make methods better convey what they do exactly
         // ie... like a removeAI() for player possesion or just make that be handled by seperate system
         // or just have this strictly be FOR NPCS AKA NON-PLAYABLE CHARACTERS
-        public void SleepNPC(EntityUid uid, HTNComponent? component = null, bool removeSound = true)
+        public void SleepNPC(EntityUid uid, HTNComponent? component = null, bool removeSound = true, bool proximitySleep = false)
         {
             if (!Resolve(uid, ref component, false))
             {
@@ -186,7 +193,9 @@ namespace Content.Server.NPC.Systems
             }
 
             Log.Debug($"Sleeping {ToPrettyString(uid)}");
+            component.CanWakeByProximity = proximitySleep;
             RemComp<ActiveNPCComponent>(uid);
+            _dormancy.RefreshLivingMob(uid);
 
 
             // Misfit Change: remove sound and inputMover when sleeping NPCs
@@ -216,6 +225,7 @@ namespace Content.Server.NPC.Systems
                 case MobState.Critical:
                 case MobState.Dead:
                     SleepNPC(uid, component); // Mob should't be able to move or act by this point
+                    _dormancy.SetBodyDormant(uid, false);
                     break;
             }
         }

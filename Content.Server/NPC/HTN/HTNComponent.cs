@@ -6,6 +6,10 @@ namespace Content.Server.NPC.HTN;
 [RegisterComponent]
 public sealed partial class HTNComponent : NPCComponent
 {
+    // Only a distance-triggered sleep should be reversed by a nearby player.
+    [DataField]
+    public bool CanWakeByProximity = true;
+
     /// <summary>
     /// The base task to use for planning
     /// </summary>

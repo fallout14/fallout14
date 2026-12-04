@@ -3,7 +3,6 @@ using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared._Misfits.CCVar;
 using Content.Shared._Misfits.NPC;
-using Content.Shared._NC.Mountable.Components;
 using Content.Shared.Movement.Components;
 /// Misfit Change: sound handling moved to NPCSystem wake and sleep methods
 // using Content.Shared.Audio;
@@ -47,6 +46,8 @@ public sealed partial class ProximityNPCSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly NPCSystem _npc = default!;
+    [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] private readonly NpcDormancySystem _dormancy = default!;
     /// Misfit Change: sound handling moved to <see cref="NPCSystem.SleepNPC"/> <see cref="NPCSystem.WakeNPC"/>
     // [Dependency] private readonly SharedAmbientSoundSystem _ambient = default!;
     // [Dependency] private readonly SharedEmitSoundSystem _emitSound = default!;
@@ -81,9 +82,11 @@ public sealed partial class ProximityNPCSystem : EntitySystem
 
     private void OnMapInit(Entity<ProximityNPCComponent> ent, ref MapInitEvent args)
     {
-        if (ent.Comp.StartAsleep)
-            _npc.SleepNPC(ent);
-        /// Misfit Change: moved redundancy to <see cref="NPCSystem.SleepNPC"/>
+        if (!ent.Comp.StartAsleep || _dormancy.IsControlled(ent) || HasComp<RecruitedFollowerComponent>(ent))
+            return;
+
+        _npc.SleepNPC(ent, proximitySleep: true);
+        _dormancy.SetBodyDormant(ent, true);
     }
 
     /// <summary>
@@ -92,6 +95,7 @@ public sealed partial class ProximityNPCSystem : EntitySystem
     /// </summary>
     private void OnPlayerAttached(Entity<ProximityNPCComponent> ent, ref PlayerAttachedEvent args)
     {
+        _dormancy.SetBodyDormant(ent, false);
         EnsureComp<InputMoverComponent>(ent);
     }
 
@@ -114,7 +118,8 @@ public sealed partial class ProximityNPCSystem : EntitySystem
 
         // Take a new snapshot of all proximity NPCs to spread across coming ticks.
         _pending.Clear();
-        var query = EntityQueryEnumerator<ProximityNPCComponent>();
+        // Sleeping bodies are engine-paused. The proximity check must still be able to wake them.
+        var query = AllEntityQuery<ProximityNPCComponent>();
         while (query.MoveNext(out var uid, out _))
             _pending.Add(uid);
 
@@ -150,17 +155,20 @@ public sealed partial class ProximityNPCSystem : EntitySystem
             if (!TryComp(uid, out ProximityNPCComponent? prox) ||
                 !_xformQuery.TryGetComponent(uid, out var xform))
                 continue;
-            if (xform.MapID == MapId.Nullspace)
+            if (xform.MapUid is not {} map || _maps.IsPaused(map))
                 continue;
-            if (!TryComp(uid, out MobStateComponent? state)) continue;
+            if (!TryComp(uid, out MobStateComponent? state) || !TryComp<HTNComponent>(uid, out var htn)) continue;
+            if (MetaData(uid).EntityPaused && !HasComp<DormantNpcBodyComponent>(uid))
+                continue;
             // #Misfits Fix — skip player-possessed mobs entirely. HTNSystem already
             // sleeps the AI on PlayerAttachedEvent; re-waking it here would re-enable
             // hostile NPC behaviour while a player/admin is in control.
-            if (HasComp<ActorComponent>(uid))
+            if (_dormancy.IsControlled(uid))
+            {
+                _dormancy.SetBodyDormant(uid, false);
                 continue;
-
-            // Misifts skip mounts while a rider is on them
-            if (TryComp<MountableComponent>(uid, out var mountable) && mountable.Rider != null && mountable.RiderControlsMovement)
+            }
+            if (!_dormancy.AiEnabled && state.CurrentState == MobState.Alive)
                 continue;
 
 
@@ -169,17 +177,22 @@ public sealed partial class ProximityNPCSystem : EntitySystem
             //                players and player pets unaffected
 
             var mapPos = _transform.GetMapCoordinates(uid, xform);
-            bool inRange = HasPlayerWithin(mapPos, prox.WakeRange);
             bool awake = _npc.IsAwake(uid);
+            var range = awake ? Math.Max(prox.SleepRange, prox.WakeRange) : prox.WakeRange;
+            bool inRange = HasPlayerWithin(mapPos, range);
 
-            if (awake && !inRange && !HasComp<RecruitedFollowerComponent>(uid))
+            if (!inRange && !HasComp<RecruitedFollowerComponent>(uid))
             {
-                _npc.SleepNPC(uid);
+                if (awake)
+                    _npc.SleepNPC(uid, proximitySleep: true);
+                _dormancy.SetBodyDormant(uid, true);
             }
-            /// NPCs unable to move while crit even if <see cref="MobStateComponent"/> says otherwise
-            else if (state.CurrentState == MobState.Alive && !awake && inRange)
+            else
             {
-                _npc.WakeNPC(uid);
+                if (state.CurrentState != MobState.Alive)
+                    _dormancy.SetBodyDormant(uid, false);
+                else if (!awake && inRange && htn.CanWakeByProximity)
+                    _npc.WakeNPC(uid);
             }
         }
 

@@ -57,6 +57,7 @@
         - Write
         - Book
         - Spellbook
+        - Magazine # FT14
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:

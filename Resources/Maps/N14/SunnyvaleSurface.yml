@@ -824334,7 +824334,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 220.5,-29.5
       parent: 1
-    - type: Timer
   - uid: 54199
     components:
     - type: Transform

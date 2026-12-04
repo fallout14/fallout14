@@ -187,6 +187,7 @@
 - type: latheRecipe
   id: N14JunkGunpartsReceiver
   result: N14JunkGunpartsReceiver
+  applyMaterialDiscount: false # FT14
   category: N14Parts
   completetime: 3
   materials:
@@ -195,6 +196,7 @@
 - type: latheRecipe
   id: N14JunkGunpartsRecoilComp
   result: N14JunkGunpartsRecoilComp
+  applyMaterialDiscount: false # FT14
   category: N14Parts
   completetime: 3
   materials:
@@ -219,6 +221,7 @@
 - type: latheRecipe
   id: N14JunkGunpartsRifleScope
   result: N14JunkGunpartsRifleScope
+  applyMaterialDiscount: false # FT14
   category: N14Parts
   completetime: 3
   materials:
@@ -244,6 +247,7 @@
 - type: latheRecipe
   id: N14JunkGunpartsTrigger
   result: N14JunkGunpartsTrigger
+  applyMaterialDiscount: false # FT14
   category: N14Parts
   completetime: 3
   materials:

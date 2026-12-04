@@ -25,6 +25,7 @@
   - type: Examiner
   - type: Hands
     showInHands: true
+  - type: Puller
   - type: BorgHands
   - type: ComplexInteraction
   - type: GhostRole

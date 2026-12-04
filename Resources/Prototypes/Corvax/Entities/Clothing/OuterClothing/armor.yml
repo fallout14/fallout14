@@ -381,6 +381,9 @@
         Heat: 0.6
   - type: ToggleableClothing
     clothingPrototype: NCClothingHeadHatBoSReaconHood
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:Container # FT14
 
 #Misfits Change /Comment-out/: Western BoS armor not needed.
 #- type: entity

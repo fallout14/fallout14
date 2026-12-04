@@ -2,6 +2,7 @@
   id: CentCommHarmony
   mapName: 'Central Command'
   mapPath: /Maps/CentralCommand/harmony.yml
+  isGrid: true # FT14
   minPlayers: 0
   stations:
     centcomm:

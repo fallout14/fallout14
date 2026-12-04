@@ -85,3 +85,6 @@
         Body:
           True: { state: diesel-on }
           False: { state: diesel-off }
+  - type: ClothingSpeedModifier
+    walkModifier: 3.25 # FT14: the engine-off value CombustionEngineSystem applies
+    sprintModifier: 3.25

@@ -73,5 +73,6 @@
   - type: Physics
     bodyType: Static
     netsync: false
+    canCollide: false
   - type: TimedDespawn
     lifetime: 10

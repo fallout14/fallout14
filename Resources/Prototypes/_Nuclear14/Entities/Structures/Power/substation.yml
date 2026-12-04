@@ -97,6 +97,10 @@
     requirePower: true
     highVoltageNode: input
     mediumVoltageNode: output
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container # FT14
 
 - type: entity # Corvax-Change
   parent: BaseMachine

@@ -16,7 +16,7 @@
   <Box>Bonneville Salt Flats, Utah
 Former Kearny Airfield</Box>
   <Box>[bold]Commander[/bold]</Box>
-  <Box>[Classified] Elder</Box>
+  <Box>\[Classified] Elder</Box>
   <Box>[bold]Ideology[/bold]</Box>
   <Box>Techno-Religious Militarism
 Technological Preservation</Box>
@@ -157,7 +157,7 @@ Technological Preservation</Box>
 <p>This ceremony marks the transition from a "new recruit" to a recognized member of the command structure.</p>
 <ul>
 <li>[bold]Elder/Senior:[/bold] [italic]"Initiate, you have performed your duties without complaint. You have shown the discipline required of the Brotherhood. But the path to the Steel is long."[/italic]</li>
-<li>[bold]Elder/Senior:[/bold] [italic]"I hereby assign you to [Knight/Paladin Name] as their Squire. You will be their shadow. You will maintain their gear, you will carry their ammunition, and you will learn the weight of the Codex through their actions."[/italic]</li>
+<li>[bold]Elder/Senior:[/bold] [italic]"I hereby assign you to \[Knight/Paladin Name] as their Squire. You will be their shadow. You will maintain their gear, you will carry their ammunition, and you will learn the weight of the Codex through their actions."[/italic]</li>
 <li>[bold]Squire:[/bold] [italic]"I accept the burden. Steel be with you."[/italic]</li>
 </ul>
 
@@ -175,8 +175,8 @@ Technological Preservation</Box>
 
 <p>The "Big Moment" - entrusted with Power Armor.</p>
 <ul>
-<li>[bold]Elder:[/bold] [italic]"Squire [Name], your mentorship is complete. Your mentor vouches for your skill with the wrench and the rifle. You have proven that you understand that technology is a burden, not a toy."[/italic]</li>
-<li>[bold]Elder:[/bold] [italic]"By the authority of the High Elders, I promote you to the rank of Knight. We entrust you with the relics of the Old World. Guard them with your life. Rise, Knight [Name]. Steel be with you."[/italic]</li>
+<li>[bold]Elder:[/bold] [italic]"Squire \[Name], your mentorship is complete. Your mentor vouches for your skill with the wrench and the rifle. You have proven that you understand that technology is a burden, not a toy."[/italic]</li>
+<li>[bold]Elder:[/bold] [italic]"By the authority of the High Elders, I promote you to the rank of Knight. We entrust you with the relics of the Old World. Guard them with your life. Rise, Knight \[Name]. Steel be with you."[/italic]</li>
 <li>[bold]Knight:[/bold] [italic]"I rise in service to the Chapter. Steel protects."[/italic]</li>
 </ul>
 

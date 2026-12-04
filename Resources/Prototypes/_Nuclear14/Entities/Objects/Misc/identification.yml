@@ -2,6 +2,7 @@
 - type: entity
   parent: Clothing
   id: N14IDCard
+  abstract: true # FT14
   name: identification card
   description: Make sure you don't lose this, or you're in some deep shit.
   categories: [ HideSpawnMenu ]
@@ -18,6 +19,7 @@
   - type: Access
   - type: IdCard
   - type: NanoChatCard # #Misfits Add - PipBoy Hub requires NanoChatCard for number assignment and messaging
+  - type: PipBoyNetwork # FT14: every NanoChatCard needs this, nothing adds it at runtime
   - type: StationRecordKeyStorage
   - type: Tag
     tags:

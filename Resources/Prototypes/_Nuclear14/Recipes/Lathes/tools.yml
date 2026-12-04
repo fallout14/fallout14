@@ -248,6 +248,7 @@
 - type: latheRecipe
   id: N14GeigerCounter
   result: GeigerCounter
+  applyMaterialDiscount: false # FT14
   category: N14Tools
   completetime: 2
   materials:

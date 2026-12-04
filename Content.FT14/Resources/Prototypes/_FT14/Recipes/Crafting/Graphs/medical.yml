@@ -25,4 +25,5 @@
             - !type:SpawnPrototype
               prototype: MaterialCloth1
               amount: 3
+            - !type:EmptyAllContainers # never delete a body with the bag
             - !type:DeleteEntity

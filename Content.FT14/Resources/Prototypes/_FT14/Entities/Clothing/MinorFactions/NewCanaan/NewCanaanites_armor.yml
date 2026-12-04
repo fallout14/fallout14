@@ -127,6 +127,9 @@
     - state: newcanaanaltar
     - state: lightning
       shader: unshaded
+  - type: Construction
+    graph: MisfitsGraphAltar
+    node: newcanaan
 
 - type: construction
   name: New Canaanite altar

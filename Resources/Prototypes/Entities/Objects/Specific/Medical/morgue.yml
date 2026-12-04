@@ -97,6 +97,11 @@
   components:
   - type: Foldable
     folded: true
+  - type: Construction # FT14
+    graph: MisfitsBodyBagGraph
+    node: bodybag
+    containers:
+    - entity_storage
 #  - type: BodyBagItem #TODO: we need some kind of generic placable, like thus:
 # - type: Placeable
 #   prototype: someId

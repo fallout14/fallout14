@@ -835,3 +835,6 @@
         prob: 0.1
       - id: N14MagazineTotalHack
         prob: 0.1
+  - type: Storage
+    grid:
+    - 0,0,7,3

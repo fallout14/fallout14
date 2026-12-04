@@ -52,6 +52,7 @@ misfits-chat-terminal-use = uses the {$terminal} terminal
 
 ## PersistentCurrencySystem
 # Private feedback (only to the player) for deposit/withdraw actions.
+misfits-currency-not-loaded = Your wallet is not available yet. Try again in a moment.
 misfits-currency-no-currency = You are not holding any currency to deposit.
 misfits-currency-deposited = Deposited {$amount} {$type}. Total: {$total}
 misfits-currency-insufficient = Not enough currency!

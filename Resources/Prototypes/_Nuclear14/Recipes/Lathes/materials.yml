@@ -140,6 +140,7 @@
 - type: latheRecipe
   id: N14SheetPlastic
   result: SheetPlastic1
+  applyMaterialDiscount: false # FT14
   completetime: 2
   materials:
     Plastic: 100

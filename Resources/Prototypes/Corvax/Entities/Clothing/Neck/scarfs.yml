@@ -11,3 +11,6 @@
     requiredSlot:
     - neck
     slot: mask
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:Container # FT14

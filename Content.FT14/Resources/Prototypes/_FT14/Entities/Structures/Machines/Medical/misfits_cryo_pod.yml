@@ -31,8 +31,10 @@
           - MachineLayer
   - type: ContainerContainer
     containers:
-      scanner-body:
-        !type:ContainerSlot
+      beaker: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      scanner-body: !type:ContainerSlot
         showEnts: true
   - type: Appearance
   - type: Damageable

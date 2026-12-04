@@ -4,11 +4,4 @@
   id: Genetics
   name: guide-entry-genetics
   text: "/ServerInfo/_FT14/Guidebook/Genetics.xml"
-  children:
-  - GeneticsMutations
-
-- type: guideEntry
-  id: GeneticsMutations
-  name: guide-entry-mutations
-  text: "/ServerInfo/_FT14/Guidebook/Mutations.xml"
-  filterEnabled: True
+  # Mutations.xml is left out: it needs a GuideMutationsEmbed control, which was never ported.

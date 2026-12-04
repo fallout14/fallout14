@@ -73,8 +73,8 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: WastelandAnimal
-  - type: Puller
-    needsHands: true
+  # - type: Puller # FT14: no hands, so it could never pull
+  #   needsHands: true
   - type: Grammar # Misfits Change - proper noun so names appear capitalized in says/emotes when possessed
     attributes:
       proper: true
@@ -575,7 +575,7 @@
     animation: WeaponArcPunch
     damage:
       types:
-        Pierce: 5
+        Piercing: 5 # FT14
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/mrhandyclaw.rsi
     layers:

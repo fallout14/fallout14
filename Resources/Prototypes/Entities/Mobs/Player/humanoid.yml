@@ -596,6 +596,8 @@
 - type: randomHumanoidSettings
   id: Cluwne
   speciesBlacklist:
+    - RobotMrHandy # FT14: the outfit takes the slot of their navigation card
+    - RobotProtectron # FT14
     - Shadowkin
     - Monkey # Shitmed Change
     - Kobold # Shitmed Change

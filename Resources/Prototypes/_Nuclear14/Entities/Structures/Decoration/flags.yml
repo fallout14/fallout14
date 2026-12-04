@@ -32,6 +32,7 @@
     anchored: true
   - type: Physics
     bodyType: Static
+    canCollide: false # FT14: no fixtures here. A child that adds Fixtures must set canCollide: true
   - type: Clickable
   - type: SpriteFade
   - type: NoSelfUnbuckle

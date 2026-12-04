@@ -1,3 +1,4 @@
+# FT14: maxAmount is exclusive. "amount: 0, maxAmount: 2" spawns 0 or 1; with maxAmount: 1 the entry never spawned.
 - type: entity
   categories: [ HideSpawnMenu ]
   parent: ClothingBeltRevolver
@@ -257,22 +258,22 @@
           prob: 0.1
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazinePistol22lrEmpty
           prob: 0.15
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox22
           prob: 0.05
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox22Empty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltRope
@@ -291,12 +292,12 @@
           prob: 0.05
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox9mmEmpty
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltRope
@@ -310,12 +311,12 @@
           prob: 0.4
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazinePistol9mm
           prob: 0.2
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14CartridgePistol9
           prob: 0.2
           orGroup: Ammunition3
@@ -325,12 +326,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox9mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -443,12 +444,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazinePistol10mmEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14CartridgePistol10
           prob: 0.2
           orGroup: Ammunition3
@@ -458,12 +459,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14AmmoBox10mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -510,12 +511,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazineSMG10mmEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14CartridgePistol10
           prob: 0.2
           orGroup: Ammunition3
@@ -525,12 +526,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14AmmoBox10mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -577,12 +578,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: Magazine762RifleEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14Cartridge762Rifle
           prob: 0.2
           orGroup: Ammunition3
@@ -592,12 +593,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14AmmoBox762Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltMilitary
@@ -644,12 +645,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: Magazine545RifleEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14Cartridge545Rifle
           prob: 0.2
           orGroup: Ammunition3
@@ -659,12 +660,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox545Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -749,17 +750,17 @@
           prob: 0.1
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox20gauge
           prob: 0.05
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox20gaugeEmpty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -811,12 +812,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazineShotgun20Empty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14ShellShotgun20
           prob: 0.2
           orGroup: Ammunition3
@@ -826,17 +827,17 @@
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox20gauge
           prob: 0.05
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox20gaugeEmpty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltRope
@@ -860,7 +861,7 @@
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltHolster
@@ -1012,12 +1013,12 @@
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14MagazinePistol44Empty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14Cartridge44Magnum
           prob: 0.2
           orGroup: Ammunition3
@@ -1027,7 +1028,7 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltRope
@@ -1046,22 +1047,22 @@
           prob: 0.2
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: Magazine556RifleEmpty
           prob: 0.4
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14AmmoBox556
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: N14AmmoBox556Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -1113,12 +1114,12 @@
           prob: 0.05
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox308Empty
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltRope
@@ -1137,32 +1138,32 @@
           prob: 0.025
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: Magazine308RifleSniperEmpty
           prob: 0.05
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineOver308RifleSniper
           prob: 0.005
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineOver308RifleSniperEmpty
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox308
           prob: 0.05
           orGroup: Ammunition6
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
         - id: MagazineBox308Empty
           prob: 0.1
           orGroup: Ammunition6
           amount: 0
-          maxAmount: 1
+          maxAmount: 2 # FT14
 
 - type: entity
   parent: ClothingBeltMilitary

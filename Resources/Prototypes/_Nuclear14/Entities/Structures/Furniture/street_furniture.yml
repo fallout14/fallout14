@@ -170,6 +170,8 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Decoration/signs_64x64.rsi
     state: bazaar
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14SignFloorBase
@@ -209,6 +211,8 @@
     sprite: _Nuclear14/Structures/Furniture/Street_Furniture/streetsigns.rsi
   - type: Transform
     noRot: false
+  - type: Physics
+    canCollide: false # FT14: no fixtures here. A child that adds Fixtures must set canCollide: true
 
 - type: entity
   parent: N14SignStreetBase
@@ -385,6 +389,8 @@
   - type: Sprite
     sprite: _Nuclear14/Structures/Furniture/Street_Furniture/powerpole.rsi
     state: powerpole1
+  - type: Physics
+    canCollide: false # FT14: no fixtures here. A child that adds Fixtures must set canCollide: true
 
 - type: entity
   parent: N14StreetPowerPoleRight

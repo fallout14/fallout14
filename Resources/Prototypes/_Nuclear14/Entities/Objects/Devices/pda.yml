@@ -51,7 +51,7 @@
         # IdCardBrotherhood -> BOS shared map (Brotherhood feed) - same feed as N14BrotherhoodTacticalmap table and BOS helmets
         # IdCardNCR       -> NCR shared map (NCR feed)
         # IdCardLegion    -> Legion shared map (Legion feed)
-        # When adding a new faction map, add its tag here AND define it in _Misfits/tags.yml.
+        # When adding a new faction map, add its tag here AND define it in Content.FT14/Resources/Prototypes/_FT14/tags.yml.
         components:
         - IdCard # #Misfits Add - accept any entity with IdCard component (belt-and-suspenders with tag list)
         tags:

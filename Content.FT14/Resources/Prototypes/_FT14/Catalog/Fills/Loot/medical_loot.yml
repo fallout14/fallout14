@@ -139,3 +139,7 @@
       prob: 0.06
     - id: N14HandheldHealthAnalyzer
       prob: 0.12
+  - type: Storage
+    grid:
+    - 0,0,9,5
+    maxItemSize: Ginormous # The surgical duffel bag is a container itself

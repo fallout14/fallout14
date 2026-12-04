@@ -2,6 +2,7 @@
   id: CentCommMain
   mapName: 'Central Command'
   mapPath: /Maps/CentralCommand/main.yml
+  isGrid: true # FT14
   minPlayers: 0
   stations:
     centcomm:

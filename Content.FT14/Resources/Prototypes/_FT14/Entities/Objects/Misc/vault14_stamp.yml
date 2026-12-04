@@ -7,6 +7,6 @@
   - type: Stamp
     stampedName: Vault-Tec Industries
     stampedColor: "#e8c547"
-    stampState: "paper_stamp-vaulttec"
+    stampState: "paper_stamp-ok" # the paper sprite has no Vault-Tec stamp state
   - type: Sprite
     state: stamp-ok

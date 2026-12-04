@@ -50,8 +50,7 @@
         Cooked: MisfitsFoodSushiCooked
     - type: Construction
       graph: GraphCookAny
-      node: CookedNode
-      defaultTarget: start
+      node: CookNode
 
 - type: entity
   parent: MisfitsFoodSmallBase
@@ -229,7 +228,7 @@
     - type: Construction
       graph: GraphCookAny
       node: start
-      defaultTarget: CookedNode
+      defaultTarget: CookNode
 
 - type: entity
   parent: MisfitsFoodSmallBase

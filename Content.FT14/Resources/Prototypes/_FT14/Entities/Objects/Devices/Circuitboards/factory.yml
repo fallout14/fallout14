@@ -11,6 +11,9 @@
     state: engineering
   - type: MachineBoard
     prototype: RoboticArm
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 30
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -22,6 +25,9 @@
     state: engineering
   - type: MachineBoard
     prototype: Constructor
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 30
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -31,6 +37,9 @@
   components:
   - type: MachineBoard
     prototype: StorageBin
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 30
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -42,6 +51,9 @@
     state: engineering
   - type: MachineBoard
     prototype: Interactor
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 30
 
 - type: entity
   parent: BaseMachineCircuitboard
@@ -53,3 +65,6 @@
     state: engineering
   - type: MachineBoard
     prototype: PlumbingPump
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 30

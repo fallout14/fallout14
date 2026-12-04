@@ -35,6 +35,7 @@
     canInteract: true
   - type: GhostHearing
   - type: Hands
+  - type: Special # FT14: construction needs intelligence
   - type: ComplexInteraction
   - type: Puller
     needsHands: true # I want to drag using my hands, thank you very much

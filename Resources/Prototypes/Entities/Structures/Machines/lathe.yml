@@ -514,6 +514,13 @@
     - StasisBedMachineCircuitboard
     - CryoPodMachineCircuitboard
     dynamicRecipes:
+    # FT14 Begin: unlocked by RadioMusicCommunications
+    - VinylPlayerCircuitboard
+    - TapeDeckCircuitboard
+    - StationRadioServerCircuitboard
+    - StationRadioRigCircuitboard
+    - StationRadioCircuitboard
+    # FT14 End
     - ThermomachineFreezerMachineCircuitBoard
     - HellfireFreezerMachineCircuitBoard
     - PortableScrubberMachineCircuitBoard

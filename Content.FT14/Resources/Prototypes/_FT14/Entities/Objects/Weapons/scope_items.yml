@@ -42,6 +42,9 @@
       doAfter: 0.3
   - type: StaticPrice
     price: 100
+  - type: Construction
+    graph: MisfitsBinocularsGraph
+    node: binoculars
   # #Misfits Removed - Binoculars TagPrototype not defined in Nuclear-14
   # - type: Tag
   #   tags:

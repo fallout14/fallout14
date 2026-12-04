@@ -20,7 +20,8 @@ emergency-shuttle-left = The megastorm has entered the region. Estimate {$transi
 # emergency-shuttle-launch-time = The emergency shuttle will launch in {$consoleAccumulator} seconds.
 emergency-shuttle-launch-time = The megastorm will arrive in {$consoleAccumulator} seconds.
 # emergency-shuttle-docked = The Emergency Shuttle has docked {$direction} of the station, {$location}. It will leave in {$time} seconds.
-emergency-shuttle-docked = The megastorm has arrived {$direction} of the region, {$location}. It will make impact in {$time} seconds.
+# FT14
+emergency-shuttle-docked = The megastorm has arrived {$direction} of the region. It will make impact in {$time} seconds.
 # emergency-shuttle-good-luck = The Emergency Shuttle is unable to find a station. Good luck.
 emergency-shuttle-good-luck = The megastorm has passed over the region. Good luck out there.
 # emergency-shuttle-nearby = The Emergency Shuttle is unable to find a valid docking port. It has warped {$direction}.

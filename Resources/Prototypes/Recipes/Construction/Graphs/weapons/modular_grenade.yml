@@ -24,7 +24,7 @@
       completed:
       - !type:SpawnPrototype
         prototype: SheetSteel1
-        amount: 5
+        amount: 1 # FT14: the lathe makes this from less
       - !type:DeleteEntity
       steps:
       - tool: Welding

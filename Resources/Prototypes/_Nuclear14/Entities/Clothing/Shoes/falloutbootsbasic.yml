@@ -94,6 +94,9 @@
           tags:
           - Knife
           - Sidearm
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot # FT14
 
 - type: entity
   parent: ClothingShoesBase

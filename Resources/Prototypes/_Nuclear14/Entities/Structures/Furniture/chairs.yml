@@ -209,6 +209,8 @@
   - type: Construction
     graph: N14Seat
     node: N14ChairOfficeRed
+  - type: StaticPrice
+    price: 3 # FT14
 
 - type: entity
   parent: OfficeChairBase
@@ -232,6 +234,8 @@
   - type: Construction
     graph: N14Seat
     node: N14ChairOfficeBlue
+  - type: StaticPrice
+    price: 3 # FT14
 
 - type: entity
   parent: N14ChairOfficeRed
@@ -255,6 +259,8 @@
   - type: Construction
     graph: N14Seat
     node: N14ChairOfficeGreen
+  - type: StaticPrice
+    price: 3 # FT14
 
 - type: entity
   parent: OfficeChairBase
@@ -277,6 +283,8 @@
   - type: Construction
     graph: N14Seat
     node: N14ChairOfficeErgonomic
+  - type: StaticPrice
+    price: 4 # FT14
 
 - type: entity
   parent: N14ChairMetalGreen
@@ -311,6 +319,8 @@
   - type: Construction
     graph: N14Seat
     node: N14ChairPlastic
+  - type: StaticPrice
+    price: 2 # FT14
 
 - type: entity
   parent: N14ChairMetalGreen

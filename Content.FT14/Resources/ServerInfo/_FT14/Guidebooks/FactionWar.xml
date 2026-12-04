@@ -37,13 +37,13 @@
   <Box>[bold]Command[/bold]</Box>
   <Box>[bold]Description[/bold]</Box>
   <Box>[bold]Who Can Use It[/bold]</Box>
-  <Box>/war <faction> <reason></Box>
+  <Box>/war \<faction> \<reason></Box>
   <Box>Declare war on another faction. The reason ([italic]casus belli[/italic]) must be at least [bold]5 words[/bold] long.</Box>
   <Box>Highest-ranking online member of the declaring faction</Box>
   <Box>/warjoin</Box>
   <Box>Join a pending war during the 5-minute preparation phase.</Box>
   <Box>Any member of an involved faction</Box>
-  <Box>/ceasefire <faction></Box>
+  <Box>/ceasefire \<faction></Box>
   <Box>End an active war early by mutual agreement.</Box>
   <Box>Highest-ranking online member only</Box>
 </Table>
@@ -53,9 +53,9 @@
 <Table Columns="2">
   <Box>[bold]Command[/bold]</Box>
   <Box>[bold]Description[/bold]</Box>
-  <Box>/warend <aggressor> <target></Box>
+  <Box>/warend \<aggressor> \<target></Box>
   <Box>Force-end a war between two factions.</Box>
-  <Box>/forcewar <aggressor> <target> [reason]</Box>
+  <Box>/forcewar \<aggressor> \<target> \[reason]</Box>
   <Box>Force-start a war, bypassing cooldowns and rank requirements.</Box>
 </Table>
 

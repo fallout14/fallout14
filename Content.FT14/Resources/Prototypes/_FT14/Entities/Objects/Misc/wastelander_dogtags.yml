@@ -21,6 +21,7 @@
     nameLocId: n14-id-dogtag-name # #Misfits Add - display "dogtags" instead of default "ID card"
     fullNameLocId: n14-id-dogtag-full-name
   - type: NanoChatCard
+  - type: PipBoyNetwork
   - type: StationRecordKeyStorage
   - type: PresetIdCard
     job: Wastelander
@@ -46,6 +47,7 @@
     nameLocId: n14-id-dogtag-name # #Misfits Add - display "dogtags" instead of default "ID card"
     fullNameLocId: n14-id-dogtag-full-name
   - type: NanoChatCard
+  - type: PipBoyNetwork
   - type: StationRecordKeyStorage
   - type: PresetIdCard
     job: WasterTrader

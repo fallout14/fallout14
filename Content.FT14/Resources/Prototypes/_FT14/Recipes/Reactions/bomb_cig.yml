@@ -32,7 +32,7 @@
 - type: reaction
   id: ChlorineTrifluorideDetonation
   source: true
-  minTemp: 370
+  minTemp: 400 # above the 370 K it forms at, or it detonates as it is made
   priority: 30
   reactants:
     ChlorineTrifluoride:

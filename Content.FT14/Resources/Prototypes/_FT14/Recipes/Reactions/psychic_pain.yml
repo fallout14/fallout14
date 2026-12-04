@@ -130,14 +130,15 @@
 
 - type: reaction
   id: Traumadol
+  priority: 1 # a simpler reaction uses the same ingredients
   reactants:
     Analgesine:
       amount: 2
     Stimpak:
       amount: 2
-    HealingPowder:
-      amount: 1
     Antiseptic:
+      amount: 1
+    HealingPowder:
       amount: 1
   products:
     Traumadol: 6

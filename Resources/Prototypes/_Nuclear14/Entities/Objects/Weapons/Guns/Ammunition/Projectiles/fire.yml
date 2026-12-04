@@ -40,7 +40,7 @@
     impactEffect: BulletImpactEffect
     damage:
       types:
-        Burn: 5
+        Heat: 5 # FT14
     soundHit:
       path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
   - type: PointLight
@@ -96,7 +96,7 @@
   - type: Projectile
     damage:
       types:
-        Burn: 1
+        Heat: 1 # FT14
   - type: PointLight
     enabled: true
     color: "#ff4300"
@@ -122,7 +122,7 @@
   - type: Projectile
     damage:
       types:
-        Burn: 1
+        Heat: 1 # FT14
   - type: PointLight
     enabled: true
     color: "#ff4300"

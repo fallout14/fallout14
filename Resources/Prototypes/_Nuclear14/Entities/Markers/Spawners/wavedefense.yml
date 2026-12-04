@@ -16,3 +16,4 @@
     state: green
   - type: SpawnPoint
     job_id: Survivor
+    spawn_type: Job # FT14

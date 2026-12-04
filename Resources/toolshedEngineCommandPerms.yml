@@ -97,6 +97,8 @@
     - '//'
     - '&'
     - '|'
+    - bitor # FT14
+    - bitornot # FT14
     - '^'
     - neg
     - abs

@@ -34,8 +34,6 @@
   - type: Tag
     tags:
     - RawMaterial
-  - type: StaticPrice
-    price: 1
 
 - type: entity
   parent: N14Sand

@@ -906,6 +906,9 @@
   name: rebar
   description: Some rebar ready for construction.
   components:
+  - type: Construction # FT14
+    graph: WallRebar
+    node: rebarwall
   - type: Sprite
     sprite: _Nuclear14/Structures/Walls/ms13/slanted/girder.rsi
     netsync: false

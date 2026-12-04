@@ -14,7 +14,7 @@
     state: banner
   - type: Construction
     graph: MisfitsFlagSmallCoA
-    node: flagcoas
+    node: flagbcoas
 
 # --- Large COA Flag ---
 - type: entity

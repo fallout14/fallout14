@@ -17,12 +17,11 @@
 
 - type: reaction
   id: ReactionRadShield
+  priority: 1 # a simpler reaction uses the same ingredients
   minTemp: 354
   reactants:
     Antiseptic:
       amount: 3
-    Water:
-      amount: 1
     ExtractFungusRad:
       amount: 2
     RadX:
@@ -30,6 +29,8 @@
     Uranium:
       amount: 1
       catalyst: true
+    Water: # keep last, the reaction test adds these in order and would get RadAway
+      amount: 1
   products:
     RadShield: 9
 
@@ -81,6 +82,7 @@
 
 - type: reaction
   id: ReactionBarkskinPowder
+  priority: 1
   reactants:
     ExtractDatura:
       amount: 2
@@ -123,20 +125,21 @@
 # 2 RadAway + 1 Stimpak. Blood and Stimpak represent those container items.
 - type: reaction
   id: ReactionRefreshingBeverage
+  priority: 1
   minTemp: 354
   reactants:
     Antiseptic:
       amount: 3
     Blood:
       amount: 3
-    Water:
-      amount: 2
     RadAway:
       amount: 3
     SuperStimpak:
       amount: 2
     Antidote:
       amount: 1
+    Water:
+      amount: 2
   products:
     RefreshingBeverage: 9
 
@@ -161,6 +164,7 @@
 # thistle/melon blossom and wild razorgrain.
 - type: reaction
   id: ReactionHerbalAnodyne
+  priority: 1
   reactants:
     ExtractCarrot:
       amount: 2
@@ -195,6 +199,7 @@
 # Fallout 4 herbal stimulant adapted to available N14 flora.
 - type: reaction
   id: ReactionHerbalStimulant
+  priority: 1
   reactants:
     ExtractFungusRad:
       amount: 1
@@ -363,10 +368,9 @@
 # supplies the advanced cellular stabilizer. A batch should hurt to lose.
 - type: reaction
   id: ReactionXCell
+  priority: 1
   minTemp: 374
   reactants:
-    Buffout:
-      amount: 2
     MentatsBerry:
       amount: 2 # Prevents Bufftats reaction pre-empting X-Cell
     Daytripper:
@@ -383,6 +387,8 @@
       amount: 2
     Promethine:
       amount: 1
+    Buffout:
+      amount: 2
   products:
     XCell: 5
 
@@ -580,6 +586,7 @@
 
 - type: reaction
   id: HydrationPoulticeReaction
+  priority: 1
   quantized: true
   minTemp: 330
   reactants:
@@ -597,6 +604,7 @@
 
 - type: reaction
   id: NutrientPoulticeReaction
+  priority: 1
   quantized: true
   reactants:
     ExtractAgaveNectar:

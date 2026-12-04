@@ -162,6 +162,8 @@
   - type: Construction
     graph: Seat
     node: chairOffice
+  - type: StaticPrice
+    price: 2 # FT14
 
 - type: entity
   name: dark office chair
@@ -185,6 +187,8 @@
   - type: Construction
     graph: Seat
     node: chairComfy
+  - type: StaticPrice
+    price: 2 # FT14
 
 - type: entity
   name: pilot seat
@@ -197,6 +201,8 @@
   - type: Construction
     graph: Seat
     node: chairPilotSeat
+  - type: StaticPrice
+    price: 2 # FT14
 
 - type: entity
   name: wooden chair
@@ -255,6 +261,8 @@
   - type: Construction
     graph: Seat
     node: chairMeat
+  - type: StaticPrice
+    price: 10 # FT14
 
 - type: entity
   name: cursed chair
@@ -372,6 +380,8 @@
   - type: Construction
     graph: Seat
     node: chairSteelBench
+  - type: StaticPrice
+    price: 2 # FT14
 
 - type: entity
   name: wooden bench

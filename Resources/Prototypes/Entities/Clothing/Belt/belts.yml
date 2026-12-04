@@ -185,6 +185,7 @@
       tags:
         - CigPack
         - Taser
+        - N14PoliceBaton # FT14
         # #Cythisiax Added - assault belt fits energy cells
         - N14AmmoCell
         # #Cythisiax Added - belt can store the Wendover map (Document)
@@ -500,6 +501,7 @@
         - MagazineMagnum
         - CombatKnife
         - Truncheon
+        - N14PoliceBaton # FT14
         # #Cythisiax Added - belt can store the Wendover map (Document)
         - Document
       components:

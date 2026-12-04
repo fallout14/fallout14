@@ -75,9 +75,9 @@
     solutions:
       matchstick:
         maxVol: 0
-        reagents:
-        - ReagentId: Sulfur
-          Quantity: 0 # Forge-Add-End
+        # reagents: # FT14: a solution can't hold 0 of a reagent
+        # - ReagentId: Sulfur
+        #   Quantity: 0 # Forge-Add-End
 
 - type: entity
   name: match box

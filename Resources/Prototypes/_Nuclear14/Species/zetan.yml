@@ -4,6 +4,7 @@
   roundStart: false
   prototype: N14BaseMobZetan
   sprites: N14MobZetanSprites
+  markingLimits: MobHumanMarkingLimits # FT14: setting up the appearance throws without limits
   dollPrototype: N14MobZetanDummy
   skinColoration: HumanToned
 
@@ -26,3 +27,17 @@
   baseSprite:
     sprite: _Nuclear14/Mobs/Species/Zetan/parts.rsi
     state: blank
+
+# FT14 Begin: the body looks these up by sex
+- type: humanoidBaseSprite
+  id: N14MobZetanBlankMale
+  baseSprite:
+    sprite: _Nuclear14/Mobs/Species/Zetan/parts.rsi
+    state: blank
+
+- type: humanoidBaseSprite
+  id: N14MobZetanBlankFemale
+  baseSprite:
+    sprite: _Nuclear14/Mobs/Species/Zetan/parts.rsi
+    state: blank
+# FT14 End

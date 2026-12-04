@@ -15,3 +15,6 @@
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
   # No sprite — invisible, parented to terminal
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container

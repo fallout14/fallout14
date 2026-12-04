@@ -78,15 +78,15 @@
   <Box>Brute damage 0.2/tick, stamina drain 8.0</Box>
   <Box>[bold]Mentats[/bold]</Box>
   <Box>Intelligence and perception boost.</Box>
-  <Box>-</Box>
+  <Box>None</Box>
   <Box>Stamina drain (moderate)</Box>
   <Box>[bold]Cateye[/bold]</Box>
   <Box>Night vision (5 seconds per dose).</Box>
-  <Box>-</Box>
+  <Box>None</Box>
   <Box>Stamina drain 2.0</Box>
   <Box>[bold]Daytripper[/bold]</Box>
   <Box>Visual hallucinations, rainbow vision.</Box>
-  <Box>-</Box>
+  <Box>None</Box>
   <Box>Speed penalty (0.90×), stamina drain 4.0</Box>
   <Box>[bold]Buffjet[/bold]</Box>
   <Box>Combined Buffout + Jet effects.</Box>
@@ -122,7 +122,7 @@
   <Box>15 – 60 seconds</Box>
   <Box>Minor penalties, the worst has passed</Box>
   <Box>[bold]Fading[/bold]</Box>
-  <Box>< 15 seconds</Box>
+  <Box>\< 15 seconds</Box>
   <Box>Nearly clean. Hold on.</Box>
 </Table>
 

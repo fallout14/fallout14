@@ -733363,7 +733363,6 @@ entities:
       linearDamping: 0
       canCollide: False
     - type: SuitSensor
-      station: invalid
       mode: SensorCords
     - type: DeviceNetwork
       configurators: []
@@ -854079,7 +854078,6 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 220.5,-29.5
       parent: 1
-    - type: Timer
   - uid: 103788
     components:
     - type: Transform

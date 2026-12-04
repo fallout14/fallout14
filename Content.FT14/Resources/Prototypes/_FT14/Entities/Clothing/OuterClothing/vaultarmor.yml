@@ -74,6 +74,10 @@
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadHatHelmetVolMatHelmet
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:Container
 
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterHardsuitBase]
@@ -100,6 +104,10 @@
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadHatHelmetVaultScoutHelmet
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:Container
 
 # #Misfits Vault Management Jacket
 

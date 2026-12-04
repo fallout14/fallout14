@@ -465,13 +465,13 @@
     keySlots: 4
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
-    channels:
-    - WastelandGlobal
-    - ZAXBinary
+    channels: [] # FT14: the encryption keys set these
+    # - WastelandGlobal
+    # - ZAXBinary
   - type: ActiveRadio
-    channels:
-    - WastelandGlobal
-    - ZAXBinary
+    channels: [] # FT14
+    # - WastelandGlobal
+    # - ZAXBinary
   - type: ContainerFill
     containers:
       key_slots:
@@ -488,6 +488,11 @@
         core:
           Empty: { state: ai_empty }
           Occupied: { state: ai }
+  - type: ContainerContainer
+    containers:
+      key_slots: !type:Container # FT14
+      station_ai_mind_slot: !type:ContainerSlot
+        showEnts: true
 
 - type: entity
   id: PlayerZaxAi

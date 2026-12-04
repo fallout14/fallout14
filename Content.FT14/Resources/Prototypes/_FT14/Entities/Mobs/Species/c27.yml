@@ -184,10 +184,14 @@
     damage:
       types:
         Blunt: 10
+  - type: DamageVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#FF0000"
 
 # Spawnable variant for live play.
 - type: entity
-  save: true
   name: c-27 humanoid robot
   id: N14MobC27
   parent: N14BaseMobC27
@@ -255,7 +259,6 @@
 # N14BaseMobC27; only HumanoidAppearance.species changes so the character editor can route
 # the lobby Robot Model picker between Generic / NCR / BoS chassis paint jobs.
 - type: entity
-  save: true
   name: c-27 humanoid robot (ncr)
   id: N14MobC27NCR
   parent: N14BaseMobC27
@@ -271,7 +274,6 @@
       - EncryptionKeyNCR
 
 - type: entity
-  save: true
   name: c-27 humanoid robot (brotherhood)
   id: N14MobC27BoS
   parent: N14BaseMobC27
@@ -287,7 +289,6 @@
       - EncryptionKeyBrotherhoodOfSteel
 
 - type: entity
-  save: true
   name: c-27 humanoid robot (z.a.x)
   id: N14MobC27ZAX
   parent: N14BaseMobC27
@@ -426,7 +427,6 @@
 
 # === Integrator Configuration ===
 - type: entity
-  save: true
   name: c-27 humanoid robot (integrator)
   id: N14MobC27Integrator
   # #Misfits Add - biomech symbiosis. MobBloodstream parent supplies InjectableSolution (syringe) and a configured Bloodstream.
@@ -464,7 +464,6 @@
 
 # === Assault Configuration ===
 - type: entity
-  save: true
   name: c-27 humanoid robot (assault)
   id: N14MobC27Assault
   parent: N14BaseMobC27
@@ -503,7 +502,6 @@
 
 # === Recon Configuration ===
 - type: entity
-  save: true
   name: c-27 humanoid robot (recon)
   id: N14MobC27Recon
   parent: N14BaseMobC27

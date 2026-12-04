@@ -77,6 +77,9 @@
     # #Misfits Tweak - Disable brace stance (servos stripped); slot mismatch prevents action from being granted.
   - type: PowerArmorBrace
     requiredSlot: BELT
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:Container
 
 - type: entity
   parent: N14ClothingHeadHatCenturionHelmet

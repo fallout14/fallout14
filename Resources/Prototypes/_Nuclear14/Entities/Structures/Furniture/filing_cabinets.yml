@@ -49,3 +49,7 @@
   parent: [ N14filingCabinet, N14BaseSmallLockerStorageFill ]
   id: N14LootFilingCabinet
   suffix: Loot,Random
+  components:
+  - type: Storage
+    grid:
+    - 0,0,6,8 # FT14

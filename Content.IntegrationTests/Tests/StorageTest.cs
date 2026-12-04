@@ -67,7 +67,7 @@ namespace Content.IntegrationTests.Tests
 
                         foreach (var entry in storage.Contents)
                         {
-                            Assert.That(entry.Amount, Is.GreaterThan(0), $"Specified invalid amount of {entry.Amount} for prototype {proto.ID}");
+                            Assert.That(entry.Amount > 0 || entry.MaxAmount > 1, $"Specified invalid amount of {entry.Amount} for prototype {proto.ID}"); // FT14: amount 0 is fine when maxAmount lets it roll at least 1
                             Assert.That(entry.SpawnProbability, Is.GreaterThan(0), $"Specified invalid probability of {entry.SpawnProbability} for prototype {proto.ID}");
                         }
                     }
@@ -96,7 +96,8 @@ namespace Content.IntegrationTests.Tests
             {
                 foreach (var proto in pair.GetPrototypesWithComponent<StorageFillComponent>())
                 {
-                    if (proto.HasComponent<EntityStorageComponent>(compFact))
+                    if (proto.HasComponent<EntityStorageComponent>(compFact)
+                        || proto.HasComponent<Content.Shared._Misfits.Scavenging.JunkPileSearchableComponent>(compFact)) // FT14: spawns its fill when searched
                         continue;
 
                     StorageComponent? storage = null;
@@ -181,7 +182,8 @@ namespace Content.IntegrationTests.Tests
 
             foreach (var proto in pair.GetPrototypesWithComponent<StorageFillComponent>())
             {
-                if (proto.HasComponent<StorageComponent>(compFact))
+                if (proto.HasComponent<StorageComponent>(compFact)
+                    || proto.HasComponent<Content.Shared._Misfits.Scavenging.JunkPileSearchableComponent>(compFact)) // FT14
                     continue;
 
                 await server.WaitAssertion(() =>

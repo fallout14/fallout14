@@ -104,6 +104,7 @@ namespace Content.IntegrationTests.Tests
 ";
 
         [Test]
+        [Ignore("FT14: reads the station cargo catalog, which is disabled. Requisitions restock coverage is not tested")]
         public async Task TestAllRestocksAreAvailableToBuy()
         {
             await using var pair = await PoolManager.GetServerClient();
@@ -182,7 +183,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 
@@ -269,7 +270,7 @@ namespace Content.IntegrationTests.Tests
             await server.WaitIdleAsync();
 
             var prototypeManager = server.ResolveDependency<IPrototypeManager>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 
@@ -332,7 +333,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var entitySystemManager = server.ResolveDependency<IEntitySystemManager>();
 

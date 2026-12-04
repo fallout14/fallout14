@@ -39,6 +39,8 @@ public static partial class PoolManager
         (CCVars.InteractionRateLimitCount.Name, "9999999"),
         (CCVars.InteractionRateLimitPeriod.Name, "0.1"),
         (CCVars.MovementMobPushing.Name, "false"),
+        (CCVars.ConsoleLoginLocal.Name, "true"), // FT14: off by default in this fork, and tests run admin commands
+        (CVars.NetPredictTickBias.Name, "1"), // FT14: the fork's client default is 2, but prediction tests count ticks
     };
 
     public static async Task SetupCVars(RobustIntegrationTest.IntegrationInstance instance, PoolSettings settings)

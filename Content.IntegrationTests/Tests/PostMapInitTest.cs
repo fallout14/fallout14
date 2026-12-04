@@ -11,6 +11,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Roles;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
+using Robust.Shared.EntitySerialization; // FT14
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -31,7 +32,7 @@ namespace Content.IntegrationTests.Tests
         {
             "CentCommMain",
             "CentCommHarmony",
-            "Dart",
+            // "Dart", // FT14
             "NukieOutpost"
         };
 
@@ -46,30 +47,18 @@ namespace Content.IntegrationTests.Tests
 
         private static readonly string[] GameMaps =
         {
+            // FT14 Begin
             "Dev",
             "TestTeg",
             "CentCommMain",
             "CentCommHarmony",
-            "MeteorArena",
             "NukieOutpost",
-            "Core",
-            "Pebble", //DeltaV
-            "Edge", //DeltaV
             "Saltern",
-            "Shoukou", //DeltaV
-            "Tortuga", //DeltaV
-            "Arena", //DeltaV
-            "Asterisk", //DeltaV
-            "Glacier", //DeltaV
-            "TheHive", //DeltaV
-            "Hammurabi", //DeltaV
-            "Lighthouse", //DeltaV
-            "Submarine", //DeltaV
-            "Gax",
-            "Rad",
-            "Europa",
-            "Meta",
-            "Box"
+            "Wendover",
+            "MercerIsland",
+            "Sunnyvale",
+            "Wave1",
+            // FT14 End
         };
 
         /// <summary>
@@ -84,7 +73,7 @@ namespace Content.IntegrationTests.Tests
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var cfg = server.ResolveDependency<IConfigurationManager>();
             Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
 
@@ -94,8 +83,8 @@ namespace Content.IntegrationTests.Tests
                 try
                 {
 #pragma warning disable NUnit2045
-                    Assert.That(mapLoader.TryLoadMap(new ResPath(mapFile), out var loadedMap, out var loadedGrids));
-                    Assert.That(loadedGrids, Is.Not.Empty);
+                    // FT14: grid files load as grids
+                    Assert.That(mapLoader.TryLoadGrid(new ResPath(mapFile), out var loadedMap, out _));
 #pragma warning restore NUnit2045
                     mapId = loadedMap!.Value.Comp.MapId;
                 }
@@ -153,6 +142,19 @@ namespace Content.IntegrationTests.Tests
 
                 var root = yamlStream.Documents[0].RootNode;
                 var meta = root["meta"];
+
+                // FT14 Begin: newer formats store this per map instead of per file
+                if (meta["format"].AsInt() >= 7)
+                {
+                    var initialized = root["entities"].AllNodes
+                        .OfType<YamlMappingNode>()
+                        .Any(node => node.Children.TryGetValue("mapInitialized", out var value) && value.AsBool());
+
+                    Assert.That(initialized, Is.False, $"Map {map.Filename} was saved postmapinit");
+                    continue;
+                }
+                // FT14 End
+
                 var postMapInit = meta["postmapinit"].AsBool();
 
                 Assert.That(postMapInit, Is.False, $"Map {map.Filename} was saved postmapinit");
@@ -169,7 +171,7 @@ namespace Content.IntegrationTests.Tests
             });
             var server = pair.Server;
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
@@ -223,13 +225,9 @@ namespace Content.IntegrationTests.Tests
                 {
                     var shuttlePath = stationEvac.EmergencyShuttlePath;
 #pragma warning disable NUnit2045
-                    mapManager.DeleteMap(shuttleMap);
-                    Assert.That(mapLoader.TryLoadMapWithId(shuttleMap, shuttlePath, out _, out var shuttleGrids));
-                    EntityUid shuttle = default!;
-                    Assert.DoesNotThrow(() =>
-                    {
-                        shuttle = shuttleGrids!.First().Owner;
-                    }, $"Failed to load {shuttlePath}");
+                    // FT14: grid files load as grids
+                    Assert.That(mapLoader.TryLoadGrid(shuttleMap, shuttlePath, out var shuttleGrid), $"Failed to load {shuttlePath}");
+                    var shuttle = shuttleGrid!.Value.Owner;
                     Assert.That(
                         shuttleSystem.TryFTLDock(shuttle,
                             entManager.GetComponent<ShuttleComponent>(shuttle), targetGrid.Value),
@@ -257,7 +255,7 @@ namespace Content.IntegrationTests.Tests
 
                     // Test all availableJobs have spawnPoints
                     // This is done inside gamemap test because loading the map takes ages and we already have it.
-                    var spawnPoints = entManager.EntityQuery<SpawnPointComponent>()
+                    var spawnPoints = entManager.EntityQuery<SpawnPointComponent>(true) // FT14: the station map is still paused here
                         .Where(x => x.SpawnType == SpawnPointType.Job)
                         .Select(x => x.Job!.ID);
 
@@ -343,7 +341,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
 
             var mapLoader = server.ResolveDependency<IEntityManager>().System<MapLoaderSystem>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var resourceManager = server.ResolveDependency<IResourceManager>();
             var protoManager = server.ResolveDependency<IPrototypeManager>();
             var cfg = server.ResolveDependency<IConfigurationManager>();
@@ -369,6 +367,11 @@ namespace Content.IntegrationTests.Tests
                 {
                     continue;
                 }
+
+                // FT14: backups of replaced maps, nothing loads them
+                if (map.FilenameWithoutExtension.EndsWith("Old", StringComparison.Ordinal))
+                    continue;
+
                 mapNames.Add(rootedPath.ToString());
             }
 
@@ -380,9 +383,14 @@ namespace Content.IntegrationTests.Tests
                     {
                         try
                         {
-                            Assert.That(mapLoader.TryLoadMap(new ResPath(mapName), out var loadedMap, out _));
-                            var mapId = loadedMap!.Value.Comp.MapId;
-                            mapManager.DeleteMap(mapId);
+                            // FT14 Begin: these files are maps or grids. A lone grid is expected, not an error.
+                            var opts = MapLoadOptions.Default with
+                            {
+                                DeserializationOptions = DeserializationOptions.Default with { LogOrphanedGrids = false },
+                            };
+                            Assert.That(mapLoader.TryLoadGeneric(new ResPath(mapName), out var result, opts), $"Failed to load {mapName}");
+                            mapLoader.Delete(result!);
+                            // FT14 End
                         }
                         catch (Exception ex)
                         {

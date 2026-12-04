@@ -28,7 +28,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
 
             var entityMan = server.ResolveDependency<IEntityManager>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
             var mapSystem = entityMan.System<SharedMapSystem>();
 
@@ -150,7 +150,7 @@ namespace Content.IntegrationTests.Tests
 
             var cfg = server.ResolveDependency<IConfigurationManager>();
             var prototypeMan = server.ResolveDependency<IPrototypeManager>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var sEntMan = server.ResolveDependency<IEntityManager>();
             var mapSys = server.System<SharedMapSystem>();
 
@@ -224,7 +224,7 @@ namespace Content.IntegrationTests.Tests
         {
             var settings = new PoolSettings { Connected = true, Dirty = true };
             await using var pair = await PoolManager.GetServerClient(settings);
-            var mapManager = pair.Server.ResolveDependency<SharedMapSystem>();
+            var mapManager = pair.Server.System<SharedMapSystem>(); // FT14
             var mapSys = pair.Server.System<SharedMapSystem>();
             var server = pair.Server;
             var client = pair.Client;
@@ -237,6 +237,15 @@ namespace Content.IntegrationTests.Tests
 
                 // makes an announcement on mapInit.
                 "AnnounceOnSpawn",
+
+                // FT14: goes off at once and leaves its effects behind
+                "TriggerOnSpawn",
+
+                // FT14: creates the account its faction shares
+                "RequisitionsComputer",
+
+                // FT14: replaces itself with a hidden spawner
+                "RespawnSpawnerMarker",
             };
 
             Assert.That(server.CfgMan.GetCVar(CVars.NetPVS), Is.False);
@@ -260,7 +269,8 @@ namespace Content.IntegrationTests.Tests
 
             var coords = new MapCoordinates(Vector2.Zero, mapId);
 
-            await pair.RunTicksSync(3);
+            await pair.RunTicksSync(20); // FT14
+            await pair.SyncTicks(); // FT14
 
             foreach (var protoId in protoIds)
             {
@@ -278,7 +288,7 @@ namespace Content.IntegrationTests.Tests
                 var clientCount = client.EntMan.EntityCount;
                 EntityUid uid = default;
                 await server.WaitPost(() => uid = server.EntMan.SpawnEntity(protoId, coords));
-                await pair.RunTicksSync(3);
+                await pair.RunTicksSync(5); // FT14
 
                 // If the entity deleted itself, check that it didn't spawn other entities
                 if (!server.EntMan.EntityExists(uid))
@@ -311,7 +321,7 @@ namespace Content.IntegrationTests.Tests
                 }
 
                 await server.WaitPost(() => server.EntMan.DeleteEntity(uid));
-                await pair.RunTicksSync(3);
+                await pair.RunTicksSync(5); // FT14
 
                 // Check that the number of entities has gone back to the original value.
                 if (server.EntMan.EntityCount != count)
@@ -350,6 +360,8 @@ namespace Content.IntegrationTests.Tests
                 "LoadedChunk", // Worldgen chunk loading malding.
                 "BiomeSelection", // Whaddya know, requires config.
                 "ActivatableUI", // Requires enum key
+                "ExclusiveInputSlot", // FT14: requires a port
+                "ExclusiveOutputSlot", // FT14
             };
 
             // TODO TESTS

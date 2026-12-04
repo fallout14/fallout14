@@ -117,7 +117,7 @@ namespace Content.IntegrationTests.Tests.Doors
 
             await server.WaitIdleAsync();
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var physicsSystem = entityManager.System<SharedPhysicsSystem>();
             var xformSystem = entityManager.System<SharedTransformSystem>();

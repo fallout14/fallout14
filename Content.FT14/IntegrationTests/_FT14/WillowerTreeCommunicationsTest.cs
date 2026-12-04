@@ -116,7 +116,7 @@ public sealed class WillowerTreeCommunicationsTest
                 return body;
             }
 
-            var shaman = SpawnWithJob("TribalShaman");
+            var superElder = SpawnWithJob("SuperElder");
             var elder = SpawnWithJob("TribalElder");
             var tribal = SpawnWithJob("Tribal");
             var tree = entities.SpawnEntity("TribalTree", map.GridCoords);
@@ -124,8 +124,8 @@ public sealed class WillowerTreeCommunicationsTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(treeMap.ActivatorJobs, Is.EquivalentTo(["TribalShaman", "TribalElder"]));
-                Assert.That(maps.CanOpenMap(shaman, treeMap), Is.True);
+                Assert.That(treeMap.ActivatorJobs, Is.EquivalentTo(["SuperElder", "TribalElder"]));
+                Assert.That(maps.CanOpenMap(superElder, treeMap), Is.True);
                 Assert.That(maps.CanOpenMap(elder, treeMap), Is.True);
                 Assert.That(maps.CanOpenMap(tribal, treeMap), Is.False);
                 Assert.That(maps.CanOpenMap(tribal, new WastelandMapComponent()), Is.True);
@@ -156,12 +156,12 @@ public sealed class WillowerTreeCommunicationsTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(treeSignal.Cooldown, Is.EqualTo(TimeSpan.Zero));
+                Assert.That(treeSignal.Cooldown, Is.EqualTo(TimeSpan.FromMinutes(10)));
                 Assert.That(treeSignal.MaxMessageLength, Is.EqualTo(128));
                 Assert.That(treeSignal.TargetDepartment, Is.EqualTo("Tribe"));
                 Assert.That(treeSignal.NearbyRange, Is.Zero);
                 Assert.That(treeSignal.OpenOnActivate, Is.False);
-                Assert.That(treeSignal.ActivatorJobs, Is.EquivalentTo(["TribalShaman", "TribalElder"]));
+                Assert.That(treeSignal.ActivatorJobs, Is.Null);
                 Assert.That(treeSignal.Verb, Is.EqualTo("willower-tree-announce-verb"));
                 Assert.That(treeSignal.BroadcastMessage, Is.EqualTo("willower-tree-announcement"));
                 Assert.That(treeSignal.CooldownMessage, Is.EqualTo("willower-tree-announcement-cooldown"));
@@ -188,7 +188,7 @@ public sealed class WillowerTreeCommunicationsTest
     }
 
     [Test]
-    public async Task TreeAnnouncementDeliversToLivingWillowersWithoutCooldown()
+    public async Task TreeAnnouncementDeliversToLivingWillowersAndStartsCooldown()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
@@ -228,7 +228,8 @@ public sealed class WillowerTreeCommunicationsTest
             {
                 Assert.That(signals.CanUse(shaman, component), Is.True);
                 Assert.That(signals.CanUse(elder, component), Is.True);
-                Assert.That(signals.CanUse(tribal, component), Is.False);
+                Assert.That(signals.CanUse(tribal, component), Is.True);
+                Assert.That(signals.CanUse(outsider, component), Is.False);
                 Assert.That(signals.GetRecipients(component),
                     Is.EquivalentTo(new[] { shaman, elder, tribal, superMutant, protectron }));
             });
@@ -246,7 +247,7 @@ public sealed class WillowerTreeCommunicationsTest
             });
 
             entities.EventBus.RaiseLocalEvent(tree, new SmokeSignalSendMessage("   ") { Actor = shaman });
-            entities.EventBus.RaiseLocalEvent(tree, new SmokeSignalSendMessage("unauthorized") { Actor = tribal });
+            entities.EventBus.RaiseLocalEvent(tree, new SmokeSignalSendMessage("unauthorized") { Actor = outsider });
             Assert.That(component.CooldownEnd, Is.Null);
 
             entities.RemoveComponent<ActorComponent>(shaman);
@@ -261,7 +262,7 @@ public sealed class WillowerTreeCommunicationsTest
             entities.EventBus.RaiseLocalEvent(tree, longMessage);
             var cooldownEnd = component.CooldownEnd;
 
-            Assert.That(cooldownEnd, Is.EqualTo(timing.CurTime));
+            Assert.That(cooldownEnd, Is.EqualTo(timing.CurTime + component.Cooldown));
 
             entities.EventBus.RaiseLocalEvent(tree, new SmokeSignalSendMessage("second") { Actor = elder });
             Assert.That(component.CooldownEnd, Is.EqualTo(cooldownEnd));

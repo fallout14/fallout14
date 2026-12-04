@@ -27,7 +27,7 @@ namespace Content.IntegrationTests.Tests
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var cfg = server.ResolveDependency<IConfigurationManager>();
             Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
 
@@ -36,6 +36,7 @@ namespace Content.IntegrationTests.Tests
                 mapSystem.CreateMap(out var mapId0);
                 // TODO: Properly find the "main" station grid.
                 var grid0 = mapManager.CreateGridEntity(mapId0);
+                entManager.RunMapInit(grid0.Owner, entManager.GetComponent<MetaDataComponent>(grid0.Owner)); // FT14: the loaded copy is initialized
                 mapLoader.TrySaveGrid(grid0.Owner, new ResPath("save load save 1.yml"));
                 mapSystem.CreateMap(out var mapId1);
                 EntityUid grid1 = default!;
@@ -71,7 +72,7 @@ namespace Content.IntegrationTests.Tests
 
             Assert.Multiple(() =>
             {
-                Assert.That(two, Is.EqualTo(one));
+                Assert.That(StripTime(two), Is.EqualTo(StripTime(one))); // FT14
                 var failed = TestContext.CurrentContext.Result.Assertions.FirstOrDefault();
                 if (failed != null)
                 {
@@ -91,7 +92,13 @@ namespace Content.IntegrationTests.Tests
             await pair.CleanReturnAsync();
         }
 
-        private const string TestMap = "Maps/pebble.yml";
+        // FT14: the header has the save time
+        private static string StripTime(string yaml)
+        {
+            return System.Text.RegularExpressions.Regex.Replace(yaml, @"(?m)^  time: .*$", string.Empty);
+        }
+
+        private const string TestMap = "Maps/Test/dev_map.yml"; // FT14: pebble.yml is gone
 
         /// <summary>
         ///     Loads the default map, runs it for 5 ticks, then assert that it did not change.
@@ -102,17 +109,24 @@ namespace Content.IntegrationTests.Tests
             await using var pair = await PoolManager.GetServerClient();
             var server = pair.Server;
             var mapLoader = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<MapLoaderSystem>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
 
             MapId mapId = default;
             var cfg = server.ResolveDependency<IConfigurationManager>();
             Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
 
-            // Load pebble.yml as uninitialized map, and save it to ensure it's up to date.
+            // Load the test map uninitialized, and save it to ensure it's up to date.
             server.Post(() =>
             {
                 Assert.That(mapLoader.TryLoadMap(new ResPath(TestMap), out var mapEnt, out _, new DeserializationOptions { InitializeMaps = false }), $"Failed to load test map {TestMap}");
                 mapId = mapEnt!.Value.Comp.MapId;
+            });
+
+            // FT14: conveyors touch the items on them in the first tick
+            server.RunTicks(1);
+
+            server.Post(() =>
+            {
                 mapLoader.TrySaveMap(mapId, new ResPath("load save ticks save 1.yml"));
             });
 
@@ -144,7 +158,7 @@ namespace Content.IntegrationTests.Tests
 
             Assert.Multiple(() =>
             {
-                Assert.That(two, Is.EqualTo(one));
+                Assert.That(StripTime(two), Is.EqualTo(StripTime(one))); // FT14
                 var failed = TestContext.CurrentContext.Result.Assertions.FirstOrDefault();
                 if (failed != null)
                 {
@@ -183,7 +197,7 @@ namespace Content.IntegrationTests.Tests
             var server = pair.Server;
 
             var mapLoader = server.System<MapLoaderSystem>();
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var userData = server.ResolveDependency<IResourceManager>().UserData;
             var cfg = server.ResolveDependency<IConfigurationManager>();
             Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
@@ -228,7 +242,7 @@ namespace Content.IntegrationTests.Tests
                 yamlB = await reader.ReadToEndAsync();
             }
 
-            Assert.That(yamlA, Is.EqualTo(yamlB));
+            Assert.That(StripTime(yamlA), Is.EqualTo(StripTime(yamlB))); // FT14
 
             await server.WaitPost(() => mapManager.DeleteMap(mapId));
             await pair.CleanReturnAsync();

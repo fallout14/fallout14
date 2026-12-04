@@ -18,7 +18,7 @@ namespace Content.IntegrationTests.Tests._Misfits;
 public sealed class DamageResistMixtureTests
 {
     [Test]
-    public async Task DamageResistMixture_ReducesIncomingDamage()
+    public async Task MedX_ReducesIncomingDamage()
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -38,9 +38,9 @@ public sealed class DamageResistMixtureTests
             treated = entityManager.SpawnEntity("MobHuman", map.GridCoords);
 
             Assert.That(
-                bloodstreamSystem.TryAddToChemicals(treated, new Solution("DamageResistMixture", FixedPoint2.New(5))),
+                bloodstreamSystem.TryAddToChemicals(treated, new Solution("MedX", FixedPoint2.New(5))),
                 Is.True,
-                "DamageResistMixture should enter the treated mob's bloodstream.");
+                "MedX should enter the treated mob's bloodstream.");
         });
 
         await pair.RunSeconds(4f);
@@ -50,7 +50,7 @@ public sealed class DamageResistMixtureTests
             Assert.That(
                 entityManager.HasComponent<MedXProtectionComponent>(treated),
                 Is.True,
-                "DamageResistMixture should apply MedXProtection after metabolism ticks.");
+                "MedX should apply MedXProtection after metabolism ticks.");
 
             var blunt = prototypeManager.Index<DamageTypePrototype>("Blunt");
             var incomingDamage = new DamageSpecifier(blunt, FixedPoint2.New(40));

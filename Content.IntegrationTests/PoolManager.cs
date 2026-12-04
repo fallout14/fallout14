@@ -38,7 +38,7 @@ public static partial class PoolManager
     /// Finds the fork resource root by walking up from the test binaries, so it also resolves for
     /// hosts that run from a deeper directory (benchmarks).
     /// </summary>
-    private static string FT14ResourceRoot()
+    internal static string FT14ResourceRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null)
@@ -74,7 +74,6 @@ public static partial class PoolManager
                 LoadConfigAndUserData = false,
                 LoadContentResources = !poolSettings.NoLoadContent,
             },
-            // FT14: MountOptions are filled in below, only when content resources are loaded.
             ContentAssemblies = new[]
             {
                 typeof(Shared.Entry.EntryPoint).Assembly,
@@ -83,7 +82,7 @@ public static partial class PoolManager
             }
         };
 
-        // FT14: second resource root
+        // FT14
         if (!poolSettings.NoLoadContent)
             options.Options.MountOptions.DirMounts.Add(FT14ResourceRoot());
 
@@ -179,7 +178,7 @@ public static partial class PoolManager
             LoadConfigAndUserData = false,
             // LoadContentResources = !poolSettings.NoLoadContent
         };
-        options.Options.MountOptions.DirMounts.Add(FT14ResourceRoot()); // FT14: second resource root
+        options.Options.MountOptions.DirMounts.Add(FT14ResourceRoot()); // FT14
 
         var logHandler = new PoolTestLogHandler("CLIENT");
         logHandler.ActivateContext(testOut);

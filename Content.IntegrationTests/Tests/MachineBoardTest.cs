@@ -22,7 +22,8 @@ public sealed class MachineBoardTest
         "MachineParticleAcceleratorEmitterStarboardCircuitboard",
         "MachineParticleAcceleratorEmitterForeCircuitboard",
         "MachineParticleAcceleratorEmitterPortCircuitboard",
-        "ParticleAcceleratorComputerCircuitboard"
+        "ParticleAcceleratorComputerCircuitboard",
+        "N14RobobrainMachineCircuitboard" // FT14: builds a player body, which can't be deconstructed
     };
 
     /// <summary>

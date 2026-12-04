@@ -32,6 +32,8 @@ public sealed class SandboxTest
             Options = new GameControllerOptions { LoadConfigAndUserData = false }
         };
 
+        options.Options.MountOptions.DirMounts.Add(PoolManager.FT14ResourceRoot()); // FT14
+
         options.BeforeStart += () =>
         {
             IoCManager.Resolve<IModLoader>().SetModuleBaseCallbacks(new ClientModuleTestingCallbacks

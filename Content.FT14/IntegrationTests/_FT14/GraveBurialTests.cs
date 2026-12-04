@@ -1,9 +1,12 @@
 // #Misfits Add - Integration test: verifies a dug grave can close over a nearby body and reopen it later.
 #nullable enable
 
+using System.Numerics;
 using Content.IntegrationTests.Pair;
 using Content.Server.Storage.EntitySystems;
 using Content.Shared.Burial.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Standing;
 using NUnit.Framework;
 using Robust.Shared.Containers;
@@ -35,11 +38,18 @@ public sealed class GraveBurialTests
         await server.WaitAssertion(() =>
         {
             grave = entityManager.SpawnEntity("CrateWoodenGrave", map.GridCoords);
-            user = entityManager.SpawnEntity("MobHumanDummy", map.GridCoords);
-            body = entityManager.SpawnEntity("MobHumanDummy", new EntityCoordinates(grave, 0.3f, 0f));
+            user = entityManager.SpawnEntity("MobHumanDummy", map.GridCoords.Offset(new Vector2(1f, 0f)));
+            body = entityManager.SpawnEntity("MobHuman", entityManager.GetComponent<TransformComponent>(grave).Coordinates.Offset(new Vector2(0.1f, 0f)));
 
             Assert.That(standingSystem.Down(body), Is.True);
+            // Living mobs without a player cannot be put into containers.
+            entityManager.System<MobStateSystem>().ChangeMobState(body, MobState.Dead);
+        });
 
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
             Assert.That(entityManager.TryGetComponent(grave, out graveComp), Is.True);
             Assert.That(graveComp, Is.Not.Null);
 

@@ -24,7 +24,7 @@ public sealed class SalvageTest
 
         var entManager = server.ResolveDependency<IEntityManager>();
         var mapLoader = entManager.System<MapLoaderSystem>();
-        var mapManager = server.ResolveDependency<SharedMapSystem>();
+        var mapManager = server.System<SharedMapSystem>(); // FT14
         var prototypeManager = server.ResolveDependency<IPrototypeManager>();
         var cfg = server.ResolveDependency<IConfigurationManager>();
         var mapSystem = entManager.System<SharedMapSystem>();
@@ -38,8 +38,8 @@ public sealed class SalvageTest
 
                 try
                 {
-                    Assert.That(mapLoader.TryLoadMap(mapFile, out var loadedMap, out var loadedGrids));
-                    Assert.That(loadedGrids, Is.Not.Empty);
+                    // FT14
+                    Assert.That(mapLoader.TryLoadGrid(mapFile, out var loadedMap, out _));
                     mapManager.DeleteMap(loadedMap!.Value.Comp.MapId);
                 }
                 catch (Exception ex)

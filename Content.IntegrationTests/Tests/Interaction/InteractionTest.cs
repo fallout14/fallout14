@@ -140,6 +140,7 @@ public abstract partial class InteractionTest
   - type: DoAfter
   - type: Hands
   - type: ComplexInteraction
+  - type: Special # FT14: construction needs intelligence
   - type: MindContainer
   - type: Stripping
   - type: Puller
@@ -158,7 +159,7 @@ public abstract partial class InteractionTest
         // server dependencies
         SEntMan = Server.ResolveDependency<IEntityManager>();
         TileMan = Server.ResolveDependency<ITileDefinitionManager>();
-        MapMan = Server.ResolveDependency<SharedMapSystem>();
+        MapMan = Server.System<SharedMapSystem>(); // FT14
         ProtoMan = Server.ResolveDependency<IPrototypeManager>();
         Factory = Server.ResolveDependency<IComponentFactory>();
         STiming = Server.ResolveDependency<IGameTiming>();

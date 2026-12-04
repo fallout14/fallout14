@@ -34,7 +34,7 @@ public sealed class SlippingTest : MovementTest
     public async Task BananaSlipTest()
     {
         var sys = SEntMan.System<SlipTestSystem>();
-        var sprintWalks = sys.Config.GetCVar(CCVars.DefaultWalk);
+        var sprintWalks = SEntMan.GetComponent<Content.Shared.Movement.Components.InputMoverComponent>(SPlayer).DefaultSprinting; // FT14: the test mob has no mind, so it ignores the CVar
         await SpawnTarget("TrashBananaPeel");
 
         // var modifier = Comp<MovementSpeedModifierComponent>(Player).SprintSpeedModifier;

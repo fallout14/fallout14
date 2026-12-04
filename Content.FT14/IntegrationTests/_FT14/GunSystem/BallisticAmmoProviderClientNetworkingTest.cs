@@ -65,8 +65,8 @@ public sealed partial class BallisticAmmoProviderNetworkTests : BallisticAmmoPro
         await pair.SyncTicks();
         await pair.RunTicksSync(10);
 
-        await Interact(EngineKeyFunctions.Use, BoundKeyState.Down, testMap.GridCoords, ammoClientEmpty);
-        await Interact(EngineKeyFunctions.Use, BoundKeyState.Up, testMap.GridCoords, ammoClientEmpty);
+        await Interact(EngineKeyFunctions.Use, BoundKeyState.Down, testMap.CGridCoords, ammoClientEmpty);
+        await Interact(EngineKeyFunctions.Use, BoundKeyState.Up, testMap.CGridCoords, ammoClientEmpty);
 
         await pair.RunTicksSync(2);
         await pair.SyncTicks();

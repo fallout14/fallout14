@@ -128,10 +128,12 @@ public abstract partial class SharedGunSystem
             comp.UnspawnedCount = 0;
         }
         //  default value
-        else if (comp.UnspawnedCount == DEFAULT_AMMO)
+        // FT14 Begin: fill only after map init, or saved maps store the count. Without an ammo prototype guns start empty
+        else if (comp.UnspawnedCount == DEFAULT_AMMO && LifeStage(uid) >= EntityLifeStage.MapInitialized)
         {
-            comp.UnspawnedCount = Math.Clamp(Math.Min(comp.Capacity, comp.Capacity - comp.Container.ContainedEntities.Count), 0, comp.Capacity);
+            comp.UnspawnedCount = comp.Proto is null ? 0 : Math.Clamp(Math.Min(comp.Capacity, comp.Capacity - comp.Container.ContainedEntities.Count), 0, comp.Capacity);
         }
+        // FT14 End
 
         if (comp.Container.ContainedEntities.Count > comp.Capacity)
         {

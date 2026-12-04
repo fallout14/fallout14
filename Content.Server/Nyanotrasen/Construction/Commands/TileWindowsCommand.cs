@@ -28,7 +28,7 @@ namespace Content.Server.Construction.Commands
         {
             var player = shell.Player;
             var entityManager = IoCManager.Resolve<IEntityManager>();
-            var lookup = IoCManager.Resolve<EntityLookupSystem>();
+            var lookup = entityManager.System<EntityLookupSystem>(); // FT14
             var mapSystem = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<SharedMapSystem>();
 
             EntityUid? gridId;

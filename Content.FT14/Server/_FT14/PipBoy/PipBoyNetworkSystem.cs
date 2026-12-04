@@ -5,6 +5,7 @@ using Content.Server.Power.Components;
 using Content.Shared._Misfits.PipBoy;
 using Content.Shared.Access.Components;
 using Content.Shared.DeltaV.NanoChat;
+using Content.Shared.GameTicking;
 using Content.Shared.Radio.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -28,6 +29,21 @@ public sealed class PipBoyNetworkSystem : SharedPipBoyNetworkSystem
     // Global dead drop registry.
     private readonly Dictionary<uint, PipBoyDeadDrop> _deadDrops = new();
     private uint _nextDeadDropId = 1;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent ev)
+    {
+        _groups.Clear();
+        _nextGroupId = 1;
+        _deadDrops.Clear();
+        _nextDeadDropId = 1;
+    }
 
     #region Groups
 

@@ -34,6 +34,5 @@ public sealed class RadioTowerSystem : EntitySystem
             return;
 
         tower.Comp.Activated = activated;
-        Dirty(tower);
     }
 }

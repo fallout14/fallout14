@@ -310,7 +310,7 @@ public sealed partial class InteractorSystem : EntitySystem
 
     private void UpdateToolAppearance(EntityUid uid)
     {
-        var state = _hands.GetActiveItem(uid) is not null
+        var state = TryComp<HandsComponent>(uid, out var hands) && _hands.GetActiveItem((uid, hands)) is not null
             ? InteractorState.Inactive
             : InteractorState.Empty;
         UpdateAppearance(uid, state);

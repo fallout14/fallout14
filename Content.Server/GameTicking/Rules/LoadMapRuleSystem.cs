@@ -39,13 +39,16 @@ public sealed class LoadMapRuleSystem : GameRuleSystem<LoadMapRuleComponent>
         {
             var gameMap = _prototypeManager.Index(comp.GameMap.Value);
             grids = GameTicker.LoadGameMap(gameMap, mapId, new MapLoadOptions());
+            // FT14: loading recreates the map uninitialized
+            if (!_map.IsInitialized(mapId))
+                _map.InitializeMap(mapId);
         }
         else if (comp.MapPath is {} path)
         {
             // Delete pre-created map and use TryLoadMapWithId instead of TryMergeMap.
             // TryMergeMap doesn't support grid-maps (entities that are both map and grid).
             Del(mapUid);
-            if (!_mapLoader.TryLoadMapWithId(mapId, path, out _, out var roots))
+            if (!_mapLoader.TryLoadMapWithId(mapId, path, out _, out var roots, new DeserializationOptions { InitializeMaps = true })) // FT14: stays paused otherwise
             {
                 Log.Error($"Failed to load map from {path}!");
                 ForceEndSelf(uid, rule);

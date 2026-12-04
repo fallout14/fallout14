@@ -27,8 +27,8 @@ public sealed class AddMapAtmosCommand : LocalizedCommands
         }
 
         int.TryParse(args[0], out var id);
-        var map = _entities.System<SharedMapSystem>().GetMap(new MapId(id));
-        if (!map.IsValid())
+        // FT14: GetMap throws on a missing map
+        if (!_entities.System<SharedMapSystem>().TryGetMap(new MapId(id), out var mapUid) || mapUid is not { } map)
         {
             shell.WriteError(Loc.GetString("cmd-parse-failure-mapid",  ("arg", args[0])));
             return;

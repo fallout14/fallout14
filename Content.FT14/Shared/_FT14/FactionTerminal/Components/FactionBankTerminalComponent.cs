@@ -35,8 +35,8 @@ public sealed partial class FactionBankTerminalComponent : Component
     /// <summary>
     /// Placement key ("MapName:TileX:TileY") assigned by FactionBankTerminalSystem when
     /// the terminal is first placed.  Used during shutdown to locate and remove the
-    /// correct record from atm_placements.json without re-querying the transform.
+    /// stored placement record without re-querying the transform.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public string PlacementKey = string.Empty;
 }

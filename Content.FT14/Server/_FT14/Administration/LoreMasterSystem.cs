@@ -246,7 +246,6 @@ public sealed class LoreMasterSystem : EntitySystem
         var issuerKey = FactionIssuer.GetValueOrDefault(msg.FactionId, "unknown");
         var objComp = Comp<ObjectiveComponent>(uid);
         objComp.Issuer = issuerKey;
-        Dirty(uid, objComp);
 
         _minds.AddObjective(mindId, mind, uid);
 

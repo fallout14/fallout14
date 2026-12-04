@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Content.Server.Actions;
 using Content.Shared._Misfits.TribalHunt;
 using Content.Shared._Misfits.Warcry;
+using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
@@ -84,6 +85,15 @@ public sealed class TribalHuntSystem : EntitySystem
         SubscribeLocalEvent<MinorHuntCreatureComponent, MobStateChangedEvent>(OnMinorHuntCreatureKilled);
         SubscribeLocalEvent<MinorHuntCreatureComponent, ComponentShutdown>(OnMinorHuntCreatureShutdown);
         SubscribeNetworkEvent<TribalHuntJoinRequestEvent>(OnJoinRequest);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent ev)
+    {
+        // Targets go with the round. Ending the hunt first keeps their deletion
+        // from being reported as a failed hunt.
+        if (_stage != TribalHuntStage.Inactive)
+            EndHunt(Loc.GetString("tribal-hunt-gui-status-idle"), cleanupTargets: false);
     }
 
     public override void Update(float frameTime)

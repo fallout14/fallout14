@@ -1779,6 +1779,7 @@ namespace Content.Client.Lobby.UI
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
             ShutdownLoadoutSheet(); // #Cythisiax Added
+            ShutdownRankPicker(); // FT14
         }
 
         private void SetAge(int newAge)

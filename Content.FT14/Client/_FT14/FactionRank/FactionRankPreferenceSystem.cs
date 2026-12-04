@@ -24,7 +24,9 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
     private static readonly TimeSpan CacheTime = TimeSpan.FromMinutes(1);
 
     private readonly Dictionary<string, (FactionRankOptionsEvent Options, TimeSpan Received)> _options = new();
-    private readonly HashSet<string> _requested = new();
+    // When each outstanding request was sent. The server does not answer a failed read, so a request
+    // older than CacheTime counts as lost and may be sent again.
+    private readonly Dictionary<string, TimeSpan> _requested = new();
 
     public event Action<string>? OptionsUpdated;
 
@@ -40,6 +42,30 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
         OptionsUpdated?.Invoke(ev.CharacterName);
     }
 
+    // Drops requests that were never answered and tells the open menus, which redraw and ask again.
+    public override void Update(float frameTime)
+    {
+        if (_requested.Count == 0)
+            return;
+
+        var now = _timing.RealTime;
+        List<string>? lost = null;
+        foreach (var (name, sent) in _requested)
+        {
+            if (now - sent >= CacheTime)
+                (lost ??= new()).Add(name);
+        }
+
+        if (lost == null)
+            return;
+
+        foreach (var name in lost)
+        {
+            _requested.Remove(name);
+            OptionsUpdated?.Invoke(name);
+        }
+    }
+
     public bool TryGetOptions(string characterName, [NotNullWhen(true)] out FactionRankOptionsEvent? options)
     {
         options = null;
@@ -50,8 +76,12 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
             fresh = _timing.RealTime - cached.Received < CacheTime;
         }
 
-        if (!fresh && _requested.Add(characterName))
+        var now = _timing.RealTime;
+        if (!fresh && (!_requested.TryGetValue(characterName, out var sent) || now - sent >= CacheTime))
+        {
+            _requested[characterName] = now;
             RaiseNetworkEvent(new RequestFactionRankOptionsEvent(characterName));
+        }
 
         return options != null;
     }

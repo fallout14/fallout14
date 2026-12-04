@@ -24,6 +24,14 @@ public sealed class RoundTimerSystem : EntitySystem
         SubscribeNetworkEvent<RoundTimerUpdatedEvent>(OnRoundTimerUpdated);
     }
 
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        if (_deadline != TimeSpan.Zero)
+            _clyde.SetWindowTitle(_gameController.GameTitle());
+    }
+
     private void OnRoundTimerUpdated(RoundTimerUpdatedEvent ev)
     {
         _deadline = ev.Deadline;

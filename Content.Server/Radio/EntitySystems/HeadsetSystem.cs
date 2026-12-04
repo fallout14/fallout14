@@ -32,6 +32,7 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<HeadsetComponent, MapInitEvent>(OnMapInit); // FT14
         SubscribeLocalEvent<HeadsetComponent, RadioReceiveEvent>(OnHeadsetReceive);
         SubscribeLocalEvent<HeadsetComponent, EncryptionChannelsChangedEvent>(OnKeysChanged);
         SubscribeLocalEvent<HeadsetComponent, InventoryRelayedEvent<GetVerbsEvent<EquipmentVerb>>>(OnGetEquipmentVerbs);
@@ -137,7 +138,7 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
             if (!disabledChannels.Channels.Add(channelId))
                 return;
 
-            Dirty(uid, disabledChannels);
+            // Dirty(uid, disabledChannels); // FT14: not a networked component
         }
         else
         {
@@ -149,8 +150,7 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
 
             if (disabledChannels.Channels.Count == 0)
                 RemComp<DisabledEncryptionChannelsComponent>(uid);
-            else
-                Dirty(uid, disabledChannels);
+            // else Dirty(uid, disabledChannels); // FT14: not a networked component
         }
 
         _encryptionKeys.UpdateChannels(uid, holder);
@@ -158,7 +158,18 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
 
     private void OnKeysChanged(EntityUid uid, HeadsetComponent component, EncryptionChannelsChangedEvent args)
     {
+        // FT14: adding ActiveRadio before map init would save it into the map.
+        // OnMapInit applies the channels instead.
+        if (LifeStage(uid) < EntityLifeStage.MapInitialized)
+            return;
+
         UpdateRadioChannels(uid, component, args.Component);
+    }
+
+    // FT14 method
+    private void OnMapInit(Entity<HeadsetComponent> ent, ref MapInitEvent args)
+    {
+        UpdateRadioChannels(ent, ent.Comp);
     }
 
     private void UpdateRadioChannels(EntityUid uid, HeadsetComponent headset, EncryptionKeyHolderComponent? keyHolder = null)

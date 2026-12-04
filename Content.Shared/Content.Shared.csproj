@@ -17,7 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Content.Shared.Database\Content.Shared.Database.csproj" />
   </ItemGroup>
-  <!-- FT14: compile the fork shared tree (Content.FT14/Shared) into this assembly. -->
+  <!-- FT14 -->
   <ItemGroup>
     <Compile Include="..\Content.FT14\Shared\**\*.cs" LinkBase="Content.FT14" />
   </ItemGroup>

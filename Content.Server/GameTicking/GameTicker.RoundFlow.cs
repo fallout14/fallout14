@@ -17,6 +17,7 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components; // FT14
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -174,8 +175,28 @@ namespace Content.Server.GameTicking
                 EntityManager.DeleteEntity(existingMapUid);
             }
 
-            _map.TryLoadMapWithId(targetMapId, ev.GameMap.MapPath, out _, out var grids,
-                offset: ev.Options.Offset, rot: ev.Options.Rotation);
+            // FT14 Begin: grid-only files need a map created for them.
+            // A failed load throws here instead of at GetMap below.
+            HashSet<Entity<MapGridComponent>>? grids;
+            bool loaded;
+            if (ev.GameMap.IsGrid)
+            {
+                _mapManager.CreateMap(targetMapId, runMapInit: false);
+                loaded = _map.TryLoadGrid(targetMapId, ev.GameMap.MapPath, out var grid,
+                    offset: ev.Options.Offset, rot: ev.Options.Rotation);
+                grids = grid is { } gridEnt ? [gridEnt] : null;
+                if (!loaded)
+                    _mapManager.DeleteMap(targetMapId);
+            }
+            else
+            {
+                loaded = _map.TryLoadMapWithId(targetMapId, ev.GameMap.MapPath, out _, out grids,
+                    offset: ev.Options.Offset, rot: ev.Options.Rotation);
+            }
+
+            if (!loaded)
+                throw new InvalidOperationException($"Failed to load game map {map.ID} from {ev.GameMap.MapPath}");
+            // FT14 End
 
             _metaData.SetEntityName(_mapManager.GetMap(targetMapId), $"station map - {map.MapName}");
 

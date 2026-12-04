@@ -781,7 +781,6 @@ public sealed class WastelandMapSystem : EntitySystem
             if (!comp.Channels.Add(channelId))
                 return false;
 
-            Dirty(uid, comp);
             return true;
         }
 
@@ -793,8 +792,6 @@ public sealed class WastelandMapSystem : EntitySystem
 
         if (existing.Channels.Count == 0)
             RemComp<DisabledEncryptionChannelsComponent>(uid);
-        else
-            Dirty(uid, existing);
 
         return true;
     }

@@ -33,6 +33,12 @@ public sealed partial class GameMapPrototype : IPrototype
     [DataField("mapPath", required: true)]
     public ResPath MapPath { get; private set; } = default!;
 
+    /// <summary>
+    /// Whether the file only contains a grid and needs a map to be created for it.
+    /// </summary>
+    [DataField] // FT14
+    public bool IsGrid { get; private set; }
+
     [DataField("stations", required: true)]
     private Dictionary<string, StationConfig> _stations = new();
 

@@ -34,10 +34,10 @@ namespace Content.Server._N14.Support
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<VertibirdSupportComponent, ComponentStartup>(OnStartup);
+            SubscribeLocalEvent<VertibirdSupportComponent, MapInitEvent>(OnMapInit); // FT14
         }
 
-        private void OnStartup(EntityUid uid, VertibirdSupportComponent component, ComponentStartup args)
+        private void OnMapInit(EntityUid uid, VertibirdSupportComponent component, MapInitEvent args) // FT14
         {
             component.StartTime = TimeSpan.Zero;
             component.ShotsFired = 0;

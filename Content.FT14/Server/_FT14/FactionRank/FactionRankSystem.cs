@@ -106,11 +106,13 @@ public sealed class FactionRankSystem : EntitySystem
     {
         var characterName = Comp<FactionRankHolderComponent>(mob).CharacterName;
         FactionCharacterRank? row = null;
+        var loaded = false;
 
         try
         {
             var rows = await _db.GetFactionCharacterRanksAsync(player.UserId.UserId, characterName);
             row = rows.FirstOrDefault(r => r.Ladder == job.ID);
+            loaded = true;
         }
         catch (Exception e)
         {
@@ -136,7 +138,7 @@ public sealed class FactionRankSystem : EntitySystem
         if (held < 0 || held > max)
         {
             held = max;
-            save = true;
+            save = loaded; // after a failed read, saving would clear a granted rank
         }
 
         holder.HeldRank = pins[held].Pin.Id;
@@ -385,7 +387,9 @@ public sealed class FactionRankSystem : EntitySystem
     private async void OnRequestOptions(RequestFactionRankOptionsEvent ev, EntitySessionEventArgs args)
     {
         var session = args.SenderSession;
-        var rows = await LoadRows(session, ev.CharacterName);
+        if (await LoadRows(session, ev.CharacterName) is not { } rows)
+            return;
+
         RaiseNetworkEvent(new FactionRankOptionsEvent(ev.CharacterName, BuildOptions(session, rows)), session);
     }
 
@@ -395,7 +399,9 @@ public sealed class FactionRankSystem : EntitySystem
         if (!_proto.TryIndex<JobPrototype>(ev.Job, out var job) || job.Rank is not { Pins.Count: > 0 } rank)
             return;
 
-        var rows = await LoadRows(session, ev.CharacterName);
+        if (await LoadRows(session, ev.CharacterName) is not { } rows)
+            return;
+
         var row = rows.FirstOrDefault(r => r.Ladder == job.ID);
 
         var max = MaxIndex(rank.Pins, EarnedIndex(session, job), row?.GrantedRank, row?.GrantCapped ?? false);
@@ -426,7 +432,7 @@ public sealed class FactionRankSystem : EntitySystem
         RaiseNetworkEvent(new FactionRankOptionsEvent(ev.CharacterName, BuildOptions(session, rows)), session);
     }
 
-    private async Task<List<FactionCharacterRank>> LoadRows(ICommonSession session, string characterName)
+    private async Task<List<FactionCharacterRank>?> LoadRows(ICommonSession session, string characterName)
     {
         try
         {
@@ -435,7 +441,7 @@ public sealed class FactionRankSystem : EntitySystem
         catch (Exception e)
         {
             Log.Error($"Failed to load faction ranks for {session.Name} ({characterName}): {e}");
-            return new List<FactionCharacterRank>();
+            return null;
         }
     }
 

@@ -137,8 +137,13 @@ public sealed class RoundCountdownSystem : EntitySystem
 
         var vote = _voteManager.CreateVote(options);
 
+        var roundId = _ticker.RoundId;
         vote.OnFinished += (_, _) =>
         {
+            // The round can end or restart while the vote is still open. RoundId only changes on restart.
+            if (_ticker.RoundId != roundId || _ticker.RunLevel != GameRunLevel.InRound)
+                return;
+
             var votesYes = vote.VotesPerOption["yes"];
             var votesNo = vote.VotesPerOption["no"];
             var totalConnected = _playerManager.Sessions

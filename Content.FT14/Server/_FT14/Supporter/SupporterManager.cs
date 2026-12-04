@@ -40,7 +40,8 @@ public sealed class SupporterManager : ISupporterManager, ISharedSupporterManage
         // #Cythisiax Added - net message so the client can gate supporter-exclusive features
         _net.RegisterNetMessage<MsgSyncSupporterData>();
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
-        _loadTask = Task.Run(LoadAsync);
+        // Started on the main thread: the continuation reads the session list.
+        _loadTask = LoadAsync();
     }
 
     // #Cythisiax Added - push tier to clients as soon as a player connects

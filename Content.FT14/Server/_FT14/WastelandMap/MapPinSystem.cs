@@ -57,7 +57,6 @@ public sealed class MapPinSystem : EntitySystem
         var pin = EntityManager.SpawnEntity(null, _transform.GetMapCoordinates(actor));
         var marker = EnsureComp<GlobalMapPinComponent>(pin);
         marker.Label = label;
-        Dirty(pin, marker);
 
         UpdateManager(ent);
     }

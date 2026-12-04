@@ -15,7 +15,9 @@ using Content.Server.GameTicking;
 using Content.Shared._Misfits.PersistentSpawn;
 using Content.Shared.Administration;
 using Content.Shared.Decals;
+using Content.Shared.GameTicking;
 using Robust.Server.GameObjects;
+using Robust.Shared.Asynchronous;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -36,6 +38,8 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
     [Dependency] private readonly IResourceManager _resourceManager = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly SharedMapSystem _mapManager = default!;
+    [Dependency] private readonly GameTicker _gameTicker = default!;
+    [Dependency] private readonly ITaskManager _taskManager = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private readonly TransformSystem _transformSystem = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
@@ -83,6 +87,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
 
         // Listen for round start to re-spawn all persistent entities, tiles, and decals
         SubscribeLocalEvent<RoundStartedEvent>(OnRoundStarted);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _spawnQueue.Clear());
 
         // Listen for network requests from admin clients
         SubscribeNetworkEvent<PersistentSpawnRequestEvent>(OnSpawnRequest);
@@ -102,24 +107,19 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
     {
         // Wait for the initial DB load to complete before spawning.
         // On a normal server boot this is already done; on a fast restart it blocks briefly.
-        _initLoadTask.GetAwaiter().GetResult();
+        // Pumps the main thread while waiting, the load needs it to continue.
+        _taskManager.BlockWaitOnTask(_initLoadTask);
 
         _uidToPersistenceId.Clear();
         // NOTE: Do NOT reload records from DB here.
         // In-memory dictionaries are always kept in sync by spawn/erase handlers,
         // and Initialize() loads from DB on server startup.
 
-        // Find the first non-nullspace map (the game map that was loaded).
-        MapId? targetMap = null;
-        foreach (var mapId in _mapManager.GetAllMapIds())
-        {
-            if (mapId == MapId.Nullspace)
-                continue;
-            targetMap = mapId;
-            break;
-        }
+        // Records hold no map, so they are placed on the main station map.
+        // It is not always the first map enumerated.
+        var targetMap = _gameTicker.DefaultMap;
 
-        if (targetMap == null)
+        if (!_mapManager.MapExists(targetMap))
         {
             _log.Warning("No valid map found for persistent respawn.");
             return;
@@ -136,7 +136,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
                 continue;
             }
 
-            _spawnQueue.Enqueue((id, record, targetMap.Value));
+            _spawnQueue.Enqueue((id, record, targetMap));
         }
 
         _log.Info($"Queued {_spawnQueue.Count} persistent entities for batch spawning.");
@@ -151,7 +151,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
                 continue;
             }
 
-            var mapCoords = new MapCoordinates(new Vector2(tileRec.X, tileRec.Y), targetMap.Value);
+            var mapCoords = new MapCoordinates(new Vector2(tileRec.X, tileRec.Y), targetMap);
             if (!_mapManager.TryFindGridAt(mapCoords, out var gridUid, out var grid))
                 continue;
 
@@ -172,7 +172,7 @@ public sealed class MisfitsPersistentSpawnSystem : EntitySystem
                 continue;
             }
 
-            var mapCoords = new MapCoordinates(new Vector2(rec.X, rec.Y), targetMap.Value);
+            var mapCoords = new MapCoordinates(new Vector2(rec.X, rec.Y), targetMap);
             if (!_mapManager.TryFindGridAt(mapCoords, out var gridUid, out _))
                 continue;
 

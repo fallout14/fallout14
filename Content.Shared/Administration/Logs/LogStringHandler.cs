@@ -69,6 +69,14 @@ public ref struct LogStringHandler
     public void AppendFormatted<T>(T value, string? format, [CallerArgumentExpression("value")] string? argument = null)
     {
         AddFormat(format, value, argument);
+
+        // FT14: the format names the value, but a Guid throws on any format it doesn't know
+        if (value is Guid guid)
+        {
+            _handler.AppendFormatted(guid);
+            return;
+        }
+
         _handler.AppendFormatted(value, format);
     }
 
@@ -81,6 +89,14 @@ public ref struct LogStringHandler
     public void AppendFormatted<T>(T value, int alignment, string? format, [CallerArgumentExpression("value")] string? argument = null)
     {
         AddFormat(format, value, argument);
+
+        // FT14: the format names the value, but a Guid throws on any format it doesn't know
+        if (value is Guid guid)
+        {
+            _handler.AppendFormatted(guid, alignment);
+            return;
+        }
+
         _handler.AppendFormatted(value, alignment, format);
     }
 

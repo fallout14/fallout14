@@ -12,7 +12,7 @@ public sealed partial class N14ExpeditionExitComponent : Component
     /// The expedition map entity this exit belongs to.
     /// Used to look up the return coordinates.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public EntityUid ExpeditionMap;
 
 }

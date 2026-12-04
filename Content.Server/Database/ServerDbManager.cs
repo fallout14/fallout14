@@ -376,7 +376,7 @@ namespace Content.Server.Database
         /// <summary>
         /// Create or update a character's persistent multi-currency balances.
         /// </summary>
-        Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0);
+        Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars, int silver, int gold, int legionDenarii, int prewarMoney); // FT14
 
         #endregion
 
@@ -1213,7 +1213,7 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.GetCharacterCurrencyAsync(playerId, characterName, cancel));
         }
 
-        public Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+        public Task UpsertCharacterCurrencyAsync(Guid playerId, string characterName, int bottlecaps, int ncrDollars, int silver, int gold, int legionDenarii, int prewarMoney) // FT14
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.UpsertCharacterCurrencyAsync(playerId, characterName, bottlecaps, ncrDollars, silver, gold, legionDenarii, prewarMoney));
@@ -1623,6 +1623,8 @@ namespace Content.Server.Database
                 SetupLogging(builder);
                 // #Cythisiax Add - Suppress pending model changes warning for hand-written migrations
                 builder.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
+                // FT14: logged as an error for old migrations that work fine
+                builder.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.NonTransactionalMigrationOperationWarning));
                 return builder.Options;
             };
         }

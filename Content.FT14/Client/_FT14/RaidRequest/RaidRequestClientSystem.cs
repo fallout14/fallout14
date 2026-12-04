@@ -90,6 +90,9 @@ public sealed class RaidRequestClientSystem : EntitySystem
         _concludedWindow?.ForceClose();
         _concludedWindow = null;
         _conclusionQueue.Clear();
+        // Last: UnregisterCommand throws if a command was never registered.
+        _conHost.UnregisterCommand("raid");
+        _conHost.UnregisterCommand("raidjoin");
     }
 
     // ── /raid console command ─────────────────────────────────────────────

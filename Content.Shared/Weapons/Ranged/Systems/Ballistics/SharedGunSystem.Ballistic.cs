@@ -358,7 +358,7 @@ public abstract partial class SharedGunSystem
         // also why we always dirty inserts to make sure containers are updated correctly
         int spawnedDelayOrPredicted = Math.Min(giverComp.SpawnedCountPredict, giverComp.Container.Count);
         int ammoToRemove = Math.Min(spawnedDelayOrPredicted, args.Shots);
-        int ammoToSpawn = Math.Min(giverComp.UnspawnedCount, args.Shots - ammoToRemove);
+        int ammoToSpawn = Math.Min(Math.Max(giverComp.UnspawnedCount, 0), args.Shots - ammoToRemove); // FT14: UnspawnedCount is -1 until map init
 
         int toRemCounter = ammoToRemove;
         int index = spawnedDelayOrPredicted - 1;

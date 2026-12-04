@@ -234,7 +234,7 @@ namespace Content.Server.Strip
 
             if (_inventorySystem.TryGetSlotEntity(target, slot, out _))
             {
-                _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-occupied", ("owner", target)), user);
+                _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-occupied-message", ("owner", target)), user); // FT14
                 return false;
             }
 

@@ -20,7 +20,6 @@ public sealed partial class TemperatureDamageMutationSystem : EntitySystem
             return;
         comp.ColdDamageThreshold += ent.Comp.ColdOffset;
         comp.HeatDamageThreshold += ent.Comp.HeatOffset;
-        Dirty(args.Target, comp);
     }
 
     private void OnRemoved(Entity<TemperatureDamageMutationComponent> ent, ref MutationRemovedEvent args)
@@ -29,6 +28,5 @@ public sealed partial class TemperatureDamageMutationSystem : EntitySystem
             return;
         comp.ColdDamageThreshold -= ent.Comp.ColdOffset;
         comp.HeatDamageThreshold -= ent.Comp.HeatOffset;
-        Dirty(args.Target, comp);
     }
 }

@@ -150,10 +150,12 @@ public sealed class DrugSpecialBoostSystem : EntitySystem
 
             // Agility boost was active — force a speed recalculation on expiry
             // so the player is not stuck with the bonus after the drug wears off.
-            if (ent.Comp.AgilityBoost != 0)
-                _speedModifier.RefreshMovementSpeedModifiers(ent.Owner);
-
+            // The component has to be gone first or its bonus is applied again.
+            var refreshSpeed = ent.Comp.AgilityBoost != 0;
             RemComp<DrugSpecialBoostComponent>(ent.Owner);
+
+            if (refreshSpeed)
+                _speedModifier.RefreshMovementSpeedModifiers(ent.Owner);
         }
     }
 

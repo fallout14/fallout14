@@ -71,7 +71,6 @@ public sealed class SetWarpIdCommand : IConsoleCommand
         if (_entManager.TryGetComponent<WarperComponent>(entity, out var warper))
         {
             warper.ID = destinationId;
-            _entManager.Dirty(entity, warper);
             changedAny = true;
         }
 
@@ -81,7 +80,6 @@ public sealed class SetWarpIdCommand : IConsoleCommand
             if (location != null)
                 warpPoint.Location = location;
 
-            _entManager.Dirty(entity, warpPoint);
             changedAny = true;
         }
 

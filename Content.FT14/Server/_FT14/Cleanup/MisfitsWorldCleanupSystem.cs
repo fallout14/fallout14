@@ -38,7 +38,8 @@ public sealed class MisfitsWorldCleanupSystem : EntitySystem
 
         // Covers both regular puddles AND footprint entities (Footstep prototype
         // also carries PuddleComponent).
-        SubscribeLocalEvent<PuddleComponent, ComponentStartup>(OnPuddleStartup);
+        // MapInit, not ComponentStartup: a despawn timer added at startup would be written into saved maps.
+        SubscribeLocalEvent<PuddleComponent, MapInitEvent>(OnPuddleMapInit);
 
         // Giblets are thrown with impulse during gibbing. When they land, we tag
         // them for cleanup. This handles the vast majority of gib scenarios.
@@ -103,7 +104,7 @@ public sealed class MisfitsWorldCleanupSystem : EntitySystem
             QueueDel(uid);
     }
 
-    private void OnPuddleStartup(EntityUid uid, PuddleComponent comp, ComponentStartup args)
+    private void OnPuddleMapInit(EntityUid uid, PuddleComponent comp, MapInitEvent args)
     {
         if (TerminatingOrDeleted(uid))
             return;

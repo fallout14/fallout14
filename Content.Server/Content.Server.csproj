@@ -35,7 +35,7 @@
     <Folder Include="GameTicking\Components\" />
     <Folder Include="Objectives\Interfaces\" />
   </ItemGroup>
-  <!-- FT14: compile the fork server tree (Content.FT14/Server) into this assembly. -->
+  <!-- FT14 -->
   <ItemGroup>
     <Compile Include="..\Content.FT14\Server\**\*.cs" LinkBase="Content.FT14" />
   </ItemGroup>

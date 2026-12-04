@@ -3,6 +3,7 @@
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Mind;
@@ -35,6 +36,13 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
 
     // #Misfits Add - Sawmill for data system logging
     private ISawmill _log = default!;
+
+    // Entities with a database load in flight.
+    private readonly HashSet<EntityUid> _loading = new();
+
+    // Last queued database operation per character. Saves and loads for one character run in call order,
+    // otherwise an older record can commit after a newer one.
+    private readonly Dictionary<(Guid, string), Task> _dbQueue = new();
 
     public override void Initialize()
     {
@@ -213,9 +221,21 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
 
     private async void LoadPlayerAsync(EntityUid uid, PersistentPlayerDataComponent comp, ICommonSession session)
     {
-        if (comp.Loaded)
+        if (comp.Loaded || !_loading.Add(uid))
             return;
 
+        try
+        {
+            await LoadPlayer(uid, comp, session);
+        }
+        finally
+        {
+            _loading.Remove(uid);
+        }
+    }
+
+    private async Task LoadPlayer(EntityUid uid, PersistentPlayerDataComponent comp, ICommonSession session)
+    {
         // Mind may not be ready at startup — only proceed when it is
         if (!_mind.TryGetMind(uid, out _, out var mind))
             return;
@@ -229,10 +249,28 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
 
         var playerId = session.UserId.UserId;
 
+        // Flush and retire the record on a previous body, or its stale copy would be saved over this one later.
+        var others = AllEntityQuery<PersistentPlayerDataComponent>();
+        while (others.MoveNext(out var other))
+        {
+            if (other == comp || !other.Loaded || other.UserId != comp.UserId || other.CharacterName != characterName)
+                continue;
+
+            SavePlayer(other);
+            other.Loaded = false;
+        }
+
+        var loaded = false;
         try
         {
-            var saved = await _db.GetCharacterPlayerDataAsync(playerId, characterName);
+            Content.Server.Database.CharacterPlayerData? saved = null;
+            await RunOrdered(playerId, characterName,
+                async () => saved = await _db.GetCharacterPlayerDataAsync(playerId, characterName));
 
+            if (TerminatingOrDeleted(uid) || comp.Deleted)
+                return;
+
+            loaded = true;
             if (saved != null)
             {
                 comp.MobKills = saved.MobKills;
@@ -257,7 +295,7 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
         }
 
         // Increment round counter exactly once per spawn
-        if (!comp.RoundCountedThisRound)
+        if (loaded && !comp.RoundCountedThisRound)
         {
             comp.RoundsPlayed++;
             comp.RoundCountedThisRound = true;
@@ -266,7 +304,8 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
                 AppendHistory(comp, $"Entered the Wasteland for round {comp.RoundsPlayed}.");
         }
 
-        comp.Loaded = true;
+        // After a failed read stay unloaded: saving now would overwrite the stored record.
+        comp.Loaded = loaded;
         Dirty(uid, comp);
         SavePlayer(comp);
 
@@ -303,9 +342,9 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
         Dirty(uid, comp);
     }
 
-    private void SavePlayer(PersistentPlayerDataComponent comp)
+    private async void SavePlayer(PersistentPlayerDataComponent comp)
     {
-        if (string.IsNullOrEmpty(comp.UserId) || string.IsNullOrEmpty(comp.CharacterName))
+        if (!comp.Loaded || string.IsNullOrEmpty(comp.UserId) || string.IsNullOrEmpty(comp.CharacterName))
             return;
 
         if (!Guid.TryParse(comp.UserId, out var playerId))
@@ -329,7 +368,28 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
             HistoryLog = SerializeHistoryLog(comp.HistoryLog),
         };
 
-        _db.UpsertCharacterPlayerDataAsync(data);
+        try
+        {
+            await RunOrdered(playerId, data.CharacterName, () => _db.UpsertCharacterPlayerDataAsync(data));
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"Failed to save player data for {data.CharacterName}: {ex}");
+        }
+    }
+
+    private Task RunOrdered(Guid playerId, string characterName, Func<Task> operation)
+    {
+        var key = (playerId, characterName);
+        var previous = _dbQueue.GetValueOrDefault(key, Task.CompletedTask);
+        return _dbQueue[key] = Run();
+
+        // Run itself does not need the main thread, so a save queued behind another still starts during shutdown.
+        async Task Run()
+        {
+            await previous.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+            await operation().ConfigureAwait(false);
+        }
     }
 
     private static void AppendHistory(PersistentPlayerDataComponent comp, string entry)
@@ -372,7 +432,7 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
 
             if (data == null || data.Count == 0)
             {
-                File.Move(jsonPath, jsonPath + ".migrated");
+                File.Move(jsonPath, jsonPath + ".migrated", true);
                 return;
             }
 
@@ -404,7 +464,7 @@ public sealed class PersistentPlayerDataSystem : EntitySystem
                 await _db.UpsertCharacterPlayerDataAsync(dbData);
             }
 
-            File.Move(jsonPath, jsonPath + ".migrated");
+            File.Move(jsonPath, jsonPath + ".migrated", true);
             _log.Info("Player data JSON migration complete.");
         }
         catch (Exception ex)

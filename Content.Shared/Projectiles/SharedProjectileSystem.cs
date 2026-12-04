@@ -268,9 +268,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         Embed(uid, args.Target, args.Shooter, component);
 
         // Raise a specific event for projectiles.
-        if (TryComp(uid, out ProjectileComponent? projectile))
+        // FT14: not every projectile comes from a shooter with a weapon
+        if (TryComp(uid, out ProjectileComponent? projectile) && projectile.Weapon is { } weapon)
         {
-            var ev = new ProjectileEmbedEvent(projectile.Shooter!.Value, projectile.Weapon!.Value, args.Target);
+            var ev = new ProjectileEmbedEvent(projectile.Shooter, weapon, args.Target);
             RaiseLocalEvent(uid, ref ev);
         }
     }

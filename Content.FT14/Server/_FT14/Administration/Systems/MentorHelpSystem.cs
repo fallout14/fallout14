@@ -759,6 +759,24 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
 
     private async void ProcessQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
     {
+        try
+        {
+            await RelayQueue(userId, messages);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Failed to relay MHelp messages to Discord: {e}");
+            _relayMessages.Remove(userId);
+        }
+        finally
+        {
+            // A channel that stays marked as processing never relays another message.
+            _processingChannels.Remove(userId);
+        }
+    }
+
+    private async Task RelayQueue(NetUserId userId, Queue<DiscordRelayedData> messages)
+    {
         var exists = _relayMessages.TryGetValue(userId, out var existingEmbed);
 
         var tooLong = exists && messages.Sum(m => Math.Min(m.Message.Length, MessageLengthCap) + "\n".Length)
@@ -773,7 +791,6 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
                 _sawmill.Log(LogLevel.Error,
                     $"Unable to find player for NetUserId {userId} when sending MHelp Discord webhook.");
                 _relayMessages.Remove(userId);
-                _processingChannels.Remove(userId);
                 return;
             }
 
@@ -844,7 +861,6 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
                 _sawmill.Log(LogLevel.Error,
                     $"Discord returned bad status code when posting MHelp message: {request.StatusCode}\nResponse: {content}");
                 _relayMessages.Remove(userId);
-                _processingChannels.Remove(userId);
                 return;
             }
 
@@ -854,7 +870,6 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
                 _sawmill.Log(LogLevel.Error,
                     $"Could not find id in json-content returned from Discord MHelp webhook: {content}");
                 _relayMessages.Remove(userId);
-                _processingChannels.Remove(userId);
                 return;
             }
 
@@ -871,13 +886,11 @@ public sealed partial class MentorHelpSystem : SharedMentorHelpSystem
                 _sawmill.Log(LogLevel.Error,
                     $"Discord returned bad status code when patching MHelp message: {request.StatusCode}\nResponse: {content}");
                 _relayMessages.Remove(userId);
-                _processingChannels.Remove(userId);
                 return;
             }
         }
 
         _relayMessages[userId] = existingEmbed;
-        _processingChannels.Remove(userId);
     }
 
     private WebhookPayload GeneratePayload(string messages, string username, Guid userId, string? characterName = null)

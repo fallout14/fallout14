@@ -28,13 +28,11 @@ public sealed partial class MetabolismSpeedMutationSystem : EntitySystem
         if (TryComp<MetabolizerComponent>(uid, out var mobComp))
         {
             mobComp.UpdateInterval *= multiplier;
-            Dirty(uid, mobComp);
         }
 
-        foreach (var (metabolizer, organ) in _body.GetBodyOrganComponents<MetabolizerComponent>(uid))
+        foreach (var (metabolizer, _) in _body.GetBodyOrganComponents<MetabolizerComponent>(uid))
         {
             metabolizer.UpdateInterval *= multiplier;
-            Dirty(organ.Owner, metabolizer);
         }
     }
 }

@@ -88,6 +88,10 @@ public sealed partial class ClientPredictPhysSystem : EntitySystem
         var query = EntityQueryEnumerator<VisualPhysComponent>();
         while (query.MoveNext(out var uid, out var predicted))
         {
+            // Entities in nullspace use themselves as the coordinate parent.
+            if (!predicted.Coords.IsValid(EntityManager) || predicted.Coords.EntityId == uid)
+                continue;
+
             _transform.SetCoordinates(uid, predicted.Coords);
         }
     }

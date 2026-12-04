@@ -1,7 +1,6 @@
 // #Cythisiax Add - Wendover Free Market Exchange server system
 using System.Linq;
-using System.Threading.Tasks;
-using Content.Server.Database;
+using Content.Server._Misfits.Currency.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Stack;
 using Content.Shared._Misfits.Currency.Components;
@@ -22,7 +21,7 @@ namespace Content.Server._Misfits.Trade.Market;
 
 public sealed class MarketSystem : EntitySystem
 {
-    [Dependency] private readonly IServerDbManager _db = default!;
+    [Dependency] private readonly PersistentCurrencySystem _currency = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly ContainerSystem _container = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
@@ -31,7 +30,6 @@ public sealed class MarketSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly ActorSystem _actor = default!;
 
-    private ISawmill _log = default!;
     private readonly Dictionary<string, MarketOrder> _activeOrders = new();
     private readonly Dictionary<Guid, EntityUid> _playerStorage = new();
     private readonly Dictionary<EntityUid, HashSet<EntityUid>> _openMarketUis = new();
@@ -49,7 +47,6 @@ public sealed class MarketSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _log = Logger.GetSawmill("market");
         SubscribeLocalEvent<MarketTerminalComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<MarketTerminalComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<MarketTerminalComponent, BoundUIClosedEvent>(OnUiClosed);
@@ -377,6 +374,7 @@ public sealed class MarketSystem : EntitySystem
             OrderId = orderId, PrototypeId = msg.PrototypeId, PrototypeName = protoName,
             Quantity = msg.Quantity, Price = msg.Price, Currency = msg.Currency,
             IsBuyOrder = msg.IsBuyOrder, OwnerName = charName, OwnerId = userId.UserId,
+            WalletName = CompOrNull<PersistentCurrencyComponent>(user.Value)?.CharacterName ?? charName,
             CreatedAt = DateTime.UtcNow, ExpiresAt = DateTime.UtcNow.AddDays(3),
             RequestedItemId = msg.Currency == "Barter" ? msg.RequestedItemId : null,
             RequestedItemName = msg.Currency == "Barter" ? requestedName : null,
@@ -458,7 +456,7 @@ public sealed class MarketSystem : EntitySystem
             order.Status = "Fulfilled";
 
         if (order.Currency == "Bottlecaps")
-            CreditSeller(order.OwnerId, order.OwnerName, order.Currency, total - total / 10);
+            _currency.CreditCharacter(order.OwnerId, order.WalletName, CurrencyType.Bottlecaps, total - total / 10);
 
         PushFeed($"{MetaData(buyer).EntityName} bought {msg.Quantity}x {order.PrototypeName}");
         SendResult(terminal, msg.Actor, $"Purchased {msg.Quantity}x {order.PrototypeName}.", true);
@@ -581,13 +579,12 @@ public sealed class MarketSystem : EntitySystem
     {
         if (amount <= 0) return true;
         var ct = currency switch { "Bottlecaps" => CurrencyType.Bottlecaps, "NCRDollars" => CurrencyType.NCRDollars, _ => (CurrencyType?)null };
-        if (ct == null || !TryComp<PersistentCurrencyComponent>(user, out var w)) return false;
+        if (ct == null || !TryComp<PersistentCurrencyComponent>(user, out var w) || !w.Loaded) return false;
         var bal = ct switch { CurrencyType.Bottlecaps => w.Bottlecaps, CurrencyType.NCRDollars => w.NcrDollars, _ => 0 };
         if (bal < amount) return false;
         switch (ct) { case CurrencyType.Bottlecaps: w.Bottlecaps -= amount; break; case CurrencyType.NCRDollars: w.NcrDollars -= amount; break; }
         Dirty(user, w);
-        if (w.UserId != null && w.CharacterName != null && Guid.TryParse(w.UserId, out var pid))
-            _ = _db.UpsertCharacterCurrencyAsync(pid, w.CharacterName, w.Bottlecaps, w.NcrDollars, w.Silver, w.Gold);
+        _currency.SaveCurrency(w);
         return true;
     }
 
@@ -596,51 +593,7 @@ public sealed class MarketSystem : EntitySystem
         if (amount <= 0 || !TryComp<PersistentCurrencyComponent>(user, out var w)) return;
         switch (currency) { case "Bottlecaps": w.Bottlecaps += amount; break; case "NCRDollars": w.NcrDollars += amount; break; }
         Dirty(user, w);
-        if (w.UserId != null && w.CharacterName != null && Guid.TryParse(w.UserId, out var pid))
-            _ = _db.UpsertCharacterCurrencyAsync(pid, w.CharacterName, w.Bottlecaps, w.NcrDollars, w.Silver, w.Gold);
-    }
-
-    private void CreditSeller(Guid sellerId, string name, string currency, int amount)
-    {
-        if (amount <= 0) return;
-        var actors = EntityQueryEnumerator<ActorComponent>();
-        while (actors.MoveNext(out var uid, out var actor))
-        {
-            if (actor.PlayerSession.UserId.UserId != sellerId || !TryComp<PersistentCurrencyComponent>(uid, out var wallet))
-                continue;
-
-            if (currency == "Bottlecaps") wallet.Bottlecaps += amount;
-            else if (currency == "NCRDollars") wallet.NcrDollars += amount;
-            Dirty(uid, wallet);
-            _ = PersistCurrencyAsync(sellerId, name, wallet.Bottlecaps, wallet.NcrDollars, wallet.Silver, wallet.Gold);
-            return;
-        }
-
-        _ = CreditOfflineSellerAsync(sellerId, name, currency, amount);
-    }
-
-    private async Task PersistCurrencyAsync(Guid sellerId, string name, int caps, int ncr, int silver, int gold)
-    {
-        try
-        {
-            await _db.UpsertCharacterCurrencyAsync(sellerId, name, caps, ncr, silver, gold);
-        }
-        catch (Exception ex) { _log.Error($"PersistCurrencyAsync failed: {ex}"); }
-    }
-
-    private async Task CreditOfflineSellerAsync(Guid sellerId, string name, string currency, int amount)
-    {
-        if (amount <= 0) return;
-        try
-        {
-            var row = await _db.GetCharacterCurrencyAsync(sellerId, name);
-            var caps = (row?.Bottlecaps ?? 0) + (currency == "Bottlecaps" ? amount : 0);
-            var ncr = (row?.NcrDollars ?? 0) + (currency == "NCRDollars" ? amount : 0);
-            var sil = row?.Silver ?? 0;
-            var gld = row?.Gold ?? 0;
-            await _db.UpsertCharacterCurrencyAsync(sellerId, name, caps, ncr, sil, gld);
-        }
-        catch (Exception ex) { _log.Error($"CreditOfflineSellerAsync failed: {ex}"); }
+        _currency.SaveCurrency(w);
     }
 
     // ── Feed & State ──────────────────────────────────────────────────────────

@@ -29,6 +29,18 @@ public sealed class CurrencyWalletSystem : EntitySystem
         loadController.OnScreenUnload += OnScreenUnload;
     }
 
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        var loadController = _uiManager.GetUIController<GameplayStateLoadController>();
+        loadController.OnScreenLoad -= OnScreenLoad;
+        loadController.OnScreenUnload -= OnScreenUnload;
+
+        _window?.Close();
+        _window = null;
+    }
+
     private void OnScreenLoad()
     {
         if (_uiManager.GetActiveUIWidgetOrNull<CurrencyWalletGui>() is { } gui)

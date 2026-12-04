@@ -101,6 +101,11 @@ public sealed class FactionWarClientSystem : EntitySystem
         _warInviteWindow?.Close();
         _warInviteWindow = null;
         RemoveOverlay();
+        // Last: UnregisterCommand throws if a command was never registered.
+        _conHost.UnregisterCommand("war");
+        _conHost.UnregisterCommand("warjoin");
+        _conHost.UnregisterCommand("forcewar");
+        _conHost.UnregisterCommand("surrender");
     }
 
     // ── Network event handlers ─────────────────────────────────────────────

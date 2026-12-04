@@ -21,14 +21,24 @@ namespace Content.Client.Lobby.UI
                     return _rankPreferences;
 
                 _rankPreferences = _entManager.System<FactionRankPreferenceSystem>();
-                _rankPreferences.OptionsUpdated += name =>
-                {
-                    if (Profile?.Name == name)
-                        RefreshJobs();
-                };
+                _rankPreferences.OptionsUpdated += OnRankOptionsUpdated; // FT14
                 return _rankPreferences;
             }
         }
+
+        // FT14 Begin: unsubscribed on dispose, the lobby creates a new editor every time
+        private void OnRankOptionsUpdated(string name)
+        {
+            if (Profile?.Name == name)
+                RefreshJobs();
+        }
+
+        private void ShutdownRankPicker()
+        {
+            if (_rankPreferences != null)
+                _rankPreferences.OptionsUpdated -= OnRankOptionsUpdated;
+        }
+        // FT14 End
 
         private void AddRankPicker(BoxContainer jobContainer, JobPrototype job)
         {

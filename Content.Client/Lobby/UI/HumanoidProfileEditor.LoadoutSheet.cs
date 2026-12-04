@@ -39,6 +39,7 @@ namespace Content.Client.Lobby.UI
         // faction gear edits per role, sent when the character is saved
         private readonly Dictionary<string, List<LoadoutKitPick>> _pendingKits = new();
 
+        private LoadoutKitPreferenceSystem? _kitSystem; // FT14
         private LoadoutKitPreferenceSystem KitSystem => _entManager.System<LoadoutKitPreferenceSystem>();
 
         private void SetupLoadoutSheet()
@@ -90,7 +91,8 @@ namespace Content.Client.Lobby.UI
                     RefreshLoadoutSheet();
             };
 
-            KitSystem.StateReceived += OnSheetKitState;
+            _kitSystem = KitSystem; // FT14
+            _kitSystem.StateReceived += OnSheetKitState;
         }
 
         private Button BuildSheetSaveState()
@@ -148,7 +150,9 @@ namespace Content.Client.Lobby.UI
 
         private void ShutdownLoadoutSheet()
         {
-            KitSystem.StateReceived -= OnSheetKitState;
+            // FT14: after a disconnect the system no longer exists, resolving it again throws
+            if (_kitSystem != null)
+                _kitSystem.StateReceived -= OnSheetKitState;
             _sheet?.Orphan();
             _sheet = null;
         }

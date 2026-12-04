@@ -72,6 +72,8 @@ public sealed class GroupClientSystem : EntitySystem
         _window?.Close();
         _window = null;
         RemoveOverlay();
+        // Last: UnregisterCommand throws if the command was never registered.
+        _conHost.UnregisterCommand("group");
     }
 
     // ── Network event handlers ─────────────────────────────────────────────

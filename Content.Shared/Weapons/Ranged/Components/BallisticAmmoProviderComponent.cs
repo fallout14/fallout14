@@ -84,7 +84,7 @@ public sealed partial class BallisticAmmoProviderComponent : Component
     /// total shots comp has
     /// basically: (yet to be spawned ammo) + (spawned ammo)
     /// </summary>
-    public int AmmoCount => UnspawnedCount + SpawnedCountPredict;
+    public int AmmoCount => Math.Max(UnspawnedCount, 0) + SpawnedCountPredict; // FT14: UnspawnedCount is -1 until map init
     /// <summary>
     /// can this entity transfer its ammo into another ballistic ammo provider?
     /// </summary>

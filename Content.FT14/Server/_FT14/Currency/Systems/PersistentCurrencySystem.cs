@@ -1,6 +1,7 @@
 // #Misfits Change - Persistent currency system
 using System.IO;
 using System.Text.Json;
+using System.Threading.Tasks;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -8,6 +9,7 @@ using Content.Server.Mind;
 using Content.Shared._Misfits.Currency;
 using Content.Shared._Misfits.Currency.Components;
 using Content.Shared.Chat;
+using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Stacks;
@@ -31,6 +33,19 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
     // #Misfits Change - Sawmill for wallet logging
     private ISawmill _log = default!;
+
+    /// <summary>
+    /// Last queued database operation per character. Saves and loads for one character run in call order,
+    /// otherwise an older balance can commit after a newer one.
+    /// </summary>
+    private readonly Dictionary<(Guid, string), Task> _dbQueue = new();
+
+    // Entities with a database load in flight.
+    private readonly HashSet<EntityUid> _loading = new();
+
+    // Credits that arrived while a wallet's load was in flight. That load's read is queued ahead of the
+    // credit's write, so the row it returns is missing them.
+    private readonly Dictionary<EntityUid, List<(CurrencyType Type, int Amount)>> _loadingCredits = new();
 
     /// <summary>
     /// Maps CurrencyType to the entity prototype ID to spawn when withdrawing.
@@ -92,11 +107,15 @@ public sealed class PersistentCurrencySystem : EntitySystem
         var comp = ent.Comp;
         var session = actor.PlayerSession;
 
+        if (!CheckLoaded(comp, session))
+            return;
+
         // Find a ConsumableCurrencyComponent item in any held hand
         EntityUid? heldItem = null;
         foreach (var held in _hands.EnumerateHeld(uid))
         {
-            if (HasComp<ConsumableCurrencyComponent>(held))
+            // Deposited items stay in hand until the end of the tick, don't credit them twice.
+            if (HasComp<ConsumableCurrencyComponent>(held) && !EntityManager.IsQueuedForDeletion(held))
             {
                 heldItem = held;
                 break;
@@ -133,8 +152,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         Dirty(uid, comp);
 
-        if (comp.UserId != null && comp.CharacterName != null)
-            SaveCurrency(comp.UserId, comp.CharacterName, comp);
+        SaveCurrency(comp);
 
         // Remove the deposited item
         QueueDel(heldItem.Value);
@@ -151,8 +169,14 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (player.AttachedEntity is not { } uid)
             return;
 
+        // A ghost holds its body's mind. Loading here would move the wallet off the body.
+        if (HasComp<GhostComponent>(uid))
+            return;
+
         // #Misfits Change - ensure the component exists so new players can open the wallet before touching any currency
         var comp = EnsureComp<PersistentCurrencyComponent>(uid);
+
+        LoadCurrencyAsync(uid, comp, player);
 
         if (!TryComp<ActorComponent>(uid, out var actor))
             return;
@@ -176,14 +200,14 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (player.AttachedEntity is not { } uid)
             return;
 
-        if (!TryComp<PersistentCurrencyComponent>(uid, out var comp))
+        if (!TryComp<PersistentCurrencyComponent>(uid, out var comp) || !CheckLoaded(comp, player))
             return;
 
         // Find a ConsumableCurrencyComponent item in any held hand
         EntityUid? heldItem = null;
         foreach (var held in _hands.EnumerateHeld(uid))
         {
-            if (HasComp<ConsumableCurrencyComponent>(held))
+            if (HasComp<ConsumableCurrencyComponent>(held) && !EntityManager.IsQueuedForDeletion(held))
             {
                 heldItem = held;
                 break;
@@ -221,8 +245,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         Dirty(uid, comp);
 
-        if (comp.UserId != null && comp.CharacterName != null)
-            SaveCurrency(comp.UserId, comp.CharacterName, comp);
+        SaveCurrency(comp);
 
         // Delete the held currency item
         QueueDel(heldItem.Value);
@@ -246,7 +269,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (player.AttachedEntity is not { } uid)
             return;
 
-        if (!TryComp<PersistentCurrencyComponent>(uid, out var comp))
+        if (!TryComp<PersistentCurrencyComponent>(uid, out var comp) || !CheckLoaded(comp, player))
             return;
 
         if (msg.Amount <= 0)
@@ -266,8 +289,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         Dirty(uid, comp);
 
         // Save
-        if (comp.UserId != null && comp.CharacterName != null)
-            SaveCurrency(comp.UserId, comp.CharacterName, comp);
+        SaveCurrency(comp);
 
         // Spawn the currency items
         if (!CurrencyPrototypes.TryGetValue(msg.CurrencyType, out var protoId))
@@ -333,13 +355,15 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
     private void OnUseCurrency(Entity<ConsumableCurrencyComponent> ent, ref UseInHandEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || EntityManager.IsQueuedForDeletion(ent))
             return;
 
         var user = args.User;
 
-        // Ensure the user has the persistent currency component
-        var currencyComp = EnsureComp<PersistentCurrencyComponent>(user);
+        if (!TryComp<ActorComponent>(user, out var userActor)
+            || !TryComp<PersistentCurrencyComponent>(user, out var currencyComp)
+            || !CheckLoaded(currencyComp, userActor.PlayerSession))
+            return;
 
         // Get the amount to add (from stack or single item)
         int amount = ent.Comp.ValuePerUnit;
@@ -363,11 +387,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
         Dirty(user, currencyComp);
 
-        // Save to file
-        if (currencyComp.UserId != null && currencyComp.CharacterName != null)
-        {
-            SaveCurrency(currencyComp.UserId, currencyComp.CharacterName, currencyComp);
-        }
+        SaveCurrency(currencyComp);
 
         // Delete the currency item
         QueueDel(ent);
@@ -405,8 +425,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
         // #Misfits Fix - Flush the balance to the DB on entity deletion so the wallet is never
         // lost at round end, even if the last change didn't trigger an explicit SaveCurrency.
         // Mirrors PersistentPlayerDataSystem.OnShutdown.
-        if (ent.Comp.Loaded && ent.Comp.UserId != null && ent.Comp.CharacterName != null)
-            SaveCurrency(ent.Comp.UserId, ent.Comp.CharacterName, ent.Comp);
+        SaveCurrency(ent.Comp);
     }
 
     private void OnPlayerAttached(Entity<PersistentCurrencyComponent> ent, ref PlayerAttachedEvent args)
@@ -417,7 +436,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
     private async void LoadCurrencyAsync(EntityUid uid, PersistentCurrencyComponent comp, ICommonSession session)
     {
-        if (comp.Loaded)
+        if (comp.Loaded || _loading.Contains(uid))
             return;
 
         if (!_mind.TryGetMind(uid, out _, out var mind))
@@ -427,27 +446,66 @@ public sealed class PersistentCurrencySystem : EntitySystem
         if (string.IsNullOrEmpty(characterName))
             return;
 
-        comp.UserId = session.UserId.ToString();
-        comp.CharacterName = characterName;
-
+        var userId = session.UserId.ToString();
         var playerId = session.UserId.UserId;
 
+        // A character has one live wallet. Flush and retire the one on a previous body (respawn, polymorph),
+        // or its stale balance would be saved over this one later.
+        var wallets = AllEntityQuery<PersistentCurrencyComponent>();
+        while (wallets.MoveNext(out var other))
+        {
+            if (other == comp || !other.Loaded || other.UserId != userId || other.CharacterName != characterName)
+                continue;
+
+            SaveCurrency(other);
+            other.Loaded = false;
+        }
+
+        comp.UserId = userId;
+        comp.CharacterName = characterName;
+
+        CharacterCurrency? row = null;
+        List<(CurrencyType Type, int Amount)>? credits;
+        _loading.Add(uid);
         try
         {
-            var row = await _db.GetCharacterCurrencyAsync(playerId, characterName);
-            comp.Bottlecaps = row?.Bottlecaps ?? 0;
-            comp.NcrDollars = row?.NcrDollars ?? 0; // #Cythisiax Add
-            comp.Silver = row?.Silver ?? 0; // #Cythisiax Add
-            comp.Gold = row?.Gold ?? 0; // #Cythisiax Add
-            comp.LegionDenarii = row?.LegionDenarii ?? 0; // #Nuclear14 Add
-            comp.PrewarMoney = row?.PrewarMoney ?? 0; // #Nuclear14 Add
+            await RunOrdered(playerId, characterName,
+                async () => row = await _db.GetCharacterCurrencyAsync(playerId, characterName));
         }
         catch (Exception ex)
         {
+            // Stay unloaded: saving now would overwrite the stored balance with zeros.
             _log.Error($"Failed to load currency for {characterName}: {ex}");
+            return;
+        }
+        finally
+        {
+            _loading.Remove(uid);
+            _loadingCredits.Remove(uid, out credits);
         }
 
+        if (TerminatingOrDeleted(uid) || comp.Deleted)
+            return;
+
+        comp.Bottlecaps = row?.Bottlecaps ?? 0;
+        comp.NcrDollars = row?.NcrDollars ?? 0; // #Cythisiax Add
+        comp.Silver = row?.Silver ?? 0; // #Cythisiax Add
+        comp.Gold = row?.Gold ?? 0; // #Cythisiax Add
+        comp.LegionDenarii = row?.LegionDenarii ?? 0; // #Nuclear14 Add
+        comp.PrewarMoney = row?.PrewarMoney ?? 0; // #Nuclear14 Add
         comp.Loaded = true;
+
+        if (credits != null)
+        {
+            foreach (var (type, amount) in credits)
+            {
+                SetBalance(comp, type, GetBalance(comp, type) + amount);
+            }
+
+            // Queued behind the credits' own writes and equal to their result, so it only matters if one failed.
+            SaveCurrency(comp);
+        }
+
         Dirty(uid, comp);
 
         // #Misfits Fix - Send updated wallet state to client after async load completes.
@@ -464,13 +522,105 @@ public sealed class PersistentCurrencySystem : EntitySystem
         }
     }
 
-    private void SaveCurrency(string userId, string characterName, PersistentCurrencyComponent comp)
+    private bool CheckLoaded(PersistentCurrencyComponent comp, ICommonSession session)
     {
-        if (!Guid.TryParse(userId, out var playerId))
+        if (comp.Loaded)
+            return true;
+
+        var msg = Loc.GetString("misfits-currency-not-loaded");
+        _chatManager.ChatMessageToOne(ChatChannel.Server, msg, msg, EntityUid.Invalid, false, session.Channel);
+        return false;
+    }
+
+    /// <summary>
+    /// Queues a save of the current balances. Does nothing until the wallet has loaded.
+    /// </summary>
+    public async void SaveCurrency(PersistentCurrencyComponent comp)
+    {
+        if (!comp.Loaded || comp.CharacterName is not { } name || !Guid.TryParse(comp.UserId, out var playerId))
             return;
 
-        _db.UpsertCharacterCurrencyAsync(playerId, characterName, comp.Bottlecaps,
-            comp.NcrDollars, comp.Silver, comp.Gold, comp.LegionDenarii, comp.PrewarMoney); // #Cythisiax Add - multi-currency
+        var (caps, ncr, silver, gold) = (comp.Bottlecaps, comp.NcrDollars, comp.Silver, comp.Gold);
+        var (denarii, prewar) = (comp.LegionDenarii, comp.PrewarMoney);
+
+        try
+        {
+            await RunOrdered(playerId, name,
+                () => _db.UpsertCharacterCurrencyAsync(playerId, name, caps, ncr, silver, gold, denarii, prewar));
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"Failed to save currency for {name}: {ex}");
+        }
+    }
+
+    /// <summary>
+    /// Adds to a character's balance whether or not they are currently in the round.
+    /// </summary>
+    public async void CreditCharacter(Guid playerId, string characterName, CurrencyType type, int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        var userId = playerId.ToString();
+        var wallets = AllEntityQuery<PersistentCurrencyComponent>();
+        while (wallets.MoveNext(out var uid, out var wallet))
+        {
+            if (wallet.UserId != userId || wallet.CharacterName != characterName)
+                continue;
+
+            if (!wallet.Loaded)
+            {
+                // Only a load already in flight: one that starts later reads the row after the write below.
+                if (_loading.Contains(uid))
+                {
+                    if (!_loadingCredits.TryGetValue(uid, out var pending))
+                        _loadingCredits[uid] = pending = new();
+
+                    pending.Add((type, amount));
+                }
+
+                continue;
+            }
+
+            SetBalance(wallet, type, GetBalance(wallet, type) + amount);
+            Dirty(uid, wallet);
+            SaveCurrency(wallet);
+            return;
+        }
+
+        try
+        {
+            await RunOrdered(playerId, characterName, async () =>
+            {
+                var row = await _db.GetCharacterCurrencyAsync(playerId, characterName);
+                await _db.UpsertCharacterCurrencyAsync(playerId, characterName,
+                    (row?.Bottlecaps ?? 0) + (type == CurrencyType.Bottlecaps ? amount : 0),
+                    (row?.NcrDollars ?? 0) + (type == CurrencyType.NCRDollars ? amount : 0),
+                    row?.Silver ?? 0,
+                    row?.Gold ?? 0,
+                    (row?.LegionDenarii ?? 0) + (type == CurrencyType.LegionDenarii ? amount : 0),
+                    (row?.PrewarMoney ?? 0) + (type == CurrencyType.PrewarMoney ? amount : 0));
+            });
+        }
+        catch (Exception ex)
+        {
+            _log.Error($"Failed to credit {amount} {type} to {characterName}: {ex}");
+        }
+    }
+
+    private Task RunOrdered(Guid playerId, string characterName, Func<Task> operation)
+    {
+        var key = (playerId, characterName);
+        var previous = _dbQueue.GetValueOrDefault(key, Task.CompletedTask);
+        return _dbQueue[key] = Run();
+
+        // Run itself does not need the main thread, so a save queued behind another still starts during shutdown.
+        async Task Run()
+        {
+            await previous.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+            await operation().ConfigureAwait(false);
+        }
     }
 
     // ── One-time JSON → database migration ─────────────────────────────────────
@@ -490,7 +640,7 @@ public sealed class PersistentCurrencySystem : EntitySystem
 
             if (data == null || data.Count == 0)
             {
-                File.Move(jsonPath, jsonPath + ".migrated");
+                File.Move(jsonPath, jsonPath + ".migrated", true);
                 return;
             }
 
@@ -501,10 +651,14 @@ public sealed class PersistentCurrencySystem : EntitySystem
                 if (string.IsNullOrEmpty(record.UserId) || !Guid.TryParse(record.UserId, out var pid))
                     continue;
 
-                await _db.UpsertCharacterCurrencyAsync(pid, record.CharacterName, record.Bottlecaps); // #Cythisiax - multi-currency migration (legacy records only have caps)
+                // Never replace a newer database row with the legacy balance.
+                if (await _db.GetCharacterCurrencyAsync(pid, record.CharacterName) != null)
+                    continue;
+
+                await _db.UpsertCharacterCurrencyAsync(pid, record.CharacterName, record.Bottlecaps, 0, 0, 0, 0, 0); // #Cythisiax - multi-currency migration (legacy records only have caps)
             }
 
-            File.Move(jsonPath, jsonPath + ".migrated");
+            File.Move(jsonPath, jsonPath + ".migrated", true);
             _log.Info("Currency JSON migration complete.");
         }
         catch (Exception ex)

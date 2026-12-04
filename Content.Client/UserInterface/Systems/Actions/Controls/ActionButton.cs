@@ -192,12 +192,12 @@ public sealed class ActionButton : Control, IEntityControl
         if (!_entities.TryGetComponent(ActionId, out MetaDataComponent? metadata))
             return null;
 
-        var name = FormattedMessage.FromMarkupPermissive(Loc.GetString(metadata.EntityName));
-        var decr = FormattedMessage.FromMarkupPermissive(Loc.GetString(metadata.EntityDescription));
+        var name = FormattedMessage.FromMarkupPermissive(Loc.TryGetString(metadata.EntityName, out var locName) ? locName : metadata.EntityName); // FT14: most names are plain text, not keys
+        var decr = FormattedMessage.FromMarkupPermissive(Loc.TryGetString(metadata.EntityDescription, out var locDesc) ? locDesc : metadata.EntityDescription); // FT14: descriptions may be plain text or a loc key
 
         if (_action is { Charges: not null })
         {
-            var charges = FormattedMessage.FromMarkupPermissive(Loc.GetString($"Charges: {_action.Charges.Value.ToString()}/{_action.MaxCharges.ToString()}"));
+            var charges = FormattedMessage.FromMarkupPermissive($"Charges: {_action.Charges.Value.ToString()}/{_action.MaxCharges.ToString()}"); // FT14: literal text, not a loc key
             return new ActionAlertTooltip(name, decr, charges: charges);
         }
 

@@ -31,17 +31,16 @@ public sealed partial class ClothingFactionAndRoleAddSystem : EntitySystem
             return;
 
         var mindId = mind.Mind.Value;
-        if (_job.MindTryGetJob(mindId, out _, out JobPrototype? prototype)
-            && !_job.MindHasJobWithId(mindId, component.JobId))
+        // FT14 Begin: adding a job the mind already has throws
+        if (_job.MindTryGetJob(mindId, out _, out JobPrototype? prototype))
+            _removedJobs.TryAdd(user, prototype.ID);
+
+        if (!_job.MindHasJobWithId(mindId, component.JobId))
         {
-            if (!_removedJobs.ContainsKey(user))
-            {
-                _removedJobs[user] = prototype.ID;
-                _roles.MindTryRemoveRole<JobComponent>(mindId);
-            }
+            _roles.MindTryRemoveRole<JobComponent>(mindId);
             _roles.MindAddRole(mindId, new JobComponent { Prototype = component.JobId });
         }
-        else _roles.MindAddRole(mindId, new JobComponent { Prototype = component.JobId });
+        // FT14 End
 
         if (TryComp(user, out NpcFactionMemberComponent? npc) && !_npcFaction.IsMember(user, component.Faction))
         {

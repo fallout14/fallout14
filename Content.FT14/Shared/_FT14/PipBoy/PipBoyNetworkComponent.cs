@@ -6,7 +6,7 @@ namespace Content.Shared._Misfits.PipBoy;
 
 /// <summary>
 /// Adds PipBoy networking features to a NanoChatCard entity (ID card inserted in a Pip-Boy).
-/// Added dynamically by <see cref="SharedPipBoyNetworkSystem"/> on MapInit.
+/// Every prototype with a NanoChatCard needs this too.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState]

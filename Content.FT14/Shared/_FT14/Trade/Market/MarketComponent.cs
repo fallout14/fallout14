@@ -31,6 +31,14 @@ public sealed class MarketOrder
     public bool IsBuyOrder;
     public string OwnerName = string.Empty;
     public Guid OwnerId;
+
+    /// <summary>
+    /// Character name the seller's wallet is stored under. OwnerName is the entity's
+    /// display name and can differ. Not sent to clients.
+    /// </summary>
+    [NonSerialized]
+    public string WalletName = string.Empty;
+
     public DateTime CreatedAt;
     public DateTime ExpiresAt;
     public string Status = "Active"; // Active, Fulfilled, Cancelled, Expired

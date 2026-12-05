@@ -1936,7 +1936,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         public async Task UpsertCharacterCurrencyAsync(
             Guid playerId, string characterName, int bottlecaps,
-            int ncrDollars = 0, int silver = 0, int gold = 0, int legionDenarii = 0, int prewarMoney = 0)
+            int ncrDollars, int silver, int gold, int legionDenarii, int prewarMoney) // FT14: no defaults, a currency left out would be saved as 0
         {
             await using var db = await GetDb();
 

@@ -16,10 +16,12 @@ public sealed partial class NcStoreComponent : Component
     [ViewVariables]
     public HashSet<string> CompletedOneTimeContracts { get; } = new();
 
-    [DataField("categories")]
+    // [DataField("categories")] // FT14: rebuilt from the presets on startup, so not saved
+    [ViewVariables]
     public List<string> Categories { get; set; } = new();
 
-    [DataField("currencyWhitelist")]
+    // [DataField("currencyWhitelist")] // FT14: rebuilt from the presets on startup, so not saved
+    [ViewVariables]
     public List<string> CurrencyWhitelist { get; set; } = new();
 
     public List<NcStoreListingDef> Listings { get; set; } = new();

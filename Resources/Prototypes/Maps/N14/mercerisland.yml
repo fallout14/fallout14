@@ -31,7 +31,7 @@
             TownMayor: [ 1, 1 ]
             TownSheriff: [ 1, 1 ]
             TownDeputy: [ 2, 2 ]
-            TownDoctor: [ 1, 1 ]
+            # TownDoctor: [ 1, 1 ] # FT14: retired job
             TownMechanic: [ 1, 1 ]
             TownShopkeeper: [ 2, 2 ]
             Townsperson: [ 4, 4 ]

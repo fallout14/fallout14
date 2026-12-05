@@ -10,7 +10,7 @@
     sprite: Nyanotrasen/Structures/Walls/shuttleinterior.rsi
   - type: Construction
     graph: Girder
-    node: shuttleInteriorWall
+    node: wall # FT14: the graph has no interior shuttle wall
   - type: IconSmooth
     key: walls
     base: state

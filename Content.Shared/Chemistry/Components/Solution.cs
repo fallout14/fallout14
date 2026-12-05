@@ -411,8 +411,13 @@ namespace Content.Shared.Chemistry.Components
             if (_heatCapacityDirty)
                 UpdateHeatCapacity(protoMan);
 
-            var totalThermalEnergy = Temperature * _heatCapacity + temperature * proto.SpecificHeat;
+            // FT14 Begin: the added heat scales with the quantity added, and the
+            // heat capacity is stale after AddReagent until it is recomputed.
+            var totalThermalEnergy = Temperature * _heatCapacity + temperature * quantity.Float() * proto.SpecificHeat;
             AddReagent(new ReagentId(proto.ID, data), quantity);
+            if (_heatCapacityDirty)
+                UpdateHeatCapacity(protoMan);
+            // FT14 End
             Temperature = _heatCapacity == 0 ? 0 : totalThermalEnergy / _heatCapacity;
         }
 

@@ -36,7 +36,7 @@ public class MapLoadBenchmark
             .ToDictionary(x => x.ID, x => x.MapPath.ToString());
 
         _mapLoader = server.ResolveDependency<IEntityManager>().System<MapLoaderSystem>();
-        _mapManager = server.ResolveDependency<SharedMapSystem>();
+        _mapManager = server.System<SharedMapSystem>(); // FT14
     }
 
     [GlobalCleanup]
@@ -46,7 +46,7 @@ public class MapLoadBenchmark
         PoolManager.Shutdown();
     }
 
-    public static readonly string[] MapsSource = { "Empty", "Box", "Aspid", "Bagel", "Dev", "CentComm", "Atlas", "Core", "TestTeg", "Saltern", "Packed", "Omega", "Cluster", "Gemini", "Reach", "Origin", "Meta", "Marathon", "Europa", "MeteorArena", "Fland", "Barratry" };
+    public static string[] MapsSource => ["Empty", "Dev", "TestTeg", "Saltern", "Wendover", "MercerIsland", "Sunnyvale"]; // FT14: ParamsSource needs a property, not a field
 
     [ParamsSource(nameof(MapsSource))]
     public string Map;

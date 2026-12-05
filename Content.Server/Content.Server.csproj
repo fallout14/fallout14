@@ -35,5 +35,9 @@
     <Folder Include="GameTicking\Components\" />
     <Folder Include="Objectives\Interfaces\" />
   </ItemGroup>
+  <!-- FT14 -->
+  <ItemGroup>
+    <Compile Include="..\Content.FT14\Server\**\*.cs" LinkBase="Content.FT14" />
+  </ItemGroup>
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
 </Project>

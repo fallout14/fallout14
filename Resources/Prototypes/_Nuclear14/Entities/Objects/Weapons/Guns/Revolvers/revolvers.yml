@@ -104,7 +104,7 @@
   components:
   - type: RevolverAmmoProvider
     proto: null
-    chambers: [ null, null, null, null, null, null ]
+    chambers: [ null, null, null, null, null, null, null, null ] # FT14
     whitelist:
       tags:
       - N14CartridgePistol10

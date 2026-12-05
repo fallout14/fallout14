@@ -43,10 +43,10 @@ public sealed class DrainSystem : SharedDrainSystem
         SubscribeLocalEvent<DrainComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<DrainComponent, AfterInteractUsingEvent>(OnInteract);
         SubscribeLocalEvent<DrainComponent, DrainDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<DrainComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<DrainComponent, MapInitEvent>(OnMapInit); // FT14
     }
 
-    private void OnComponentInit(EntityUid uid, DrainComponent component, ComponentInit args)
+    private void OnMapInit(EntityUid uid, DrainComponent component, MapInitEvent args) // FT14
     {
         // Randomize accumulator on init to try to spread out all drain updates as much as possible.
         component.Accumulator = _random.NextFloat() * component.DrainFrequency;

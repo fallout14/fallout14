@@ -59,7 +59,7 @@ public sealed partial class StoreStructuredSystem : EntitySystem
     // #Misfits Fix - Periodic sweep interval and timer for clearing stale CurrentUser locks
     private const float StaleUserCheckInterval = 3f;
     private float _staleUserCheckAccumulator;
-    private static readonly ISawmill StoreSawmill = Logger.GetSawmill("ncstore.structured");
+    private static ISawmill StoreSawmill => Logger.GetSawmill("ncstore.structured"); // FT14
 
     private DynamicScratch GetDynamicScratch(EntityUid storeUid)
     {

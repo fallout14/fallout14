@@ -111,6 +111,7 @@
     containers:
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
+      ballistic-ammo: !type:Container # FT14
   - type: MagazineVisuals
     magState: mag
     steps: 1
@@ -762,5 +763,12 @@
         - N14Cartridge556Rifle
     proto: N14Cartridge556Rifle
     capacity: 6
+    chambers: [ True, True, True, True, True, True ] # FT14
+    ammoSlots: [ null, null, null, null, null, null ]
   - type: StaticPrice
     price: 350
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      revolver-ammo: !type:Container # FT14

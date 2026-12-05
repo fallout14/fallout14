@@ -973905,7 +973905,6 @@ entities:
       angularDamping: 0
       linearDamping: 0
       canCollide: False
-    - type: Timer
   - uid: 69767
     components:
     - type: Transform
@@ -973920,7 +973919,6 @@ entities:
       angularDamping: 0
       linearDamping: 0
       canCollide: False
-    - type: Timer
   - uid: 69768
     components:
     - type: Transform

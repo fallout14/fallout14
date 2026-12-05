@@ -399,7 +399,7 @@ public sealed partial class CargoSystem
             var shuttleComponent = EnsureComp<ShuttleComponent>(grid.Owner);
             shuttleComponent.AngularDamping = 10000;
             shuttleComponent.LinearDamping = 10000;
-            Dirty(grid.Owner, shuttleComponent);
+            // Dirty(grid.Owner, shuttleComponent); // FT14: not a networked component
         }
 
         var mapUid = _sharedMapSystem.GetMap(CargoMap.Value);

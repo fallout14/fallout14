@@ -87,6 +87,10 @@
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadHatHoodBlackRobe
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:Container # FT14
 
 - type: entity
   parent: N14ClothingOuterBase
@@ -101,6 +105,10 @@
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadHatHoodLeatherRobe
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:Container # FT14
 
 - type: entity
   parent: ClothingOuterBase
@@ -628,6 +636,10 @@
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadHatHoodScribeTabard
     slot: head
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      toggleable-clothing: !type:Container # FT14
 
 - type: entity
   parent: N14ClothingOuterCoatWinterArmored

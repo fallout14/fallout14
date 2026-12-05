@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Adapted from Goob Station / Trauma Station
+
+- type: construction
+  id: AutomationFilterLabel
+  name: label filter
+  description: "A filter that can be installed in factory machines. This one scans labels of attached items."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: label
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterName
+  name: name filter
+  description: "A filter that can be installed in factory machines. This one uses complex AI vision technology to identify items."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: name
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterStack
+  name: stack filter
+  description: "A filter that can be installed in factory machines. This one weighs items to compare it to a stack size."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: stack
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterPressure
+  name: pressure filter
+  description: "A filter that can be installed in factory machines. This one has a barometer to check the pressure of gases."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: pressure
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterCombined
+  name: combined filter
+  description: "A filter that can be installed in factory machines. This one uses a logic gate to combine 2 installed item filters."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: combined
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterAnchor
+  name: anchor filter
+  description: "A filter that can be installed in factory machines. This one detects an anchorable object, and it being anchored or not."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: anchor
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterMob
+  name: mob filter
+  description: "A filter that can be installed in factory machines. This one detects living creatures and filters based on alive, critical or dead states."
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: mob
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon
+
+- type: construction
+  id: AutomationFilterCuff
+  name: cuff filter
+  description: "A filter that can be installed in factory machines. This one detects whether people are restrained... who made this!?"
+  graph: AutomationFilter
+  startNode: start
+  hide: false
+  targetNode: cuff
+  category: construction-category-misc
+  objectType: Item
+  icon:
+    sprite: _FT14/Objects/Misc/filter.rsi
+    state: icon

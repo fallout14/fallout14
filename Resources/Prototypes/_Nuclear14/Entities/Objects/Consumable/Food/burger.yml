@@ -497,7 +497,7 @@
     - bun
     - people
   - type: Sprite
-    sprite: _Misfits/Objects/Consumable/Food/burger.rsi
+    sprite: _FT14/Objects/Consumable/Food/burger.rsi
     state: supermutant
   - type: SolutionContainerManager
     solutions:

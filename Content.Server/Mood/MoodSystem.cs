@@ -280,6 +280,7 @@ public sealed class MoodSystem : EntitySystem
         {
             mood.CurrentMoodLevel = component.CurrentMoodLevel;
             mood.NeutralMoodThreshold = component.MoodThresholds.GetValueOrDefault(MoodThreshold.Neutral);
+            Dirty(uid, mood); // FT14
         }
 
         UpdateCurrentThreshold(uid, component);

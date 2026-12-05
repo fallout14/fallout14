@@ -19,6 +19,8 @@
   - type: Transform
     anchored: true
     noRot: false
+  - type: Physics
+    bodyType: Static # FT14
 
 - type: entity
   parent: N14FurnitureWashingmachine

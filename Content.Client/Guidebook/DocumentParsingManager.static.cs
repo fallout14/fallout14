@@ -57,6 +57,8 @@ public sealed partial class DocumentParsingManager
     // parses text characters until it hits a text-end
     private static readonly Parser<char, string> TextParser = TextChar.AtLeastOnceUntil(TryLookTextEnd).Select(string.Concat);
 
+    private static readonly Type[] GuidebookTextTags = [.. Content.Client.Message.RichTextLabelExt.AllowedTags, typeof(Content.Client.Guidebook.RichText.TextLinkTag)]; // FT14: tags allowed in guidebook body text
+
     private static readonly Parser<char, Control> TextControlParser = Try(Map(text =>
     {
         var rt = new RichTextLabel()
@@ -72,7 +74,7 @@ public sealed partial class DocumentParsingManager
         msg.PushColor(GuidebookTheme.BodyTextColor);
         msg.AddMarkup(text);
         msg.Pop();
-        rt.SetMessage(msg);
+        rt.SetMessage(msg, tagsAllowed: GuidebookTextTags); // FT14: the normal content tags plus [textlink], not every registered tag
         return rt;
     }, TextParser).Cast<Control>()).Labelled("richtext");
     #endregion

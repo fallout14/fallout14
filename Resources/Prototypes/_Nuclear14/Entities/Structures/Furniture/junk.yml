@@ -128,6 +128,8 @@
     snapCardinals: false
     state: junk_bench
     noRot: true
+  - type: Physics
+    canCollide: false # FT14
 
 # Metal Junk
 - type: entity
@@ -199,6 +201,8 @@
   components:
   - type: Sprite
     state: junk_bed1
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase
@@ -208,6 +212,8 @@
   components:
   - type: Sprite
     state: junk_bed2
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMachine
@@ -235,6 +241,8 @@
   components:
   - type: Sprite
     state: junk_urinal
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: SeatBase
@@ -251,6 +259,9 @@
     drawdepth: Overdoors
   - type: SecretStash
     secretPartName: secret-stash-part-toilet
+  - type: ContainerContainer
+    containers:
+      stash: !type:ContainerSlot # FT14
 
 - type: entity
   parent: N14JunkMetalBase
@@ -263,6 +274,8 @@
     snapCardinals: false
     noRot: true
     drawdepth: Overdoors
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase
@@ -275,6 +288,8 @@
     snapCardinals: false
     noRot: true
     drawdepth: Overdoors
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: Mirror
@@ -297,6 +312,8 @@
     state: junk_clock
     drawdepth: Overdoors
   - type: WallMount
+  - type: Physics
+    canCollide: false # FT14
 
 #Tires
 - type: entity
@@ -309,6 +326,8 @@
     sprite: _Nuclear14/Structures/Decoration/tires.rsi
     state: junktire1
     snapCardinals: false
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase #for the moment
@@ -320,6 +339,8 @@
     sprite: _Nuclear14/Structures/Decoration/tires.rsi
     state: junktire2
     snapCardinals: false
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase #for the moment
@@ -331,6 +352,8 @@
     sprite: _Nuclear14/Structures/Decoration/tires.rsi
     state: junktire3
     snapCardinals: false
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase #for the moment
@@ -342,6 +365,8 @@
     sprite: _Nuclear14/Structures/Decoration/tires.rsi
     state: junktire4
     snapCardinals: false
+  - type: Physics
+    canCollide: false # FT14
 
 - type: entity
   parent: N14JunkMetalBase #for the moment
@@ -353,3 +378,5 @@
     sprite: _Nuclear14/Structures/Decoration/tires.rsi
     state: junktire5
     snapCardinals: false
+  - type: Physics
+    canCollide: false # FT14

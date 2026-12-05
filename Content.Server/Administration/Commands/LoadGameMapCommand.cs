@@ -38,6 +38,14 @@ namespace Content.Server.Administration.Commands
                 if (!int.TryParse(args[0], out var mapId))
                     return;
 
+                // FT14 Begin: loading replaces the map, along with everything on it
+                if (entityManager.System<SharedMapSystem>().MapExists(new MapId(mapId)))
+                {
+                    shell.WriteError($"Map {mapId} already exists.");
+                    return;
+                }
+                // FT14 End
+
                 var loadOptions = new MapLoadOptions();
 
                 var stationName = args.Length == 5 ? args[4] : null;
@@ -47,6 +55,11 @@ namespace Content.Server.Administration.Commands
                     loadOptions.Offset = new Vector2(x, y);
                 }
                 var grids = gameTicker.LoadGameMap(gameMap, new MapId(mapId), loadOptions, stationName);
+                // FT14 Begin: loading leaves the map uninitialized
+                var mapSystem = entityManager.System<SharedMapSystem>();
+                if (!mapSystem.IsInitialized(new MapId(mapId)))
+                    mapSystem.InitializeMap(new MapId(mapId));
+                // FT14 End
                 shell.WriteLine($"Loaded {grids.Count} grids.");
             }
             else

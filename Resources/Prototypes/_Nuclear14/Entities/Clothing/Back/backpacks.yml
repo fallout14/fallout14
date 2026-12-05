@@ -61,6 +61,7 @@
   - type: ContainerContainer
     containers:
       key_slots: !type:Container
+      storagebase: !type:Container # FT14
   - type: ContainerFill
     containers:
       key_slots:
@@ -100,6 +101,7 @@
       storagebase: !type:Container
         ents: []
       ballistic-ammo: !type:Container
+      gun_holder: !type:ContainerSlot # FT14
   - type: ItemSlots
     slots:
       gun_holder:

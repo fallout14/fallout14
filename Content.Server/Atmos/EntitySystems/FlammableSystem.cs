@@ -334,7 +334,8 @@ namespace Content.Server.Atmos.EntitySystems
             flammable.FireStacks = 0;
             flammable.IgnoreFireProtection = false;
 
-            _ignitionSourceSystem.SetIgnited(uid, false);
+            if (TryComp<IgnitionSourceComponent>(uid, out var source)) // FT14: only added on first ignition
+                _ignitionSourceSystem.SetIgnited((uid, source), false);
 
             _alertsSystem.ClearAlert(uid, flammable.FireAlert);
             RaiseLocalEvent(uid, new MoodRemoveEffectEvent("OnFire"));

@@ -506,6 +506,7 @@
   - type: Construction
     graph: N14Hydra
     node: hydra
+    defaultTarget: null # FT14
 
 - type: entity
   parent: N14ChemicalSyringe

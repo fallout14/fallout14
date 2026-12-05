@@ -1,0 +1,7 @@
+- type: stack
+  id: FT14Exoskeleton
+  name: radscorpion exoskeleton
+  icon: { sprite: _Nuclear14/Objects/Misc/mob_drops.rsi, state: rad_exo }
+  spawn: N14MaterialExoskeleton
+  maxCount: 3
+  itemSize: 1

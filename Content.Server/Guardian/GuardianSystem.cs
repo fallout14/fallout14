@@ -70,7 +70,7 @@ namespace Content.Server.Guardian
 
             _container.Remove(uid, hostComponent.GuardianContainer);
             hostComponent.HostedGuardian = null;
-            Dirty(host.Value, hostComponent);
+            // Dirty(host.Value, hostComponent); // FT14: not a networked component
             QueueDel(hostComponent.ActionEntity);
             hostComponent.ActionEntity = null;
         }

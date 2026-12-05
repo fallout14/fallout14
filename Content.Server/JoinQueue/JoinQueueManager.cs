@@ -96,6 +96,9 @@ public sealed class JoinQueueManager
 
         var softMaxPlayers = GetSoftMaxPlayers(); // Forge-Change
         var isPrivileged = await _connection.HasPrivilegedJoin(session.UserId);
+        if (session.Status == SessionStatus.Disconnected) // FT14: left during the check
+            return;
+
         var currentOnline = _player.PlayerCount - 1; // Do not count current session in general online, because we are still deciding her fate
         var haveFreeSlot = currentOnline < softMaxPlayers; // Forge-Change
         if (isPrivileged || haveFreeSlot)
@@ -109,7 +112,7 @@ public sealed class JoinQueueManager
         }
 
         _queue.Add(session);
-        ProcessQueue(false, session.ConnectedTime);
+        ProcessQueue(session.ConnectedTime); // FT14
     }
 
     private async void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs e)
@@ -121,7 +124,7 @@ public sealed class JoinQueueManager
             if (!wasInQueue && e.OldStatus != SessionStatus.InGame) // Process queue only if player disconnected from InGame or from queue
                 return;
 
-            ProcessQueue(true, e.Session.ConnectedTime);
+            ProcessQueue(e.Session.ConnectedTime); // FT14
 
             if (wasInQueue)
                 QueueTimings.WithLabels("Unwaited").Observe((DateTime.UtcNow - e.Session.ConnectedTime).TotalSeconds);
@@ -132,13 +135,11 @@ public sealed class JoinQueueManager
     /// <summary>
     ///     If possible, takes the first player in the queue and sends him into the game
     /// </summary>
-    /// <param name="isDisconnect">Is method called on disconnect event</param>
     /// <param name="connectedTime">Session connected time for histogram metrics</param>
-    private void ProcessQueue(bool isDisconnect, DateTime connectedTime)
+    private void ProcessQueue(DateTime connectedTime) // FT14
     {
+        // FT14: no extra decrement, PlayerCount already excludes the disconnecting session
         var players = ActualPlayersCount;
-        if (isDisconnect)
-            players--; // Decrease currently disconnected session but that has not yet been deleted
 
         var softMaxPlayers = GetSoftMaxPlayers(); // Forge-Change
         var haveFreeSlot = players < softMaxPlayers; // Forge-Change

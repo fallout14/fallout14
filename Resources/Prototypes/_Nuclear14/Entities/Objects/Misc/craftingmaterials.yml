@@ -63,8 +63,8 @@
     - hide_brahmin_1
     - hide_brahmin_2
   - type: Appearance
-  - type: StaticPrice # Forge-Change
-    price: 1 # PH
+  # - type: StaticPrice # Forge-Change # FT14
+  #   price: 1 # PH
 
 - type: entity
   parent: N14MaterialBrahminHide

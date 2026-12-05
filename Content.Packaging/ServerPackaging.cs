@@ -211,6 +211,13 @@ public static class ServerPackaging
             cancel: cancel);
 
         await RobustServerPackaging.WriteServerResources(contentDir, inputPassResources, cancel);
+        // FT14 Begin: WriteServerResources would add the engine resources a second time
+        await RobustSharedPackaging.DoResourceCopy(
+            Path.Combine(contentDir, "Content.FT14", "Resources"),
+            inputPassResources,
+            RobustServerPackaging.ServerIgnoresResources.Union(RobustSharedPackaging.SharedIgnoredResources).ToHashSet(),
+            cancel: cancel);
+        // FT14 End
 
         if (hybridAcz)
         {

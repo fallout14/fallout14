@@ -435,7 +435,8 @@
     - type: PortableGenerator
       startChance: 0.5
     - type: FuelGenerator
-      on: true #Misfits Change - generators start on at round start
+      # on: true #Misfits Change - generators start on at round start
+      on: false # FT14: anchoring turns them off as they spawn
       targetPower: 5000
       minTargetPower: 1000
       optimalPower: 8000
@@ -463,6 +464,8 @@
       #Misfits Change - use the structural-capable N14 explosion profile.
       explosionType: N14DefaultStructural
       tileBreakScale: 0
+    - type: Physics
+      bodyType: Static # FT14
 
 - type: entity
   abstract: true
@@ -472,7 +475,8 @@
     - type: PortableGenerator
       startChance: 0.7
     - type: FuelGenerator
-      on: true #Misfits Change - generators start on at round start
+      # on: true #Misfits Change - generators start on at round start
+      on: false # FT14
       targetPower: 5000
       minTargetPower: 1000
       optimalPower: 5000
@@ -492,6 +496,8 @@
       #Misfits Change - use the structural-capable N14 explosion profile.
       explosionType: N14DefaultStructural
       tileBreakScale: 0
+    - type: Physics
+      bodyType: Static # FT14
 
 - type: entity
   name: gas powered generator
@@ -539,7 +545,8 @@
       board: N14PortableGeneratorWeldingFuelMachineParts
 
     - type: FuelGenerator
-      on: true #Misfits Change - generators start on at round start
+      # on: true #Misfits Change - generators start on at round start
+      on: false # FT14
       targetPower: 5000
       minTargetPower: 1000
       optimalPower: 8000
@@ -612,3 +619,5 @@
           behaviors:
             - !type:SolutionExplosionBehavior
               solution: tank
+    - type: Physics
+      bodyType: Static # FT14

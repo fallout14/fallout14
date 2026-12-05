@@ -39,7 +39,8 @@ public sealed class AdminTestArenaSystem : EntitySystem
             }
         }
 
-        if (!_map.TryLoadMap(new ResPath(ArenaMapPath), out var loadedMap, out var grids) || grids == null || grids.Count == 0)
+        // FT14 Begin: the arena file is a grid, not a map
+        if (!_map.TryLoadGrid(new ResPath(ArenaMapPath), out var loadedMap, out var grid, new DeserializationOptions { InitializeMaps = true }))
         {
             // Fallback: create empty map
             ArenaMap[admin.UserId] = _mapManager.CreateMap();
@@ -48,18 +49,11 @@ public sealed class AdminTestArenaSystem : EntitySystem
             return (ArenaMap[admin.UserId], ArenaGrid[admin.UserId]);
         }
 
-        ArenaMap[admin.UserId] = loadedMap!.Value.Owner;
+        ArenaMap[admin.UserId] = loadedMap.Value;
         _metaDataSystem.SetEntityName(ArenaMap[admin.UserId], $"ATAM-{admin.Name}");
-        if (grids.Count != 0)
-        {
-            var firstGrid = grids.First().Owner;
-            _metaDataSystem.SetEntityName(firstGrid, $"ATAG-{admin.Name}");
-            ArenaGrid[admin.UserId] = firstGrid;
-        }
-        else
-        {
-            ArenaGrid[admin.UserId] = null;
-        }
+        _metaDataSystem.SetEntityName(grid.Value, $"ATAG-{admin.Name}");
+        ArenaGrid[admin.UserId] = grid.Value;
+        // FT14 End
 
         return (ArenaMap[admin.UserId], ArenaGrid[admin.UserId]);
     }

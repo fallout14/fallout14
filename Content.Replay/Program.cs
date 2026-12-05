@@ -1,4 +1,5 @@
 using Robust.Client;
+using Robust.Shared; // FT14
 
 namespace Content.Replay;
 
@@ -13,7 +14,11 @@ internal static class Program
             ContentBuildDirectory = "Content.Replay",
             DefaultWindowTitle = "SS14 Replay",
             UserDataDirectoryName = "Space Station 14",
-            ConfigFileName = "replay.toml"
+            ConfigFileName = "replay.toml",
+#if !FULL_RELEASE
+            // FT14: second resource root in development builds; packaged builds merge it into Resources
+            MountOptions = new MountOptions(new(), new() { "../../Content.FT14/Resources" })
+#endif
         });
     }
 }

@@ -140,9 +140,9 @@
     brokenBleedthroughRatio: 1.0  # #Misfits Add - when broken, only armor coefficients apply
     maxIntegrity: 500 # #Misfits Tweak: By Bill, 500 durability.
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/PowerArmor/Mutant_PA.rsi
+    sprite: _FT14/Clothing/OuterClothing/PowerArmor/Mutant_PA.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/PowerArmor/Mutant_PA.rsi
+    sprite: _FT14/Clothing/OuterClothing/PowerArmor/Mutant_PA.rsi
     equipDelay: 14400 # The APA MK I Power armor is a living Tomb for whichever poor supermutant they put in it, so it takes the entire round to unequip/equip.
     unequipDelay: 14400
   - type: Armor # #Misfits Tweak: Added Heat and Piercing coefficients — pre-reduces damage before integrity absorption so PA stays above Centurion/Vet.Ranger at all integrity levels.
@@ -362,7 +362,7 @@
         type: WastelandMapBoundUserInterface
   # #Misfits Change - Enclave tactical map HUD; action fires from helmet (HEAD slot), not suit
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Enclave Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -498,9 +498,9 @@
   description: An unknown model of power armor manufactured by the Brotherhood of Steel. It has a chain that likely serves some ceremonial purpose, and is decorated in bright silver paint.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/PowerArmor/midwest_silver_pa.rsi
+    sprite: _FT14/Clothing/OuterClothing/PowerArmor/midwest_silver_pa.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/PowerArmor/midwest_silver_pa.rsi
+    sprite: _FT14/Clothing/OuterClothing/PowerArmor/midwest_silver_pa.rsi
   - type: ToggleableClothing
     clothingPrototypes:
       head: N14ClothingHeadHelmetPowerArmorMidwestSilver
@@ -560,7 +560,7 @@
       enum.WastelandMapUiKey.Key:
         type: WastelandMapBoundUserInterface
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -686,7 +686,7 @@
       enum.WastelandMapUiKey.Key:
         type: WastelandMapBoundUserInterface
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -737,7 +737,7 @@
       enum.WastelandMapUiKey.Key:
         type: WastelandMapBoundUserInterface
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture

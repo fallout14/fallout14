@@ -84,8 +84,9 @@
     - id: RightFootHuman
       amount: 1
   - type: Storage
+    maxItemSize: Large # FT14
     grid:
-    - 0,0,4,3
+    - 0,0,9,3 # FT14
     whitelist:
       components:
       - BodyPart

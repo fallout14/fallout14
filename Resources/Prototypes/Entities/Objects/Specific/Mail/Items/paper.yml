@@ -457,7 +457,7 @@
   parent: Paper
   components:
   - type: Paper
-    stampState: paper_stamp-centcom
+    stampState: paper_stamp-ok # FT14: the paper sprite has no centcom stamp state
     stampedBy:
     - stampedColor: '#006600FF'
       stampedName: Central Admiralty of the Delta Sector

@@ -332,7 +332,7 @@
   description: It looks like you have a lot of work to do.
   components:
     - type: Paper
-      stampState: paper_stamp-centcom
+      stampState: paper_stamp-ok # FT14: the paper sprite has no centcom stamp state
       stampedBy:
       - stampedName: stamp-component-stamped-name-centcom
         stampedColor: "#bb3232"

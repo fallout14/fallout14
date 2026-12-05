@@ -319,7 +319,7 @@
     amount: 10
     price: 55
   # Herbal pain management
-  - proto: MisfitsWillowbark
+  - proto: MisfitsPillWillowbark # FT14
     price: 12
   - proto: MisfitsMedkitFieldFilled
     price: 120
@@ -854,13 +854,13 @@
     price: 18
   - proto: N14BarkskinPowder
     price: 15
-  - proto: N14CleanGauze
+  - proto: N14CleanGauze1 # FT14
     price: 1
   - proto: N14AloeSalve
     price: 1
 
   # Misfits herbal medicine
-  - proto: MisfitsWillowbark
+  - proto: MisfitsPillWillowbark # FT14
     price: 6
   - proto: MisfitsHerbalStimulant
     price: 12

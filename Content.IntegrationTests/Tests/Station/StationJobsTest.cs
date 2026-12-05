@@ -164,7 +164,7 @@ public sealed class StationJobsTest
         var server = pair.Server;
 
         var prototypeManager = server.ResolveDependency<IPrototypeManager>();
-        var mapManager = server.ResolveDependency<SharedMapSystem>();
+        var mapManager = server.System<SharedMapSystem>(); // FT14
         var fooStationProto = prototypeManager.Index<GameMapPrototype>("FooStation");
         var entSysMan = server.ResolveDependency<IEntityManager>().EntitySysManager;
         var stationJobs = entSysMan.GetEntitySystem<StationJobsSystem>();
@@ -233,6 +233,10 @@ public sealed class StationJobsTest
                 {
                     foreach (var (stationId, station) in gameMap.Stations)
                     {
+                        // FT14: the other stations list SS14 jobs, which are turned off here
+                        if (station.StationPrototype != "FalloutStation")
+                            continue;
+
                         if (!station.StationComponentOverrides.TryGetComponent("StationJobs", out var comp))
                             continue;
 

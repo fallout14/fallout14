@@ -32,6 +32,7 @@
 
 - type: reaction
   id: WaterDirty
+  conserveEnergy: false # FT14: halving the volume would boil it
   reactants:
     Abraxocleaner:
       amount: 1
@@ -45,10 +46,11 @@
   minTemp: 374 # 100 degrees Celcius.
   reactants:
     WaterSalt:
-      amount: 2 # Corvax-Change
+      amount: 8 # Corvax-Change # FT14: smallest batch that gives whole units of saline and salt
   products:
-    Water: 1
-    TableSalt: 1
+    # Water: 1 # FT14: turns into saline with the salt
+    Saline: 5 # FT14
+    TableSalt: 3 # FT14
 
 # Plant Teas
 - type: reaction

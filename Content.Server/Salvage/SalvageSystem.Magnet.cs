@@ -268,11 +268,10 @@ public sealed partial class SalvageSystem
             case SalvageOffering wreck:
                 var salvageProto = wreck.SalvageMap;
 
-                // Delete pre-created map and use TryLoadMapWithId instead of TryMergeMap
-                // (grid-maps not supported by TryMergeMap).
-                _mapManager.DeleteMap(salvMap);
-                if (!_map.TryLoadMapWithId(salvMap, salvageProto.MapPath, out _, out _))
+                // FT14: wrecks are grid files, loaded onto the map created above
+                if (!_map.TryLoadGrid(salvMap, salvageProto.MapPath, out _))
                 {
+                    _mapManager.DeleteMap(salvMap);
                     Report(magnet, MagnetChannel, "salvage-system-announcement-spawn-debris-disintegrated");
                     return;
                 }

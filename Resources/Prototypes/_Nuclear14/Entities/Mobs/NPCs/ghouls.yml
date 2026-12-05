@@ -144,7 +144,7 @@
     animation: WeaponArcFist
     damage:
       types:
-        Brute: 30
+        Blunt: 30 # FT14
         Slash: 10
     range: 2.5
   - type: MeleeThrowOnHit

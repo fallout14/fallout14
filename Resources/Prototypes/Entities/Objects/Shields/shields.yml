@@ -179,8 +179,8 @@
             - !type:SpawnEntitiesBehavior
               spawn:
                 MaterialWoodPlank:
-                  min: 5
-                  max: 5
+                  min: 4 # FT14
+                  max: 4 # FT14
     - type: StaticPrice
       price: 5
 

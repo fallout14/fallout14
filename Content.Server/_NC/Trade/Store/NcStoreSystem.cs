@@ -17,7 +17,7 @@ public sealed class NcStoreSystem : EntitySystem
 {
     private const float MaxUseDistance = 2.5f;
     private const float MaxCrateDistance = 4f;
-    private static readonly ISawmill Sawmill = Logger.GetSawmill("ncstore");
+    private static ISawmill Sawmill => Logger.GetSawmill("ncstore"); // FT14: not cached, tests run several servers in one process
     [Dependency] private readonly AccessReaderSystem _accessReader = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IEntityManager _entMan = default!;

@@ -1,4 +1,4 @@
-// #Misfits Change /Add/ - Guards wielding from dropping occupied hands or active pulls to make space.
+// #Misfits Change /Add/ - Wielding drops the off-hand item to make space, but not an active pull.
 using System.Linq;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -19,7 +19,7 @@ namespace Content.IntegrationTests.Tests.Hands;
 public sealed class WieldableTests
 {
     [Test]
-    public async Task TestCannotWieldWhenOtherHandOccupied()
+    public async Task TestWieldDropsOtherHandItem() // FT14
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -30,7 +30,7 @@ public sealed class WieldableTests
         var server = pair.Server;
         var entMan = server.ResolveDependency<IEntityManager>();
         var playerMan = server.ResolveDependency<IPlayerManager>();
-        var mapMan = server.ResolveDependency<SharedMapSystem>();
+        var mapMan = server.System<SharedMapSystem>(); // FT14
 
         var handsSystem = entMan.System<SharedHandsSystem>();
         var wieldSystem = entMan.System<WieldableSystem>();
@@ -47,7 +47,7 @@ public sealed class WieldableTests
 
         await server.WaitPost(() =>
         {
-            player = playerMan.Sessions.First().AttachedEntity!.Value;
+            player = entMan.SpawnEntity("MobHuman", data.MapCoords); // FT14: the player's job gear can fill their hands
             var coordinates = transformSystem.GetMapCoordinates(player);
 
             wieldable = entMan.SpawnEntity("BaseBallBat", coordinates);
@@ -63,15 +63,15 @@ public sealed class WieldableTests
             Assert.That(hands.ActiveHand, Is.Not.Null);
             Assert.That(handsSystem.TryPickup(player, offhandItem, hands.ActiveHand!, checkActionBlocker: false));
 
-            Assert.That(wieldSystem.TryWield(wieldable, wieldableComponent, player), Is.False);
+            Assert.That(wieldSystem.TryWield(wieldable, wieldableComponent, player), Is.True); // FT14: TryWield drops the off-hand item first
         });
 
         await pair.RunTicksSync(5);
 
         Assert.Multiple(() =>
         {
-            Assert.That(wieldableComponent.Wielded, Is.False);
-            Assert.That(hands.Hands.Values.Any(hand => hand.HeldEntity == offhandItem), Is.True);
+            Assert.That(wieldableComponent.Wielded, Is.True);
+            Assert.That(hands.Hands.Values.Any(hand => hand.HeldEntity == offhandItem), Is.False);
             Assert.That(entMan.EntityExists(offhandItem), Is.True);
         });
 
@@ -91,7 +91,7 @@ public sealed class WieldableTests
         var server = pair.Server;
         var entMan = server.ResolveDependency<IEntityManager>();
         var playerMan = server.ResolveDependency<IPlayerManager>();
-        var mapMan = server.ResolveDependency<SharedMapSystem>();
+        var mapMan = server.System<SharedMapSystem>(); // FT14
 
         var handsSystem = entMan.System<SharedHandsSystem>();
         var wieldSystem = entMan.System<WieldableSystem>();
@@ -110,7 +110,7 @@ public sealed class WieldableTests
 
         await server.WaitPost(() =>
         {
-            player = playerMan.Sessions.First().AttachedEntity!.Value;
+            player = entMan.SpawnEntity("MobHuman", data.MapCoords); // FT14
             var coordinates = transformSystem.GetMapCoordinates(player);
 
             target = entMan.SpawnEntity("MobHuman", coordinates);
@@ -150,7 +150,7 @@ public sealed class WieldableTests
         var server = pair.Server;
         var entMan = server.ResolveDependency<IEntityManager>();
         var playerMan = server.ResolveDependency<IPlayerManager>();
-        var mapMan = server.ResolveDependency<SharedMapSystem>();
+        var mapMan = server.System<SharedMapSystem>(); // FT14
 
         var handsSystem = entMan.System<SharedHandsSystem>();
         var wieldSystem = entMan.System<WieldableSystem>();
@@ -168,7 +168,7 @@ public sealed class WieldableTests
 
         await server.WaitPost(() =>
         {
-            player = playerMan.Sessions.First().AttachedEntity!.Value;
+            player = entMan.SpawnEntity("MobHuman", data.MapCoords); // FT14
             var coordinates = transformSystem.GetMapCoordinates(player);
 
             wieldable = entMan.SpawnEntity("BaseBallBat", coordinates);

@@ -31,9 +31,9 @@
     solutions:
       motorbikeFuel:
         maxVol: 200
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 0
+        # reagents: # FT14: a solution can't hold 0 of a reagent
+        # - ReagentId: WeldingFuel
+        #   Quantity: 0
   - type: ExaminableSolution
     solution: motorbikeFuel
   - type: Strap

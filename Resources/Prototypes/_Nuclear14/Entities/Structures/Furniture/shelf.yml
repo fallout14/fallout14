@@ -163,6 +163,10 @@
   parent: [ N14ShelfWood1, N14StorageFillDomestic ]
   id: N14LootShelfWood1
   suffix: Loot, RandomDomestic
+  components:
+  - type: Storage
+    grid:
+    - 0,0,9,5 # FT14
 
 # Tall
 # Wood shelf

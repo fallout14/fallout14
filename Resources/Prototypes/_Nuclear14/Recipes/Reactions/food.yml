@@ -239,6 +239,7 @@
 
 - type: reaction
   id: N14CreatePickledCorn
+  priority: 1 # FT14: tortilla dough uses the same ingredients
   minTemp: 304 # 30 degrees Celcius.
   reactants:
     ExtractMaize:

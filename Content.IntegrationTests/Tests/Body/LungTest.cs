@@ -3,8 +3,10 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Components;
+using Content.Shared._Misfits.CCVar; // FT14
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.EntitySerialization; // FT14
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -57,8 +59,9 @@ namespace Content.IntegrationTests.Tests.Body
             var server = pair.Server;
 
             await server.WaitIdleAsync();
+            await pair.RunSeconds(6); // FT14: a NuclearMapFix timer left by an earlier round on this server refills every grid when it fires, 5 seconds after station start
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entityManager.System<MapLoaderSystem>();
             var mapSys = entityManager.System<SharedMapSystem>();
@@ -74,10 +77,13 @@ namespace Content.IntegrationTests.Tests.Body
 
             await server.WaitPost(() =>
             {
-                Assert.That(mapLoader.TryLoadMap(new ResPath(testMapName), out _, out var loadedGrids));
+                // FT14: both are off by default in this fork
+                server.CfgMan.SetCVar(PerformanceCVars.AtmosSimulated, true);
+                server.CfgMan.SetCVar(PerformanceCVars.Suffocation, true);
 
-                Assert.That(loadedGrids, Is.Not.Empty);
-                grid = loadedGrids!.First().Owner;
+                Assert.That(mapLoader.TryLoadGrid(new ResPath(testMapName), out _, out var loadedGrid, new DeserializationOptions { InitializeMaps = true }));
+
+                grid = loadedGrid!.Value.Owner; // FT14
             });
 
             Assert.That(grid, Is.Not.Null, $"Test blueprint {testMapName} not found.");
@@ -136,7 +142,7 @@ namespace Content.IntegrationTests.Tests.Body
             await using var pair = await PoolManager.GetServerClient();
             var server = pair.Server;
 
-            var mapManager = server.ResolveDependency<SharedMapSystem>();
+            var mapManager = server.System<SharedMapSystem>(); // FT14
             var entityManager = server.ResolveDependency<IEntityManager>();
             var cfg = server.ResolveDependency<IConfigurationManager>();
             var mapLoader = entityManager.System<MapLoaderSystem>();
@@ -150,9 +156,12 @@ namespace Content.IntegrationTests.Tests.Body
 
             await server.WaitPost(() =>
             {
-                Assert.That(mapLoader.TryLoadMap(new ResPath(testMapName), out _, out var loadedGrids), Is.True);
-                Assert.That(loadedGrids, Is.Not.Empty);
-                grid = loadedGrids!.First().Owner;
+                // FT14: both are off by default in this fork
+                server.CfgMan.SetCVar(PerformanceCVars.AtmosSimulated, true);
+                server.CfgMan.SetCVar(PerformanceCVars.Suffocation, true);
+
+                Assert.That(mapLoader.TryLoadGrid(new ResPath(testMapName), out _, out var loadedGrid, new DeserializationOptions { InitializeMaps = true }), Is.True);
+                grid = loadedGrid!.Value.Owner; // FT14
             });
 
             Assert.That(grid, Is.Not.Null, $"Test blueprint {testMapName} not found.");

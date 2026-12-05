@@ -71,8 +71,16 @@ public sealed partial class CCVars
 
     // #Misfits Add - pictures shown in the Message of the Day window, set from the window or with set-motd-image
     public static readonly CVarDef<string> MOTDImages =
-        CVarDef.Create("chat.motd.images",
+        CVarDef.Create("chat.motd_images", // FT14: not "chat.motd.images", TOML can't nest under the value "chat.motd"
             "",
             CVar.SERVER | CVar.SERVERONLY | CVar.ARCHIVE,
             "A semicolon separated list of picture paths shown in the Message of the Day window, relative to /Textures.");
+
+    // FT14: the old name of chat.motd_images. Still read at startup so existing server configs keep
+    // working. Not archived: saving it next to a "chat.motd" value is what TOML can't do.
+    public static readonly CVarDef<string> MOTDImagesLegacy =
+        CVarDef.Create("chat.motd.images",
+            "",
+            CVar.SERVER | CVar.SERVERONLY,
+            "Old name of chat.motd_images. Used only when chat.motd_images is empty.");
 }

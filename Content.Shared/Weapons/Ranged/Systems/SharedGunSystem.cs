@@ -529,7 +529,8 @@ public abstract partial class SharedGunSystem : EntitySystem
         // Fix: reparent the projectile to the map and set map-level velocity directly,
         // so parent physics cannot influence the projectile's trajectory.
         var mapCoords = _xform.GetMapCoordinates(uid);
-        _xform.SetCoordinates(uid, _xform.ToCoordinates(mapCoords));
+        if (mapCoords.MapId != MapId.Nullspace) // FT14: nullspace has no map entity to parent to
+            _xform.SetCoordinates(uid, _xform.ToCoordinates(mapCoords));
         Physics.SetLinearVelocity(uid, gunVelocity + direction.Normalized() * speed, body: physics);
 
         var projectile = EnsureComp<ProjectileComponent>(uid);

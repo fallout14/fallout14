@@ -1,9 +1,11 @@
+using Content.Shared.Atmos; // FT14
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using System.Collections.Generic; // FT14
 using System.Linq;
 using Content.Shared.Chemistry.EntitySystems;
 
@@ -36,6 +38,8 @@ namespace Content.IntegrationTests.Tests.Chemistry
             var coordinates = testMap.GridCoords;
             var solutionContainerSystem = entityManager.System<SharedSolutionContainerSystem>();
 
+            var failed = new List<string>(); // FT14
+
             foreach (var reactionPrototype in prototypeManager.EnumeratePrototypes<ReactionPrototype>())
             {
                 //since i have no clue how to isolate each loop assert-wise im just gonna throw this one in for good measure
@@ -54,12 +58,12 @@ namespace Content.IntegrationTests.Tests.Chemistry
                     {
 #pragma warning disable NUnit2045
                         Assert.That(solutionContainerSystem
-                            .TryAddReagent(solutionEnt.Value, id, reactant.Amount, out var quantity));
+                            .TryAddReagent(solutionEnt.Value, id, reactant.Amount, out var quantity, Math.Max(reactionPrototype.MinimumTemperature + 0.1f, Atmospherics.T20C))); // FT14: add at reaction temperature, or a reaction that runs colder uses the ingredients first
                         Assert.That(reactant.Amount, Is.EqualTo(quantity));
 #pragma warning restore NUnit2045
                     }
 
-                    solutionContainerSystem.SetTemperature(solutionEnt.Value, reactionPrototype.MinimumTemperature);
+                    solutionContainerSystem.SetTemperature(solutionEnt.Value, reactionPrototype.MinimumTemperature + 0.1f); // FT14: rounding can leave it just below
 
                     if (reactionPrototype.MixingCategories != null)
                     {
@@ -81,14 +85,19 @@ namespace Content.IntegrationTests.Tests.Chemistry
                         .ToDictionary(x => x, _ => false);
                     foreach (var (reagent, quantity) in solution.Contents)
                     {
-                        Assert.That(foundProductsMap.TryFirstOrNull(x => x.Key.Key == reagent.Prototype && x.Key.Value == quantity, out var foundProduct));
-                        foundProductsMap[foundProduct.Value.Key] = true;
+                        // FT14: report every failing reaction, not just the first
+                        if (foundProductsMap.TryFirstOrNull(x => x.Key.Key == reagent.Prototype && x.Key.Value == quantity, out var foundProduct))
+                            foundProductsMap[foundProduct.Value.Key] = true;
+                        else
+                            failed.Add($"{reactionPrototype.ID} left {quantity} {reagent.Prototype}");
                     }
 
-                    Assert.That(foundProductsMap.All(x => x.Value));
+                    failed.AddRange(foundProductsMap.Where(x => !x.Value).Select(x => $"{reactionPrototype.ID} did not make {x.Key.Value} {x.Key.Key}")); // FT14
                 });
 
             }
+
+            Assert.That(failed, Is.Empty); // FT14
             await pair.CleanReturnAsync();
         }
     }

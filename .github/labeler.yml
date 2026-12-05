@@ -25,13 +25,17 @@
 
 ":page_facing_up: Localization :page_facing_up:": # Corvax-Change
   - changed-files:
-    - any-glob-to-any-file: 'Resources/Locale/**/*.ftl'
+    - any-glob-to-any-file:
+      - 'Resources/Locale/**/*.ftl'
+      - 'Content.FT14/Resources/Locale/**/*.ftl' # FT14
 
 ":world_map: Map Changes :world_map:": # Corvax-Change
   - changed-files:
     - any-glob-to-any-file:
       - "Resources/Maps/**/*.yml"
       - "Resources/Prototypes/Maps/**/*.yml"
+      - "Content.FT14/Resources/Maps/**/*.yml" # FT14
+      - "Content.FT14/Resources/Prototypes/Maps/**/*.yml" # FT14
 
 ":art: Sprites :art:": # Corvax-Change
   - changed-files:
@@ -50,6 +54,8 @@
     - all-globs-to-all-files:
       - "!Resources/Maps/**/*.yml"
       - "!Resources/Prototypes/Maps/**/*.yml"
+      - "!Content.FT14/Resources/Maps/**/*.yml" # FT14
+      - "!Content.FT14/Resources/Prototypes/Maps/**/*.yml" # FT14
 
 ":wrench: GitHub Workflow :wrench:": # Corvax-Change
   - changed-files:

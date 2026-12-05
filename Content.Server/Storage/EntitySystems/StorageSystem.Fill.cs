@@ -76,6 +76,16 @@ public sealed partial class StorageSystem
             if (Insert(uid, ent, out _, out var reason, storageComp: storage, playSound: false))
                 continue;
 
+            // FT14: a fill with random amounts can roll more than fits.
+            // Drop the overflow without an error.
+            if (component.Contents.Any(x => x.MaxAmount > x.Amount) &&
+                !TryGetAvailableGridSpace((uid, storage), (ent, ent.Comp), out _))
+            {
+                ClearCantFillReasons();
+                Del(ent);
+                continue;
+            }
+
             if (CantFillReasons.Count > 0)
             {
                 var reasons = string.Join(", ", CantFillReasons.Select(s => Loc.GetString(s)));

@@ -12,24 +12,13 @@ tilemap:
 entities:
 - proto: ""
   entities:
-  - uid: 1
-    components:
-    - type: MetaData
-      name: Map Entity
-    - type: Transform
-    - type: Map
-      mapPaused: True
-    - type: GridTree
-    - type: Broadphase
-    - type: OccluderTree
-    - type: LoadedMap
   - uid: 2
     components:
     - type: MetaData
       name: Cargo shuttle
     - type: Transform
       pos: 2.2710133,-2.4148211
-      parent: 1
+      parent: invalid
     - type: MapGrid
       chunks:
         -1,0:

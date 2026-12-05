@@ -5,6 +5,9 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/securitron-gray-rusted.rsi
+  - type: BorgChassis
+    hasMindState: icon # FT14: the rusted sprites have no on/off states
+    noMindState: icon # FT14
 
 - type: entity
   parent: N14RobotSecuritron
@@ -13,6 +16,9 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/securitron-blue-rusted.rsi
+  - type: BorgChassis
+    hasMindState: icon # FT14
+    noMindState: icon # FT14
 
 - type: entity
   parent: N14RobotSecuritron
@@ -21,6 +27,9 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/securitron-brown-rusted.rsi
+  - type: BorgChassis
+    hasMindState: icon # FT14
+    noMindState: icon # FT14
 
 - type: entity
   parent: N14RobotSecuritron
@@ -29,6 +38,9 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/securitron-red-rusted.rsi
+  - type: BorgChassis
+    hasMindState: icon # FT14
+    noMindState: icon # FT14
 
 - type: entity
   parent: N14RobotSecuritron
@@ -37,6 +49,9 @@
   components:
   - type: Sprite
     sprite: _Nuclear14/Mobs/Robots/securitron-yellow-rusted.rsi
+  - type: BorgChassis
+    hasMindState: icon # FT14
+    noMindState: icon # FT14
 
 - type: entity
   parent: N14MobRobotSecuritronHostile

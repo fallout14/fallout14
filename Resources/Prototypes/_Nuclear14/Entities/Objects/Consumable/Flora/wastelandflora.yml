@@ -8,6 +8,7 @@
     anchored: true # doesn't need to be true, but then we need to add mass
   - type: Physics
     bodyType: Static
+    canCollide: false # FT14: no fixtures here. A child that adds Fixtures must set canCollide: true
   - type: InteractionOutline
   - type: Clickable
   - type: Sprite

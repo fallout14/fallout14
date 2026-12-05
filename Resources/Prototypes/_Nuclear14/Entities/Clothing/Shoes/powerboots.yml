@@ -35,6 +35,9 @@
   - type: Tag
     tags:
     - SuperMutantWearable
+  - type: ContainerContainer
+    containers:
+      item: !type:ContainerSlot # FT14
 
 - type: entity
   parent: N14ClothingPABoots

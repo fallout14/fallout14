@@ -14,7 +14,7 @@ public sealed class TextLinkTag : IMarkupTag
 {
     public string Name => "textlink";
 
-    public Control? Control;
+    // public Control? Control; // FT14
 
     /// <inheritdoc/>
     public bool TryGetControl(MarkupNode node, [NotNullWhen(true)] out Control? control)
@@ -37,22 +37,19 @@ public sealed class TextLinkTag : IMarkupTag
 
         label.OnMouseEntered += _ => label.FontColorOverride = GuidebookTheme.LinkHoverColor;
         label.OnMouseExited += _ => label.FontColorOverride = GuidebookTheme.LinkColor;
-        label.OnKeyBindDown += args => OnKeybindDown(args, link);
+        label.OnKeyBindDown += args => OnKeybindDown(args, label, link); // FT14: all links share this tag instance, so it can't store the label
 
         control = label;
-        Control = label;
+        // Control = label; // FT14
         return true;
     }
 
-    private void OnKeybindDown(GUIBoundKeyEventArgs args, string link)
+    private void OnKeybindDown(GUIBoundKeyEventArgs args, Control label, string link) // FT14
     {
         if (args.Function != EngineKeyFunctions.UIClick)
             return;
 
-        if (Control == null)
-            return;
-
-        var current = Control;
+        var current = label; // FT14
         while (current != null)
         {
             current = current.Parent;

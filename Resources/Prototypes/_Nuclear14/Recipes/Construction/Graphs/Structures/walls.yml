@@ -198,6 +198,16 @@
               amount: 5
               doAfter: 4
 
+        # FT14: the tall rough scrap wall recipe had no path to its node
+        - to: RoughScrapWallTall
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: N14Scrap
+              amount: 8
+              doAfter: 4
+
     - node: SheetScrapWall
       entity: N14WallScrapSlanted
       edges:
@@ -356,7 +366,7 @@
               doAfter: 3
 
     - node: ConcreteWallLight
-      entity: N14WallConcreteLight
+      entity: N14WallConcreteLightBuilt # FT14: mapped walls must not be dismantled by hand
       edges:
         - to: start
           completed:
@@ -369,7 +379,7 @@
               doAfter: 15
 
     - node: ConcreteWallDark
-      entity: N14WallConcreteDark
+      entity: N14WallConcreteDarkBuilt # FT14
       edges:
         - to: start
           completed:
@@ -398,7 +408,7 @@
               doAfter: 4
 
     - node: BrickWall
-      entity: N14WallBrick
+      entity: N14WallBrickBuilt # FT14
       edges:
         - to: start
           completed:
@@ -512,7 +522,7 @@
               doAfter: 1
 
     - node: LeatherTentWall
-      entity: N14TentLeatherWall
+      entity: N14TentLeatherWallBuilt # FT14
       edges:
         - to: start
           completed:
@@ -525,7 +535,7 @@
               doAfter: 5
 
     - node: ClothTentWall
-      entity: N14TentClothWall
+      entity: N14TentClothWallBuilt # FT14
       edges:
         - to: start
           completed:
@@ -538,7 +548,7 @@
               doAfter: 5
 
     - node: LeatherTentCorner
-      entity: N14TentLeatherCorner
+      entity: N14TentLeatherCornerBuilt # FT14
       edges:
         - to: start
           completed:
@@ -551,7 +561,7 @@
               doAfter: 5
 
     - node: ClothTentCorner
-      entity: N14TentClothCorner
+      entity: N14TentClothCornerBuilt # FT14
       edges:
         - to: start
           completed:

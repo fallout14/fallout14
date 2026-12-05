@@ -58,7 +58,7 @@
         - dirty-stimpak-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
-        component: RecoveryDrugActiveComponent
+        component: RecoveryDrugActive # FT14
         type: Add
         time: 3
         refresh: true
@@ -544,7 +544,7 @@
         - healing-poultice-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
-        component: RecoveryDrugActiveComponent
+        component: RecoveryDrugActive # FT14
         type: Add
         time: 3
         refresh: true
@@ -636,7 +636,7 @@
         - ultra-stimpak-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
-        component: RecoveryDrugActiveComponent
+        component: RecoveryDrugActive # FT14
         type: Add
         time: 3
         refresh: true

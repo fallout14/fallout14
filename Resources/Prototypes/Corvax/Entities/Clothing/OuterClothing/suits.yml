@@ -26,6 +26,7 @@
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot
+      toggleable-clothing: !type:Container # FT14
   - type: ItemSlots
     slots:
       cell_slot:

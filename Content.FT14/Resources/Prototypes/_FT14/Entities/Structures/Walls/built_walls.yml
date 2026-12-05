@@ -1,0 +1,65 @@
+# Player-built walls and tents. They are separate from the mapped ones so that only walls
+# somebody built can be taken apart by hand.
+
+- type: entity
+  parent: N14WallConcreteLight
+  id: N14WallConcreteLightBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14ConcreteWall
+    node: ConcreteWallLight
+
+- type: entity
+  parent: N14WallConcreteDark
+  id: N14WallConcreteDarkBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14ConcreteWall
+    node: ConcreteWallDark
+
+- type: entity
+  parent: N14WallBrick
+  id: N14WallBrickBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14BrickWall
+    node: BrickWall
+
+- type: entity
+  parent: N14TentLeatherWall
+  id: N14TentLeatherWallBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14TentWall
+    node: LeatherTentWall
+
+- type: entity
+  parent: N14TentClothWall
+  id: N14TentClothWallBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14TentWall
+    node: ClothTentWall
+
+- type: entity
+  parent: N14TentLeatherCorner
+  id: N14TentLeatherCornerBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14TentWall
+    node: LeatherTentCorner
+
+- type: entity
+  parent: N14TentClothCorner
+  id: N14TentClothCornerBuilt
+  suffix: built
+  components:
+  - type: Construction
+    graph: N14TentWall
+    node: ClothTentCorner

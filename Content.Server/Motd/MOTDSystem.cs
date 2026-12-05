@@ -73,6 +73,11 @@ public sealed class MOTDSystem : EntitySystem
         _netManager.RegisterNetMessage<MotdVoteMessage>(OnVoteMessage);
         _netManager.RegisterNetMessage<MotdEditMessage>(OnEditMessage);
 
+        // FT14: carry over pictures set under the old cvar name
+        var legacyImages = _configurationManager.GetCVar(CCVars.MOTDImagesLegacy);
+        if (legacyImages.Length > 0 && _configurationManager.GetCVar(CCVars.MOTDImages).Length == 0)
+            _configurationManager.SetCVar(CCVars.MOTDImages, legacyImages);
+
         Subs.CVar(_configurationManager, CCVars.MOTD, OnMOTDChanged, invokeImmediately: true);
         Subs.CVar(_configurationManager, CCVars.MOTDImages, OnImagesChanged, invokeImmediately: true);
 

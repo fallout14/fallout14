@@ -184,7 +184,7 @@
 
 - type: material
   id: Charcoal
-  stackEntity: Charcoal
+  stackEntity: Charcoal1 # FT14
   name: materials-charcoal
   unit: materials-unit-piece
   icon: { sprite: /Textures/_Nuclear14/Objects/Misc/materials.rsi, state: powder_lead }

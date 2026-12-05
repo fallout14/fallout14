@@ -159,6 +159,8 @@
   - type: Transform
     anchored: true
   - type: Fixtures
+  - type: Physics
+    canCollide: false # FT14
   
 - type: entity
   parent: LadderTopBunkerClosed

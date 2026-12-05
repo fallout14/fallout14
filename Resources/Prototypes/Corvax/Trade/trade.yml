@@ -688,7 +688,7 @@
     price: 80
   - proto: N14Bitterdrink
     price: 90
-  - proto: MisfitsWillowbark
+  - proto: MisfitsPillWillowbark # FT14
     price: 40
   - proto: MisfitsDaturaHide5
     price: 90

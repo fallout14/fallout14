@@ -229,6 +229,9 @@
         prob: 0.05
       - id: N14DrinkNukaColaWild
         prob: 0.05
+  - type: Storage
+    grid:
+    - 0,0,6,3 # FT14
 
 #MARK: Vim Storage
 - type: entity
@@ -287,6 +290,9 @@
         prob: 0.05
       - id: N14DrinkVimQuartz
         prob: 0.05
+  - type: Storage
+    grid:
+    - 0,0,5,3 # FT14
 
 
 #MARK: Cig vendors

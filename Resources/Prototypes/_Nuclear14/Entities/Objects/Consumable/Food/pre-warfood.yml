@@ -283,10 +283,12 @@
   categories: [ HideSpawnMenu ]
   parent: BaseItem
   id: N14FoodPacketTrash
+  name: empty food packet # FT14
   description: This is rubbish.
   components:
   - type: Sprite
     sprite: _Nuclear14/Objects/Consumable/Food/pre-war.rsi
+    state: crisps_trash # FT14
     netsync: false
   - type: Item
     sprite: _Nuclear14/Objects/Consumable/Food/pre-war.rsi

@@ -3,6 +3,7 @@ using Content.Shared.Audio.Jukebox;
 using Content.Shared.CartridgeLoader;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
+using Robust.Shared.Player;
 
 namespace Content.Server._Misfits.PipBoy;
 

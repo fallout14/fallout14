@@ -975,7 +975,7 @@
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
-    fireRate: 12 #LET HER SING!!!
+    fireRate: 15 #LET HER SING!!!
     minAngle: 2
     maxAngle: 10
     angleIncrease: 2

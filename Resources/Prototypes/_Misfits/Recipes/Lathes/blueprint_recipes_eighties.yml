@@ -319,6 +319,7 @@
   result: N14AmmoBox10mm
   category: N14BlueprintEightiesAmmoT1
 <<<<<<< HEAD
+<<<<<<< HEAD
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:
@@ -332,6 +333,8 @@
   id: BlueprintEightiesFlamerAmmo
   result: N14EnrichedFlamerFuel
   category: N14BlueprintEightiesAmmoT4
+=======
+>>>>>>> parent of 84a9ab162c (Modify lathe recipes for Eighties weapons and ammo)
 =======
 >>>>>>> parent of 84a9ab162c (Modify lathe recipes for Eighties weapons and ammo)
   requiresBlueprint: true

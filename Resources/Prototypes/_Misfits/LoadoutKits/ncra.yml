@@ -30,8 +30,8 @@
     - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
     - { id: N14WeaponShotgunShort, slot: Primary, tier: 1 }
     - { id: N14WeaponShotgunAuto, slot: Primary, tier: 1 }
-    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 1, jobs: [NCRWS][NCRCommander][NCRLTCol][NCRExecutiveOfficer] }
-    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 1, jobs: [NCRWS][NCRCommander][NCRLTCol][NCRExecutiveOfficer] }
+    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 1, jobs: [NCRWS, NCRCommander, NCRLTCol, NCRExecutiveOfficer] }
+    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 1, jobs: [NCRWS, NCRCommander, NCRLTCol, NCRExecutiveOfficer] }
     - { id: N14WeaponSMG9mminfiltrator, slot: Primary, tier: 1 }
     - { id: N14WeaponSMG12mm, slot: Primary, tier: 2 }
     - { id: N14WeaponRifleOperative, slot: Primary, tier: 2 }

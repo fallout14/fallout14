@@ -11,9 +11,9 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 10
+        Piercing: 12
   # Misfits Add - .22 LR is a small rimfire round; loses energy quickly at range
   - type: BallisticDamageFalloff
-    falloffStartTiles: 5.0
-    maxFalloffTiles: 10.0
-    minDamageMultiplier: 0.45
+    falloffStartTiles: 6.0
+    maxFalloffTiles: 12.0
+    minDamageMultiplier: 0.40

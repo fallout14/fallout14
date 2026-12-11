@@ -805,11 +805,11 @@
     size: Normal
     shape:
     - 0,0,4,0
-    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
+    sprite: _FT14/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
   - type: Sprite
-    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun_icon.rsi
+    sprite: _FT14/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun_icon.rsi
   - type: Clothing
-    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
+    sprite: _FT14/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   # #Misfits Add - rapid fire blooms badly: +5 deg per shot up to a 15 deg cone, settling at 1 deg/s.
   - type: Gun

@@ -47,7 +47,7 @@
     # [Changed by MisfitsCrew/Operator] Grant the core brain the server-validated Z.A.X shunt targeting action.
     - ActionZaxShunt
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Wendover Area Map
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
   - type: UserInterface
@@ -478,7 +478,7 @@
       - EncryptionKeyWastelandGlobal
       - EncryptionKeyZAX
   - type: Sprite
-    sprite: _Misfits/Mobs/Silicon/zax_core.rsi
+    sprite: _FT14/Mobs/Silicon/zax_core.rsi
     layers:
     - state: ai_empty
       map: ["core"]
@@ -499,7 +499,7 @@
     containerId: station_ai_mind_slot
     job: StationAi
   - type: Sprite
-    sprite: _Misfits/Mobs/Silicon/zax_core.rsi
+    sprite: _FT14/Mobs/Silicon/zax_core.rsi
     layers:
     - state: ai
       map: ["core"]

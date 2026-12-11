@@ -1,4 +1,5 @@
 #nullable enable
+using System; // FT14
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -31,6 +32,27 @@ namespace Content.IntegrationTests;
 public static partial class PoolManager
 {
     public const string TestMap = "Empty";
+
+    // FT14 method
+    /// <summary>
+    /// Finds the fork resource root by walking up from the test binaries, so it also resolves for
+    /// hosts that run from a deeper directory (benchmarks).
+    /// </summary>
+    private static string FT14ResourceRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            var candidate = Path.Combine(dir.FullName, "Content.FT14", "Resources");
+            if (Directory.Exists(candidate))
+                return candidate;
+
+            dir = dir.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Could not find Content.FT14/Resources above the test binaries.");
+    }
+
     private static int _pairId;
     private static readonly object PairLock = new();
     private static bool _initialized;
@@ -52,6 +74,7 @@ public static partial class PoolManager
                 LoadConfigAndUserData = false,
                 LoadContentResources = !poolSettings.NoLoadContent,
             },
+            // FT14: MountOptions are filled in below, only when content resources are loaded.
             ContentAssemblies = new[]
             {
                 typeof(Shared.Entry.EntryPoint).Assembly,
@@ -59,6 +82,10 @@ public static partial class PoolManager
                 typeof(PoolManager).Assembly
             }
         };
+
+        // FT14: second resource root
+        if (!poolSettings.NoLoadContent)
+            options.Options.MountOptions.DirMounts.Add(FT14ResourceRoot());
 
         var logHandler = new PoolTestLogHandler("SERVER");
         logHandler.ActivateContext(testOut);
@@ -152,6 +179,7 @@ public static partial class PoolManager
             LoadConfigAndUserData = false,
             // LoadContentResources = !poolSettings.NoLoadContent
         };
+        options.Options.MountOptions.DirMounts.Add(FT14ResourceRoot()); // FT14: second resource root
 
         var logHandler = new PoolTestLogHandler("CLIENT");
         logHandler.ActivateContext(testOut);

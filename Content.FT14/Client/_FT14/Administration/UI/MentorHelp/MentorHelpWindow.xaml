@@ -1,0 +1,11 @@
+<!-- #Misfits Change - Mentor Help window XAML -->
+<DefaultWindow xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="Content.Client._Misfits.Administration.UI.MentorHelp.MentorHelpWindow"
+            xmlns:cc="clr-namespace:Content.Client._Misfits.Administration.UI.MentorHelp"
+            SetSize="900 500"
+            HeaderClass="windowHeaderMentor"
+            TitleClass="windowTitleAlert"
+            Title="Mentor Message" >
+    <cc:MentorHelpControl Name="MentorHelp" Access="Public"/>
+</DefaultWindow>

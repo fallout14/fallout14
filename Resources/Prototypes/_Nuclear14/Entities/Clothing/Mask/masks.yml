@@ -171,9 +171,9 @@
   - type: Item
     size: Tiny
   - type: Sprite
-    sprite: _Misfits/Clothing/Mask/wim_muzzle.rsi
+    sprite: _FT14/Clothing/Mask/wim_muzzle.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Mask/wim_muzzle.rsi
+    sprite: _FT14/Clothing/Mask/wim_muzzle.rsi
 
 - type: entity
   parent: ClothingMaskBase
@@ -182,9 +182,9 @@
   description: A clunky metal gorget forged by the 509th Chapter. Worn to protect the neck and lower face from stray rounds or errant blows.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Mask/bos_gorget.rsi
+    sprite: _FT14/Clothing/Mask/bos_gorget.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Mask/bos_gorget.rsi
+    sprite: _FT14/Clothing/Mask/bos_gorget.rsi
     slots:
     - mask
   - type: Armor
@@ -202,9 +202,9 @@
   description: An insulating head cover intended to be worn underneath power armor.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Mask/bos_head_cover.rsi
+    sprite: _FT14/Clothing/Mask/bos_head_cover.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Mask/bos_head_cover.rsi
+    sprite: _FT14/Clothing/Mask/bos_head_cover.rsi
   - type: Tag
     tags:
     - HidesHair

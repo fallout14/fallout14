@@ -448,7 +448,7 @@
   description: "A magazine about folklore in the local area"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_astonishingtales
   - type: RandomMetadata
@@ -464,7 +464,7 @@
   description: "A training manual for the Chinese Army"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_chinesearmyspecops
   - type: RandomMetadata
@@ -480,7 +480,7 @@
   description: "A training manual for the Enclave"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_enclaveentrenchmentmanual
   - type: RandomMetadata
@@ -496,7 +496,7 @@
   description: "A Pre-War magazine for automotive enthusiasts"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_hotrodder
   - type: RandomMetadata
@@ -512,7 +512,7 @@
   description: "A magazine edition of Picket Fences, focusing on home design"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_picketfences
   - type: RandomMetadata
@@ -528,7 +528,7 @@
   description: "An issue of RobCo Fun, covering common pipboy games"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_robcofun
   - type: RandomMetadata
@@ -544,7 +544,7 @@
   description: "An issue of Scouts' Life, covering outdoor survival"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_scoutslife
   - type: RandomMetadata
@@ -560,7 +560,7 @@
   description: "An issue of TabooTattoos, with some unique designs"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_tabootattoos
   - type: RandomMetadata
@@ -576,7 +576,7 @@
   description: "An issue of Total Hack, focusing on controlling electronics"
   components:
   - type: Sprite
-    sprite: _Misfits/Objects/Misc/magazines.rsi
+    sprite: _FT14/Objects/Misc/magazines.rsi
     layers:
     - state: magazine_totalhack
   - type: RandomMetadata

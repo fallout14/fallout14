@@ -397,9 +397,9 @@
   description: A pre-war Enclave issue Mk2 combat armor. Heavier plating and a tighter weave than the standard suit.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_mk2_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_mk2_combat_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_mk2_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_mk2_combat_armor.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -444,9 +444,9 @@
   description: An updated suit of Enclave Combat Armor with advanced reinforced plating.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_advanced_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_advanced_combat_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_advanced_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_advanced_combat_armor.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -466,9 +466,9 @@
   description: A combat armor worn by Enclave Zulu Squad grunts. The Zulu Squad's entry-level trooper kit.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_grunt_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_grunt_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_grunt_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_grunt_armor.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -491,9 +491,9 @@
   description: A MK2 Combat Armor worn by Enclave Zulu Squad operators. Painted with Zulu Squad markings.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_combat_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_combat_armor.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -516,9 +516,9 @@
   description: An advanced combat armor worn by Enclave Zulu Squad operators. Painted with Zulu Squad markings.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_advanced_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_advanced_combat_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_zulu_advanced_combat_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/enclave_zulu_advanced_combat_armor.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -1519,9 +1519,9 @@
   description: A finely made suit of armor reverse-engineered by the Brotherhood using advanced pre-war schematics.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor_mk3.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor_mk3.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor_mk3.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor_mk3.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -1625,9 +1625,9 @@
   description: A standard suit of Brotherhood combat armor for general field use.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor.rsi
 
 - type: entity
   parent: N14ClothingOuterCombatArmorMK2
@@ -1636,9 +1636,9 @@
   description: A more complete version of standard Brotherhood combat armor, reinforced with extra armor on the extremities.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor_mk2.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor_mk2.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/OuterClothing/Armor/bos_armor_mk2.rsi
+    sprite: _FT14/Clothing/OuterClothing/Armor/bos_armor_mk2.rsi
 
 - type: entity
   parent: N14ClothingOuterCombatArmor

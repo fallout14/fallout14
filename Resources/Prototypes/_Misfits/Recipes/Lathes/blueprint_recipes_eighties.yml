@@ -297,6 +297,20 @@
     N14Silver: 500
     N14Gold: 300
 - type: latheRecipe
+  id: BlueprintIncineratorEighties
+  result: N14Incinerator
+  category: N14BlueprintEightiesWeaponsT5
+  requiresBlueprint: true
+  applyMaterialDiscount: false
+  availableFaction:
+  - Eighties
+  completetime: 20
+  materials:
+    Steel: 5000
+    Plastic: 1500
+    N14Silver: 1000
+    N14Gold: 1000
+- type: latheRecipe
   id: BlueprintChinaLakeEighties
   result: N14WeaponLauncherGrenade
   category: N14BlueprintEightiesWeaponsT5
@@ -318,6 +332,19 @@
   id: BlueprintEightiesAmmoBox10mm
   result: N14AmmoBox10mm
   category: N14BlueprintEightiesAmmoT1
+  requiresBlueprint: true
+  applyMaterialDiscount: false
+  availableFaction:
+  - Eighties
+  completetime: 4
+  materials:
+    Lead: 10
+    N14Brass: 5
+    N14Gunpowder: 5
+- type: latheRecipe
+  id: BlueprintEightiesFlamerAmmo
+  result: N14EnrichedFlamerFuel
+  category: N14BlueprintEightiesAmmoT4
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:

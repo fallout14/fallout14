@@ -297,8 +297,8 @@
     N14Silver: 500
     N14Gold: 300
 - type: latheRecipe
-  id: BlueprintIncineratorEighties
-  result: N14Incinerator
+  id: BlueprintChinaLakeEighties
+  result: N14WeaponLauncherGrenade
   category: N14BlueprintEightiesWeaponsT5
   requiresBlueprint: true
   applyMaterialDiscount: false
@@ -306,10 +306,10 @@
   - Eighties
   completetime: 20
   materials:
-    Steel: 5000
-    Plastic: 1500
-    N14Silver: 1000
-    N14Gold: 1000
+    Steel: 20000
+    Plastic: 2000
+    N14Silver: 2000
+    N14Gold: 2000
 
 
 # ammo
@@ -318,6 +318,7 @@
   id: BlueprintEightiesAmmoBox10mm
   result: N14AmmoBox10mm
   category: N14BlueprintEightiesAmmoT1
+<<<<<<< HEAD
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:
@@ -331,6 +332,8 @@
   id: BlueprintEightiesFlamerAmmo
   result: N14EnrichedFlamerFuel
   category: N14BlueprintEightiesAmmoT4
+=======
+>>>>>>> parent of 84a9ab162c (Modify lathe recipes for Eighties weapons and ammo)
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:

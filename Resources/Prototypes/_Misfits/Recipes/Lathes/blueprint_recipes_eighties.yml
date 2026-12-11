@@ -317,7 +317,7 @@
 - type: latheRecipe
   id: BlueprintEightiesAmmoBox10mm
   result: N14AmmoBox10mm
-  category: N14BlueprintEightiesAmmoT4
+  category: N14BlueprintEightiesAmmoT1
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:
@@ -330,7 +330,7 @@
 - type: latheRecipe
   id: BlueprintEightiesFlamerAmmo
   result: N14EnrichedFlamerFuel
-  category: N14BlueprintEightiesAmmoT1
+  category: N14BlueprintEightiesAmmoT4
   requiresBlueprint: true
   applyMaterialDiscount: false
   availableFaction:

@@ -590,7 +590,7 @@
   description: A lever-action rifle in .357 Magnum with worn brown furniture. The weapon of gunslingers and honest wastelanders. Holds twelve rounds in the tubular magazine and cycles fast enough to feel semi-automatic.
   components:
   - type: Clothing
-    sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/cowboyrepeater.rsi
+    sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/levercarbine.rsi
     quickEquip: false
     slots:
     - Back
@@ -708,7 +708,7 @@
   description: A semi-automatic carbine originally chambered in .30 caliber, rechambered to 10mm by NCR armorers. Lightweight and easy to handle. Popular with support units and civilians who can get their hands on it.
   components:
   - type: Clothing
-    sprite: _Nuclear14/Objects/Weapons/Guns/Rifles/m1carbine.rsi
+    sprite: _Nuclear14/Objects/Weapons/Guns/Snipers/varmint.rsi
     quickEquip: false
     slots:
     - Back

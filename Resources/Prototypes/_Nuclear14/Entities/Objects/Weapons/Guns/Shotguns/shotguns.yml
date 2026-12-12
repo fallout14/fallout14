@@ -700,7 +700,7 @@
   description: A military pump-action shotgun with a bayonet lug and slam-fire capability. Designed for close-quarters clearing. The slam-fire mode cycles fast enough to empty the tube in seconds.
   components:
   - type: Clothing
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/trench.rsi
+    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pump.rsi
     quickEquip: false
     slots:
     - Back

@@ -373,7 +373,7 @@
   equipment:
     jumpsuit: M14ClothingUniformRaider
     shoes: N14ClothingShoesRaider
-    head: ClothingMaskGasFire
+    mask: ClothingMaskGasFire
     outerClothing: M14ClothingOuterArmorKit
     belt: M14ClothingBeltRaider308RifleRope
     pocket1: N14RaiderStash
@@ -459,7 +459,7 @@
   equipment:
     jumpsuit: M14ClothingUniformRaider
     shoes: N14ClothingShoesRaider
-    head: ClothingMaskGasFire
+    mask: ClothingMaskGasFire
     outerClothing: M14ClothingOuterArmorKit
     belt: M14ClothingBeltRaider308MarkRifleRope
     pocket1: N14RaiderStash
@@ -546,7 +546,7 @@
   id: RaiderSkrimisher6Gear
   equipment:
     jumpsuit: M14ClothingUniformRaider
-    shoes: M14ClothingUniformRaider
+    shoes: N14ClothingShoesRaider
     mask: N14ClothingMaskRedMask
     outerClothing: N14ClothingOuterRaiderBadlands
     belt: M14ClothingBeltRaider12gShotgunRope
@@ -1836,7 +1836,7 @@
     mask: N14ClothingMaskBreather
     outerClothing: N14ClothingOuterCombatArmorChinese
     belt: M14ClothingBeltRaider308LongMagMilitary
-    back: N14ClothingBackpackDuffelSalvage
+    back: M14ClothingDuffelbagRandomFill
     pocket1: N14RaiderStash
 
 #MARK: Melee

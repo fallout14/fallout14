@@ -19,7 +19,7 @@
         200: Dead
     - type: SlowOnDamage
       speedModifierThresholds:
-        60: 0.95
+        80: 0.6
     #- type: Destructible #Misfits Change /Add: Drop bottle caps on death (1-7) #wassuy this do not work, please someone fixit
     - type: PassiveDamage
       allowedStates:

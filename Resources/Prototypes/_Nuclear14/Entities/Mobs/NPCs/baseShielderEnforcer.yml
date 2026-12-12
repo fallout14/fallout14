@@ -59,7 +59,7 @@
         NavPry: !type:Bool
           true
         NavSmash: !type:Bool
-          true
+          false
         VisionRadius: !type:Single #Wassuy added this so they detect you less
           10.5
         MeleeRange: !type:Single

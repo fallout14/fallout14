@@ -97,9 +97,6 @@
     priceMultiplier: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.95
-  - type: HideLayerClothing # Corvax-Change
-    slots:
-    - Hair
 
 - type: entity
   parent: ClothingHeadBase
@@ -118,9 +115,6 @@
     priceMultiplier: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.9
-  - type: HideLayerClothing # Corvax-Change
-    slots:
-    - Hair
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal
@@ -625,9 +619,6 @@
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/ncrcombathelmet.rsi
   - type: Clothing
     sprite: _Nuclear14/Clothing/Head/FalloutHelmets/ncrcombathelmet.rsi
-  - type: Tag
-    tags:
-    - HidesHair
 
 # midwest BoS
 - type: entity

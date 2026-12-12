@@ -97,6 +97,21 @@
       hideLayersOnEquip:
       - Hair
       - Snout
+    - type: IdleSound #Misfits Change
+    - type: SpamEmitSound #Misfits Change
+      minInterval: 10
+      maxInterval: 120
+      sound:
+        collection: M14RaiderIdle
+        params:
+          volume: -6
+          maxDistance: 7
+    - type: AggroSound
+      sound: #Misfits Change - separate aggro/alert vocalization on combat entry
+        collection: M14RaiderAlert
+        params:
+           volume: -3
+           maxDistance: 10
     - type: Sprite
       layers:
       - map: [ "enum.HumanoidVisualLayers.Chest" ]

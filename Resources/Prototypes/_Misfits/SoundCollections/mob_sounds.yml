@@ -386,6 +386,29 @@
     - /Audio/_Misfits/Mobs/Supermutant/death1.ogg
     - /Audio/_Misfits/Mobs/Supermutant/death2.ogg
 
-#Raiders sounds
+#Raiders sounds  #Wassuy adds
 
-#deleted to avoid copyrights
+# Raider ambient idle
+- type: soundCollection
+  id: M14RaiderIdle
+  files:
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle1.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle2.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle3.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle4.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle5.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle6.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle7.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle8.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newidle10.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_idle2.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_idle3.ogg
+# Raider alert/aggro sounds
+- type: soundCollection
+  id: M14RaiderAlert
+  files:
+    - /Audio/_Misfits/Mobs/Raider/raider_alert26.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_alert27.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_alert29.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_alert38.ogg
+    - /Audio/_Misfits/Mobs/Raider/raider_newalert1.ogg

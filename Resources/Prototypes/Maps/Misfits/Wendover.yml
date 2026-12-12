@@ -163,6 +163,9 @@
           EightiesRoadRash:  [ 4, 4 ] # recruit tier
           GreatKhan: [ 8, 8 ] # #Cythisiax Changed - 5 to 8 Great Khan slots
           ChiefKhan: [ 1, 1 ] # #Cythisiax Added - Khan leader
+          NewCanaanitePriest: [ 1, 1 ] # #Misfits NewCanaanFaction
+          NewCanaaniteCitizen: [ 4, 4 ] # #Misfits NewCanaanFaction
+          NewCanaaniteConvert: [ 2, 2 ] # #Misfits NewCanaanFaction
           FollowerVolunteer: [ 2, 2 ] # #Misfits Change - Followers job replaced by ranked hierarchy
           FollowerGuard: [ 2, 2 ]      # #Misfits Add - FOTA compound guards
           FollowerDoctor: [ 2, 2 ]   # #Misfits Add - Doctor rank slot

@@ -23,6 +23,7 @@
   - !type:AddComponentSpecial
     components:
     - type: BibleUser #Lets them heal with bibles
+    - type: BlessingCaster # #Misfits Add - priests can learn blessings from blessing books
     - type: NpcFactionMember # Forge-Add
       factions:
         - Townsfolk

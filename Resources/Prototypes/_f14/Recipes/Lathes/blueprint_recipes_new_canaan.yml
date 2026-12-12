@@ -1,0 +1,269 @@
+- type: latheRecipe
+  id: MisfitsBPNewCanaanBible
+  result: Bible
+  description: lathe-recipe-new-canaan-bible-desc
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Leather: 100
+    Paper: 30000
+    Thread: 100
+
+- type: latheItemIngredients
+  id: MisfitsBPNewCanaanBible
+  items:
+    Pen: 1
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanCrucifix
+  result: ClothingNeckCrucifix
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Silver: 100
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanCrucifixGold
+  result: ClothingNeckCrucifixGold
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Gold: 100
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanScapular
+  result: ClothingNeckScapular
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 500
+    Glass: 200
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanPriestRobes
+  result: MisfitsClothingOuterNewCanaanPriestRobes
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 2000
+    Thread: 500
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanNunRobe
+  result: ClothingOuterNunRobe
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 2000
+    Thread: 500
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanMagicCandles
+  result: MisfitsBoxCandleMagic
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Plastic: 100
+    ScrapElectronic: 100
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanUrn
+  result: Urn
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Glass: 200
+    Steel: 200
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanChaplainStole
+  result: ClothingNeckStoleChaplain
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 500
+    Thread: 300
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanChaplainHoodie
+  result: ClothingOuterHoodieChaplain
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 1200
+    Thread: 400
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanChaplainHood
+  result: ClothingHeadHatHoodChaplainHood
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 500
+    Thread: 200
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanMonasticRobeDark
+  result: ClothingUniformJumpsuitMonasticRobeDark
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 1800
+    Thread: 500
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanMonasticRobeLight
+  result: ClothingUniformJumpsuitMonasticRobeLight
+  category: MisfitsBlueprintNewCanaanReligious
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Cloth: 1800
+    Thread: 500
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanBookSuffering
+  result: MisfitsBlessingBookSuffering
+  description: lathe-recipe-new-canaan-book-suffering-desc
+  category: MisfitsBlueprintNewCanaanBlessings
+  completetime: 10
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Leather: 100
+    Paper: 10000
+    Thread: 100
+
+- type: latheItemIngredients
+  id: MisfitsBPNewCanaanBookSuffering
+  items:
+    ClothingNeckCrucifixGold: 1
+    N14HealingPowder: 1
+    N14SmellingSalts: 4
+    N14BerserkerPowder: 1
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanBookPurification
+  result: MisfitsBlessingBookPurification
+  description: lathe-recipe-new-canaan-book-purification-desc
+  category: MisfitsBlueprintNewCanaanBlessings
+  completetime: 10
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Leather: 100
+    Paper: 10000
+    Thread: 100
+
+- type: latheItemIngredients
+  id: MisfitsBPNewCanaanBookPurification
+  items:
+    ClothingNeckCrucifixGold: 1
+    N14FloraProduceWildXander: 2
+    N14FloraProduceWildCaveFungusRad: 4
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanBookSolomon
+  result: MisfitsBlessingBookSolomon
+  description: lathe-recipe-new-canaan-book-solomon-desc
+  category: MisfitsBlueprintNewCanaanBlessings
+  completetime: 10
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Leather: 100
+    Paper: 10000
+    Thread: 100
+
+- type: latheItemIngredients
+  id: MisfitsBPNewCanaanBookSolomon
+  items:
+    ClothingNeckCrucifixGold: 1
+    N14FloraProduceWildPinyonNuts: 4
+    N14FloraProduceWildMutfruit: 2
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanBookWatchman
+  result: MisfitsBlessingBookWatchman
+  description: lathe-recipe-new-canaan-book-watchman-desc
+  category: MisfitsBlueprintNewCanaanBlessings
+  completetime: 10
+  requiresBlueprint: true
+  availableFaction: # #Misfits NewCanaanFaction
+  - NewCanaan # #Misfits NewCanaanFaction
+  materials:
+    Leather: 100
+    Paper: 10000
+    Thread: 100
+    Silver: 100
+
+- type: latheItemIngredients
+  id: MisfitsBPNewCanaanBookWatchman
+  items:
+    ClothingNeckCrucifixGold: 1
+    N14FloraProduceWildCarrot: 4
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanShemaghMask
+  result: MisfitsClothingMaskNewCanaanShemagh
+  category: MisfitsBlueprintNewCanaan
+  completetime: 5
+  requiresBlueprint: true
+  availableFaction:
+  - Townsfolk
+  materials:
+    Cloth: 200
+    N14Silver: 100
+
+- type: latheRecipe
+  id: MisfitsBPNewCanaanHolster
+  result: MisfitsClothingBeltNewCanaanHolster
+  category: MisfitsBlueprintNewCanaan
+  completetime: 6
+  requiresBlueprint: true
+  availableFaction:
+  - Townsfolk
+  materials:
+    Leather: 3000
+    Thread: 800

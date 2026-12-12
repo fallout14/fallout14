@@ -48,6 +48,7 @@
           roster: Legion
           action: ActionOpenFactionRosterLegion
         - type: BibleUser #Lets them heal with bibles
+        - type: BlessingCaster # #Misfits Add - priests can learn blessings from blessing books
         - type: NpcFactionMember
           factions:
             - CaesarLegion

@@ -2503,7 +2503,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanLeatherVest
   result: MisfitsClothingOuterNewCanaanLeatherVest
-  category: N14BlueprintTownArmorT1
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
@@ -2518,7 +2518,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanShemagh
   result: MisfitsClothingNeckNewCanaanShemagh
-  category: N14BlueprintTownArmorT1
+  category: MisfitsBlueprintNewCanaan
   completetime: 5
   requiresBlueprint: true
   availableFaction:
@@ -2561,7 +2561,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanPoliceVest
   result: MisfitsClothingOuterNewCanaanPoliceVest
-  category: N14BlueprintTownArmorT2
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
@@ -2635,7 +2635,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_duster
   result: MisfitsClothingOuterNewCanaanDuster
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
@@ -2651,7 +2651,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_helm
   result: MisfitsClothingHeadHelmetNewCanaanRiot
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
@@ -2666,7 +2666,7 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_gasmask
   result: MisfitsClothingMaskGasNewCanaanRiot
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:

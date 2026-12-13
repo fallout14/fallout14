@@ -32,7 +32,7 @@ namespace Content.Client.Hands
 
         // #Misfits Add - Combo widget RSI with Harm/Disarm/Grab/Hug icons from Goob
         private static readonly ResPath ComboAttackRsi =
-            new ResPath("/Textures/_Misfits/Interface/Misc/intents.rsi");
+            new ResPath("/Textures/_FT14/Interface/Misc/intents.rsi");
 
         public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 

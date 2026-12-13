@@ -73,6 +73,8 @@ public static class ClientPackaging
             cancel: cancel);
 
         await RobustClientPackaging.WriteClientResources(contentDir, pass, cancel);
+        // FT14: merge the fork resource root (Content.FT14/Resources) into the same packaged Resources tree.
+        await RobustClientPackaging.WriteClientResources(Path.Combine(contentDir, "Content.FT14"), pass, cancel);
 
         inputPass.InjectFinished();
     }

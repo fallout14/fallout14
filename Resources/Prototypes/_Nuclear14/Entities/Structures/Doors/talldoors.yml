@@ -37,9 +37,9 @@
     openDrawDepth: Mobs
     # #Misfits Change: Use imported Fallout-style metal door audio for the tall N14 door set.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorairlock_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorairlock_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorairlock_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorairlock_close.ogg
     # #Misfits Change/Add: Deny sound played when access is refused; mirrors airlock denial feedback.
     denySound:
       path: /Audio/Machines/airlock_deny.ogg
@@ -153,9 +153,9 @@
   - type: Door
     # #Misfits Change: Grates and fence-style doors fit the imported chain-link gate audio better.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_close.ogg
 
 - type: entity
   parent: N14DoorMetalBlueWindowTall
@@ -171,9 +171,9 @@
   - type: Door
     # #Misfits Change: Grates and fence-style doors fit the imported chain-link gate audio better.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_close.ogg
 
 - type: entity
   parent: N14DoorMetalBlueWindowTall
@@ -189,9 +189,9 @@
   - type: Door
     # #Misfits Change: Fence gates use the imported chain-link gate audio.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_close.ogg
 
 - type: entity
   parent: N14DoorMetalBlueWindowTall
@@ -207,9 +207,9 @@
   - type: Door
     # #Misfits Change: Fence gates use the imported chain-link gate audio.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorchainlink_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorchainlink_close.ogg
 
 # Wooden
 - type: entity
@@ -227,9 +227,9 @@
   - type: Door
     # #Misfits Change: Wooden shack/store doors use the lighter storefront door audio set.
     openSound:
-      path: /Audio/_Misfits/N14/Machines/doorstore_open.ogg
+      path: /Audio/_FT14/N14/Machines/doorstore_open.ogg
     closeSound:
-      path: /Audio/_Misfits/N14/Machines/doorstore_close.ogg
+      path: /Audio/_FT14/N14/Machines/doorstore_close.ogg
   - type: Destructible
     thresholds:
     - trigger:

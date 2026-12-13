@@ -25,5 +25,5 @@
     intensity: 5
     tileBreakScale: 0
     # #Misfits Change: Use the imported Vertibird pass-in for the approach while leaving the existing gun run SFX in place.
-    approachSound: /Audio/_Misfits/N14/Vehicles/vertibird_start.ogg
+    approachSound: /Audio/_FT14/N14/Vehicles/vertibird_start.ogg
     fireSound: /Audio/_Nuclear14/Effects/a10_warthog_brrrt.ogg

@@ -67,7 +67,7 @@
   - type: RefillableSolution
     solution: fuel
   - type: AmbientSound
-    sound: /Audio/_Misfits/N14/Machines/gennie.ogg
+    sound: /Audio/_FT14/N14/Machines/gennie.ogg
     range: 3
     volume: -8
     enabled: false

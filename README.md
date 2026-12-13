@@ -75,8 +75,9 @@ If you'd rather work in an IDE, open `SpaceStation14.slnx` in Rider or Visual St
 - `Resources/Prototypes`: entities, items, recipes, jobs and the rest of the game data
 - `Resources/Textures`: sprites
 - `Resources/Maps`: maps
-- `_Misfits`, `_Nuclear14` and the other underscore folders: code and content from each fork we build on. Keep new work in folders
-  like these so merging from upstream stays painless. All future specific fallout14 content will go into an `_f14` relevant folder.
+- `Content.FT14`: all Fallout 14 code and content, including what came from Misfits. New work goes here so merging from upstream
+  stays painless.
+- `_Nuclear14` and the other underscore folders: code and content from each fork we build on
 
 ## License
 

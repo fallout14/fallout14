@@ -242,7 +242,7 @@
   description: A Cloak worn by acolytes during rituals.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/CaesarLegion/acolyterobes.rsi
+    sprite: _FT14/Clothing/CaesarLegion/acolyterobes.rsi
   - type: ToggleableClothing
     clothingPrototype: N14ClothingHeadAcolyteCloakHood
     requiredSlot: neck

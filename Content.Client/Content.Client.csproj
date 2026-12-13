@@ -34,6 +34,19 @@
       <DependentUpon>LobbyCharacterPanel.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
+  <!-- FT14 Begin: compile the fork client tree (Content.FT14/Client) into this assembly.
+       XAML resources are named after their on-disk path so XAML hot reload can match them;
+       every fork XAML file therefore declares x:Class. -->
+  <ItemGroup>
+    <Compile Include="..\Content.FT14\Client\**\*.cs" LinkBase="Content.FT14" />
+    <Compile Update="..\Content.FT14\Client\**\*.xaml.cs">
+      <DependentUpon>%(Filename)</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="..\Content.FT14\Client\**\*.xaml" LinkBase="Content.FT14"
+                      LogicalName="Content.FT14.Client.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)" />
+    <AdditionalFiles Include="..\Content.FT14\Client\**\*.xaml" LinkBase="Content.FT14" />
+  </ItemGroup>
+  <!-- FT14 End -->
   <Import Project="..\RobustToolbox\MSBuild\Robust.Properties.targets" />
   <Import Project="..\RobustToolbox\MSBuild\XamlIL.targets" />
   <!-- #Misfits Removed - WebView module deprecated upstream, all versions marked insecure on official Robust CDN -->

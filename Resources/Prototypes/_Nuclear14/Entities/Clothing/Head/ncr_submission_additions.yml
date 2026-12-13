@@ -82,6 +82,6 @@
   description: A standard-issue hat for NCR Commissars, with a wide brim and a tall crown.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/ncrcommissarhat.rsi
+    sprite: _FT14/Clothing/Head/ncrcommissarhat.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/ncrcommissarhat.rsi
+    sprite: _FT14/Clothing/Head/ncrcommissarhat.rsi

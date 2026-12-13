@@ -7,7 +7,7 @@
     sprite: /Textures/Effects/weather.rsi
     state: sandstorm_heavy
   sound:
-    path: /Audio/_Misfits/N14/Weather/sandstorm_loop.ogg
+    path: /Audio/_FT14/N14/Weather/sandstorm_loop.ogg
     params:
       loop: true
       volume: -6

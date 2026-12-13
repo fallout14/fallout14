@@ -103,7 +103,7 @@
     - Raw
   - type: Sprite
     scale: 1, 1
-    sprite: _Misfits/Objects/Consumable/Food/Meat/supermutant.rsi
+    sprite: _FT14/Objects/Consumable/Food/Meat/supermutant.rsi
     state: supermutantmeat-raw
   - type: SolutionContainerManager
     solutions:
@@ -1166,7 +1166,7 @@
     - Cutlet
   - type: Sprite
     scale: 1, 1
-    sprite: _Misfits/Objects/Consumable/Food/Meat/supermutant.rsi
+    sprite: _FT14/Objects/Consumable/Food/Meat/supermutant.rsi
     state: supermutantcutlet-raw
   - type: FlavorProfile # tastes meaty, and like people...
     flavors:
@@ -1435,7 +1435,7 @@
     - people
   - type: Sprite
     scale: 1, 1
-    sprite: _Misfits/Objects/Consumable/Food/Meat/supermutant.rsi
+    sprite: _FT14/Objects/Consumable/Food/Meat/supermutant.rsi
     state: supermutantcutlet-cooked
   - type: SolutionContainerManager
     solutions:
@@ -1464,7 +1464,7 @@
     - Cooked
   - type: Sprite
     scale: 1, 1
-    sprite: _Misfits/Objects/Consumable/Food/Meat/supermutant.rsi
+    sprite: _FT14/Objects/Consumable/Food/Meat/supermutant.rsi
     state: supermutantmeat-cooked
   - type: Construction
     graph: SupermutantMeatSteak

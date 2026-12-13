@@ -65,7 +65,7 @@
     - savory
     - corn
   - type: Sprite
-    sprite: _Misfits/Objects/Consumable/Food/Baked/misc.rsi
+    sprite: _FT14/Objects/Consumable/Food/Baked/misc.rsi
     state: muffin-corn
   - type: Tag
     tags:

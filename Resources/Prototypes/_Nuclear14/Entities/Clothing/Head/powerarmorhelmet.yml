@@ -75,7 +75,7 @@
   components:
   - type: Sprite
     netsync: false
-    sprite: _Misfits/Clothing/Head/PowerArmorHelmets/mutant_pa_helmet.rsi
+    sprite: _FT14/Clothing/Head/PowerArmorHelmets/mutant_pa_helmet.rsi
     layers:
     - state: icon
     - state: icon-unshaded
@@ -145,7 +145,7 @@
     - SuperMutantWearable
   # #Misfits Change - Enclave tactical HUD
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Enclave Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -169,7 +169,7 @@
   description: An old helmet used with T-45 Power Armor suits. The Brotherhood of Steel keeps a tactical map feed active inside the visor.
   components:
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -327,7 +327,7 @@
   description: An old helmet used with T-60 Power Armor suits, with a tactical map feed built into it. These helmets gazed down on hungry domestic protestors more than foreign enemy combatants.
   components:
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -416,7 +416,7 @@
     - HidesBeard
   # #Misfits Change - Enclave tactical HUD
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Enclave Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -460,7 +460,7 @@
     damageCoefficient: 0.85
   # #Misfits Change - Enclave tactical HUD
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Enclave Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -503,7 +503,7 @@
     damageCoefficient: 0.85
   # #Misfits Change - Enclave tactical HUD
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Enclave Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -578,7 +578,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -686,7 +686,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -709,7 +709,7 @@
   components:
   - type: Sprite
     netsync: false
-    sprite: _Misfits/Clothing/Head/PowerArmorHelmets/midwest_silver_helmet.rsi
+    sprite: _FT14/Clothing/Head/PowerArmorHelmets/midwest_silver_helmet.rsi
     layers:
     - state: icon
     - state: icon-unshaded
@@ -729,7 +729,7 @@
   - type: ExplosionResistance
     damageCoefficient: 0.85
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -776,7 +776,7 @@
     pulseTime: 2
     toggleAction: PulseThermalVision
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -806,7 +806,7 @@
       shader: unshaded
       map: [ "light" ]
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
@@ -840,7 +840,7 @@
     pulseTime: 2
     toggleAction: PulseThermalVision
   - type: WastelandMap
-    mapTexturePath: _Misfits/Maps/wendover_map.png
+    mapTexturePath: _FT14/Maps/wendover_map.png
     mapTitle: Brotherhood Tactical HUD
     # #Misfits Fix - Match the corrected Wendover AABB so helmet-linked tactical markers align with the map art.
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture

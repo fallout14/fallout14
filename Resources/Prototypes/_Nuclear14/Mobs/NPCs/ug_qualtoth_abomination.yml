@@ -17,7 +17,7 @@
     drawdepth: Mobs
     noRot: true
     # N14 TODO: Replace with dedicated abomination sprite.
-    sprite: _Misfits/Mobs/NPCs/ugqualtoth.rsi
+    sprite: _FT14/Mobs/NPCs/ugqualtoth.rsi
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: ugqualtoth

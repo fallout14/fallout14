@@ -44,9 +44,9 @@
   description: A jumpsuit worn by vault-tec management. Comfy and stylish!
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Uniforms/FalloutSuits/vaultmanagement.rsi
+    sprite: _FT14/Clothing/Uniforms/FalloutSuits/vaultmanagement.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Uniforms/FalloutSuits/vaultmanagement.rsi
+    sprite: _FT14/Clothing/Uniforms/FalloutSuits/vaultmanagement.rsi
 
 - type: entity
   parent: N14ClothingUniformBase

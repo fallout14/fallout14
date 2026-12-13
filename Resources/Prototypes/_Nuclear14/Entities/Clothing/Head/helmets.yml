@@ -211,9 +211,9 @@
   description: A helmet worn by members of the Brotherhood of Steel.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet.rsi
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal
@@ -222,9 +222,9 @@
   description: A helmet worn by Senior Knights of the Brotherhood of Steel.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_senior_knight_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_senior_knight_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_senior_knight_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_senior_knight_helmet.rsi
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal
@@ -244,9 +244,9 @@
   description: A helmet worn by Head Knights of the Brotherhood of Steel.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_head_knight_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_head_knight_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_head_knight_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_head_knight_helmet.rsi
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal
@@ -266,9 +266,9 @@
   description: An advanced Brotherhood of Steel combat helmet sporting additional face protection.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_mk2.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_mk2.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_mk2.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_mk2.rsi
 
 #MARK: Enclave
 # --- Enclave Security Helmet (White)---
@@ -279,9 +279,9 @@
   description: A white security helmet worn by Enclave guards.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_security_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_security_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_security_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_security_helmet.rsi
 
 # --- Enclave Pilot Helmet ---
 #- type: entity
@@ -327,9 +327,9 @@
   description: A pre-war Enclave issue combat helmet. Protects against most battlefield threats.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_combat_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_combat_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_combat_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_combat_helmet.rsi
 
 # --- Enclave Marine Helmet ---
 #- type: entity
@@ -375,9 +375,9 @@
   description: A combat helmet worn by Enclave Zulu Squad operators. Painted with Zulu Squad markings.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_zulu_combat_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_zulu_combat_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/FalloutHelmets/enclave_zulu_combat_helmet.rsi
+    sprite: _FT14/Clothing/Head/FalloutHelmets/enclave_zulu_combat_helmet.rsi
 
 #MARK: NCR
 - type: entity
@@ -676,9 +676,9 @@
   description: A sturdy yet practical helmet worn by scientifically minded scribes in service to the 509th Chapter.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_science_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_science_helmet.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_science_helmet.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_science_helmet.rsi
   - type: Armor
     modifiers:
       coefficients:
@@ -695,9 +695,9 @@
   description: An integrated helmet and gas-mask combo specially designed for the pilots of the 509th Chapter.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_lancer.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_lancer.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_lancer.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_lancer.rsi
   - type: Tag
     tags:
     - HidesHair
@@ -714,9 +714,9 @@
   description: A highly advanced combat helmet produced by the Brotherhood of Steel. Integrated eye protection allows the wearer to safely utilize welding equipment without the need for goggles or mask.
   components:
   - type: Sprite
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_mk3.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_mk3.rsi
   - type: Clothing
-    sprite: _Misfits/Clothing/Head/Helmets/bos_helmet_mk3.rsi
+    sprite: _FT14/Clothing/Head/Helmets/bos_helmet_mk3.rsi
   - type: Tag
     tags:
     - HidesHair

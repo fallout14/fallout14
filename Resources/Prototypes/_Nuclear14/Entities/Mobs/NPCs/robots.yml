@@ -619,7 +619,7 @@
             max: 25
       - !type:PlaySoundBehavior
         sound:
-          path: /Audio/_Misfits/Mobs/Handy/robo_death.ogg
+          path: /Audio/_FT14/Mobs/Handy/robo_death.ogg
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   # - type: GhostRole
@@ -1024,7 +1024,7 @@
             max: 25
       - !type:PlaySoundBehavior
         sound:
-          path: /Audio/_Misfits/Mobs/Eyebot/robo_death.ogg
+          path: /Audio/_FT14/Mobs/Eyebot/robo_death.ogg
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: AmbientSound

@@ -60,7 +60,7 @@
     availableModes:
       - FullAuto
     selectedMode: FullAuto
-    soundGunshot: /Audio/_Misfits/Mobs/Bloatfly/bloatfly_attack.ogg #Misfits Change
+    soundGunshot: /Audio/_FT14/Mobs/Bloatfly/bloatfly_attack.ogg #Misfits Change
     useKey: false
   - type: Butcherable
     spawned:

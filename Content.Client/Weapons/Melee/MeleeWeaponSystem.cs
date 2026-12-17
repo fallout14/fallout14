@@ -134,7 +134,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
                 if (_stateManager.CurrentState is GameplayStateBase screen)
                 {
-                    target = screen.GetClickedEntity(mousePos);
+                    target = GetClickedEntityExceptSelf(screen, mousePos, entity);
                 }
 
                 EntityManager.RaisePredictiveEvent(new DisarmAttackEvent(GetNetEntity(target), GetNetCoordinates(coordinates))
@@ -167,7 +167,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
             if (_stateManager.CurrentState is GameplayStateBase screen)
             {
-                target = screen.GetClickedEntity(mousePos);
+                target = GetClickedEntityExceptSelf(screen, mousePos, entity);
             }
 
             // Don't light-attack if interaction will be handling this instead
@@ -185,6 +185,21 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
                 LastRealTick = _lagComp.GetLastRealTick(),
             });
         }
+    }
+
+    /// <summary>
+    /// #Misfits Add - topmost clicked entity that isn't the attacker, so clicking your own sprite
+    /// attacks whatever is behind it (or misses) instead of hitting yourself.
+    /// </summary>
+    private static EntityUid? GetClickedEntityExceptSelf(GameplayStateBase screen, MapCoordinates mousePos, EntityUid user)
+    {
+        foreach (var clicked in screen.GetClickableEntities(mousePos))
+        {
+            if (clicked != user)
+                return clicked;
+        }
+
+        return null;
     }
 
     protected override bool InRange(EntityUid user, EntityUid target, float range, ICommonSession? session, GameTick? lastRealTick = null)

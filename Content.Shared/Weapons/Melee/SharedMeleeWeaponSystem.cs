@@ -167,6 +167,11 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
             return;
         }
 
+        // #Misfits Fix - a player clicking their own sprite must not hit themselves. Guarded here
+        // rather than in AttemptAttack so scripted self-attacks (e.g. genetics effects) still work.
+        if (msg.Target != null && GetEntity(msg.Target) == user)
+            return;
+
         AttemptAttack(user, weaponUid, weapon, msg, args.SenderSession);
     }
 

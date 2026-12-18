@@ -13943,3 +13943,32 @@ Entries:
   id: 6638
   time: '2026-12-15T21:11:56.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/144
+- author: JohnKieser
+  changes:
+    - type: Add
+      message: New doggy treat pouch loadout items that come with dog treats
+    - type: Add
+      message: dog treats lol. Each craftable via the microwave
+    - type: Fix
+      message: You can't wear equipment meant for another species anymore
+    - type: Add
+      message: >-
+        Pet Mirelurks given 180+ HP. They can use their crab claws to hold stuff
+        now. They're really bad at using guns
+    - type: Add
+      message: >-
+        Pet Centaurs have +120 HP. Spit is way more accurate now. They can also
+        hold 5 THINGS!!! and are only a bit worse at using guns
+    - type: Tweak
+      message: >-
+        dogs can equip masks, scarfs, backpacks, ID, and belts now. Dogs can
+        hold anything but guns in their mouths. They also have night vision
+    - type: Tweak
+      message: >-
+        Cats given night vision and can hold anything but melee weapons on their
+        mouths.
+    - type: Add
+      message: new vocals for cats and dogs
+  id: 6639
+  time: '2026-12-16T01:29:00.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/152

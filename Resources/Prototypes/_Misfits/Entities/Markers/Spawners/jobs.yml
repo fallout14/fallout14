@@ -1133,6 +1133,14 @@
 
 - type: entity
   parent: MisfitsSpawnPointEightiesBase
+  id: MisfitsSpawnPointEightiesPitChief
+  name: Eighties — Pit Chief
+  components:
+  - type: SpawnPoint
+    job_id: EightiesPitChief
+
+- type: entity
+  parent: MisfitsSpawnPointEightiesBase
   id: MisfitsSpawnPointEightiesTheBlock
   name: Eighties — The Block
   components:

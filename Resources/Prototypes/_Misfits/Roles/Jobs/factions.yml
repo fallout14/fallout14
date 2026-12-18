@@ -112,6 +112,7 @@
   color: "#226b00"  # US highway sign green
   uiCategory: MinorFaction
   roles:
+  - EightiesPitChief    # whitelist rep role, 1 slot
   - EightiesTheBlock    # leader, 1 slot
   - EightiesCylinders   # officer tier, 2 slots
   - EightiesPistons     # NCO tier, 3 slots

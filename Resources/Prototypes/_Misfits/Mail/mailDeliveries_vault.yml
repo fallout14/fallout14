@@ -76,3 +76,12 @@
       MailVaultSalvageMachete: 0.4
       MailVaultSalvageGloves: 0.6
       MailVaultSalvageRadX: 0.6
+    VaultManagement:
+      MailVaultOverseerNocturine: 0.2
+      MailVaultOverseerPlasmaRifle: 0.01
+      MailVaultDwellerPipboy: 0.05
+      MailVaultDoctorStimkit: 0.4
+      MailVaultDoctorCombatMedkit: 0.3
+      MailVaultEngineerWelder: 0.1
+      MailVaultEngineerJawsOfLife: 0.2
+      MailVaultEngineerPowerDrill: 0.1

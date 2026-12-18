@@ -67,6 +67,7 @@
       - Human
       - Ghoul
       - GhoulGlowing
+      - SuperMutant
     - !type:CharacterPlaytimeRequirement
       tracker: Wastelander
       min: 28800 # 8 hours

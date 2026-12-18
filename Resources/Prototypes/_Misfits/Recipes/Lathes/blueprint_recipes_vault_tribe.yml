@@ -1936,18 +1936,18 @@
     Thread: 10
 
 # --- Tribe Tier 4 Helmets (sacred / elder) ---
-- type: latheRecipe
-  id: N14BPTribeArmorHelmetEdlerSkullhelm
-  result: N14ClothingHeadHatEdlerSkullhelm
-  category: N14BlueprintTribeArmorT4
-  completetime: 10
-  requiresBlueprint: true
-  availableFaction:
-  - Tribe
-  materials:
-    Leather: 34
-    Steel: 1500
-    Thread: 10
+#- type: latheRecipe
+#  id: N14BPTribeArmorHelmetEdlerSkullhelm
+#  result: N14ClothingHeadHatEdlerSkullhelm
+#  category: N14BlueprintTribeArmorT4          moved to the elder and chiefs loadout
+#  completetime: 10
+#  requiresBlueprint: true
+#  availableFaction:
+# - Tribe
+#  materials:
+#    Leather: 34
+#    Steel: 1500
+#    Thread: 10
 
 #- type: latheRecipe
 #  id: N14BPTribeClothingHeadHatCombatHelmetMK2

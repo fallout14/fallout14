@@ -45,3 +45,15 @@
     state: Eighties_Keyfob
   - type: PresetIdCard
     job: EightiesTheBlock
+
+- type: entity
+  parent: N14IDCard
+  id: MisfitsEightiesIDCardHeadChief
+  name: 80's head ID card
+  description: The keys to a bonafide death machine, used to race for the glory of the Flagman back at the sacred race track. A name has been engraved along the side.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Identification.rsi
+    state: Eighties_Keyfob
+  - type: PresetIdCard
+    job: EightiesPitChief

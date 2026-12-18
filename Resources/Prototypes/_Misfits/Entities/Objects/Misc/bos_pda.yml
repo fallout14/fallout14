@@ -49,3 +49,11 @@
   components:
   - type: Pda
     id: N14IDBrotherhoodOfSteelHolotagArchivist
+
+- type: entity
+  parent: N14BasePipboy
+  id: N14Elder_PipBoy
+  suffix: Elder
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagElder

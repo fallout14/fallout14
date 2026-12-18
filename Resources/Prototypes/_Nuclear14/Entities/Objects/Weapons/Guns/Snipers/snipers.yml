@@ -1,6 +1,16 @@
 - type: entity
-  name: hunting rifle
   parent: BaseWeaponSniper
+  id: N14WeaponSniperBase
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Gun
+
+
+- type: entity
+  name: hunting rifle
+  parent: N14WeaponSniperBase
   id: N14WeaponSniperHunting
   description: A rugged bolt action rifle. Uses .308 ammo.
   components:
@@ -58,6 +68,7 @@
     whitelist:
       tags:
       - N14Cartridge308Rifle
+    proto: N14Cartridge308Rifle # #Cythisiax Fixed - had no ammo type of its own, so it used the base rifle's .30 cal and cycling turned .308 into .30 (issue 39)
   - type: StaticPrice
     price: 100
 - type: entity

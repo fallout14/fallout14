@@ -1293,6 +1293,7 @@
     - !type:CharacterJobRequirement
       jobs:
         # #Misfits Change - Great Khan restored alongside the Eighties department.
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1317,6 +1318,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1337,6 +1339,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1357,6 +1360,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1377,6 +1381,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1397,6 +1402,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1417,6 +1423,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1437,6 +1444,7 @@
       group: N14LoadoutHead
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1459,6 +1467,7 @@
       group: N14LoadoutUniform
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons
@@ -1479,6 +1488,7 @@
       group: N14LoadoutOuter
     - !type:CharacterJobRequirement
       jobs:
+        - EightiesPitChief
         - EightiesTheBlock
         - EightiesCylinders
         - EightiesPistons

@@ -18,6 +18,7 @@ job-name-chief-khan = Chief Khan
 # #Misfits Removed - Single-rank Eighties placeholder replaced by 5-rank department.
 # job-name-eighties = Eighties
 # #Misfits Add - Eighties 5-rank job names
+job-name-eighties-pit-chief = Pit Chief
 job-name-eighties-the-block = The Block
 job-name-eighties-cylinders = Cylinders
 job-name-eighties-pistons = Pistons
@@ -49,6 +50,7 @@ job-description-chief-khan = You are the Chief Khan. Lead the warband, speak for
 # #Misfits Removed - Single-rank Eighties description replaced by 5-rank entries below.
 # job-description-eighties = You are an Eighty of the Outlaws. Named after Interstate 80, your tribe thrives on raiding caravans and ambushing travelers along the old highway. Scavenge road signs for armor, set traps, and make the wasteland fear the asphalt.
 # #Misfits Add - Eighties 5-rank job descriptions
+job-description-eighties-pit-chief = You are the Pit Chief — The overboss of the 80s gang. The fate of the gang rests in your hands.
 job-description-eighties-the-block = You are The Block — the undisputed leader of the Eighties on this stretch of I-80. Every order flows from you. Every mile of asphalt belongs to you. Keep your crew sharp, your rivals scared, and your road clear.
 job-description-eighties-cylinders = You are Cylinders — the engine behind The Block's authority. Veterans of the highway, you execute orders, break resistance, and hold the gang together when the road gets rough.
 job-description-eighties-pistons = You are Pistons — the muscle that keeps the Eighties moving. You run raids, enforce the crew's territory, and answer to Cylinders. Steady hands and a steady trigger finger.

@@ -57,10 +57,10 @@
           true
         NavClimb: !type:Bool
           true
-        NavPry: !type:Bool
-          true
+        NavPry: !type:Bool  #Wassuy changes, could lead into people using them to raid bases, disabled
+          false
         NavSmash: !type:Bool
-          true
+          false
         VisionRadius: !type:Single #Wassuy added this so they detect you less
           10.5
         MeleeRange: !type:Single

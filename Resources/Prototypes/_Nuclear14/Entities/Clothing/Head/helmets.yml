@@ -97,6 +97,9 @@
     priceMultiplier: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.95
+  - type: HideLayerClothing # Corvax-Change
+    slots:
+    - Hair
 
 - type: entity
   parent: ClothingHeadBase
@@ -115,6 +118,9 @@
     priceMultiplier: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.9
+  - type: HideLayerClothing # Corvax-Change
+    slots:
+    - Hair
 
 - type: entity
   parent: N14ClothingHeadHatBaseHelmetMetal

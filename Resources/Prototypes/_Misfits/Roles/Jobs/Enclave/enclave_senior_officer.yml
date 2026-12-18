@@ -16,7 +16,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - senior officer faction timelock
       department: Enclave
       min: 72000 # 20 hours

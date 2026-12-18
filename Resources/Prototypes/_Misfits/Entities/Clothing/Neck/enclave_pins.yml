@@ -139,6 +139,67 @@
     paygrade: E-9
     max: 1 # #Cythisiax Added - only one wearer at a time per round
 
+# Vertibird Pilot ranks - WOs have no custom pins in the NCR. Will borrow LT and Captain pins until art is made
+- type: entity
+  parent: ClothingNeckPinEnclavePrivate
+  id: ClothingNeckPinEnclaveWarrantOfficer
+  name: enclave warrant officer rank pin
+  description: These brand new bars denote your beginnings into the blue sky as the Warrant Officer. They show you have finally entered the higher-echelon, but you still have to prove yourself, and listen to your officers.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    layers:
+    - state: secondlieutenant
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    clothingVisuals:
+      neck:
+      - state: silver-equipped
+  - type: FactionRank
+    name: Warrant Officer
+    prefix: WO1
+    paygrade: W-1
+
+- type: entity
+  parent: ClothingNeckPinEnclavePrivate
+  id: ClothingNeckPinEnclaveChiefWarrantOfficer2
+  name: enclave chief warrant officer 2 rank pin
+  description: These dulled bars denote you as a Chief Warrant Officer 2 for your land and country. Skilled in land and sky, you have technical capabilities far beyond those under you. You are finally becoming a notable asset.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    layers:
+    - state: firstlieutenant
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    clothingVisuals:
+      neck:
+      - state: silver-equipped
+  - type: FactionRank
+    name: Chief Warrant Officer 2
+    prefix: CW2
+    paygrade: W-2
+
+- type: entity
+  parent: ClothingNeckPinEnclavePrivate
+  id: ClothingNeckPinEnclaveChiefWarrantOfficer3
+  name: enclave chief warrant officer 3 rank pin
+  description: The bars on your pin denote you as the Chief Warrant Officer 3. You, alongside those that you assist, support and transport, are valuable assets under the watchful eyes of the officers. When they see you, they know you can get the job done. At any cost.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    layers:
+    - state: captain
+  - type: Clothing
+    sprite: _Nuclear14/Clothing/Neck/Misc/pins.rsi
+    clothingVisuals:
+      neck:
+      - state: silver-equipped
+  - type: FactionRank
+    name: Chief Warrant Officer 3
+    prefix: CW3
+    paygrade: W-3
+
 # Junior Officer ranks
 - type: entity
   parent: ClothingNeckPinEnclavePrivate

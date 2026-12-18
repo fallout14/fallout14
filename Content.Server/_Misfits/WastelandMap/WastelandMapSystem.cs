@@ -89,6 +89,7 @@ public sealed class WastelandMapSystem : EntitySystem
         "EnclaveCommander",
         "EnclaveSeniorOfficer",
         "EnclaveJuniorOfficer",
+        "EnclaveIntelOfficer",
         "EnclaveHeadScientist",
     ];
 

@@ -3,7 +3,7 @@
 
 - type: job
   id: EnclaveVertibirdPilot
-  tier: EnclaveNCO # #Cythisiax Added - tier row in the job lists
+  tier: EnclaveOfficer # #Cythisiax Added - tier row in the job lists
   setPreference: true
   jobWhitelistBypassesRoleTimers: true
   weight: 106
@@ -18,12 +18,11 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # longer than NCO as it's a 1 slot role
       department: Enclave
       min: 43200 # 12 hours
   startingGear: EnclaveVertibirdPilotGear
-  icon: "JobIconEnclaveNCO"
+  icon: "JobIconEnclaveWarrantOfficer"
   supervisors: job-supervisors-enclave-nco # Same as NCO
   alwaysUseSpawner: true
   accessGroups:
@@ -42,11 +41,10 @@
   # #Cythisiax Added - rank pins this job works up through, by hours played
   rank:
     pins:
-    - { pin: ClothingNeckPinEnclaveSergeant }
-    - { pin: ClothingNeckPinEnclaveStaffSergeant, hours: 20 }
-    - { pin: ClothingNeckPinEnclaveSFC, hours: 40 }
-    - { pin: ClothingNeckPinEnclaveMasterSergeant, hours: 60 }
-    - { pin: ClothingNeckPinEnclaveSergeantMajor, hours: 80 }
+
+    - { pin: ClothingNeckPinEnclaveWarrantOfficer }
+    - { pin: ClothingNeckPinEnclaveChiefWarrantOfficer2, hours: 20 }
+    - { pin: ClothingNeckPinEnclaveChiefWarrantOfficer3, hours: 40 }
 
 - type: startingGear
   id: EnclaveVertibirdPilotGear

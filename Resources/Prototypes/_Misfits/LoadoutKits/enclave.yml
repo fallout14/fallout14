@@ -10,6 +10,7 @@
     EnclaveEnlisted: 1
     EnclaveNCO: 4
     EnclaveVertibirdPilot: 4
+    EnclaveIntelOfficer: 9
     EnclaveJuniorOfficer: 9
     EnclaveSeniorOfficer: 11
     EnclaveCommander: 13
@@ -39,7 +40,7 @@
   parent: Default # #Cythisiax Edited - slots come from the Default kit
   sections:
   - name: Enclave armory
-    jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot, EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer]
+    jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot, EnclaveIntelOfficer, EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer]
     entries:
     - { id: N14WeaponLaserRifle, slot: Primary, tier: 1 } # AER-9
     - { id: N14WeaponLaserRifleWattz2000, slot: Primary, tier: 1 }
@@ -54,6 +55,8 @@
     - { id: N14WeaponLaserRifleAER15, slot: Primary, tier: 5 }
     - { id: N14WeaponPlasmaRifleUrban, slot: Primary, tier: 6 }
     - { id: N14WeaponPlasmaRifleAuto, slot: Primary, tier: 7 }
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 9, jobs: [EnclaveIntelOfficer] } # Combat Shotgun - ISO Specific
+    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 9, jobs: [EnclaveIntelOfficer] } # 308 Sniper - ISO Specific
     - { id: N14WeaponPlasmaMultiplas, slot: Primary, tier: 9 }
     - { id: N14WeaponPlasmaCaster, slot: Primary, tier: 14 }
     - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
@@ -72,6 +75,7 @@
     - { id: N14ClothingHeadHatEnclaveZuluCombatHelmet, slot: Helmet, tier: 3 }
     - { id: N14ClothingHeadHatEnclaveOfficer, slot: Helmet, tier: 9 }
     - { id: N14ClothingEyesGlassesPilot, slot: Eyes, tier: 1 }
+    - { id: MisfitsClothingEyesVaultNVGs, slot: Eyes, tier: 9, jobs: [EnclaveIntelOfficer] }
     - { id: N14ClothingMaskBreather, slot: Mask, tier: 1 }
     - { id: N14ClothingHeadsetEnclave, slot: Radio, tier: 1 }
     - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
@@ -91,9 +95,11 @@
     - { id: N14ClothingOuterPowerArmorAdvanced1, slot: Armor, tier: 4, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
     - { id: N14ClothingOuterPowerArmorAdvanced2, slot: Armor, tier: 4, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
     - { id: N14ClothingOuterPowerArmorAdvanced2Tesla, slot: Armor, tier: 7, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
-    - { id: N14ClothingOuterEnclaverOfficerCoat, slot: Armor, tier: 9, jobs: [EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer] }
+    - { id: N14ClothingOuterEnclaveISOArmorLight, slot: Armor, tier: 9, jobs: [EnclaveIntelOfficer] }
+    - { id: N14ClothingOuterEnclaverOfficerCoat, slot: Armor, tier: 9, jobs: [EnclaveIntelOfficer, EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer] }
     - { id: N14ClothingOuterPowerArmorAdvanced2HellfireMisfit, slot: Armor, tier: 15, jobs: [EnclaveReformer] }
     - { id: N14ClothingOuterPowerArmorAdvanced2Hellfire, slot: Armor, tier: 15, jobs: [EnclaveReformer] } # #Cythisiax Added - the other Hellfire look, same armor
+    - { id: M14ClothingNeckEnclavePonchoDark, slot: Neck, tier: 9 }
     - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
     - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
     - { id: ClothingBeltEnclave, slot: Belt, tier: 1 }

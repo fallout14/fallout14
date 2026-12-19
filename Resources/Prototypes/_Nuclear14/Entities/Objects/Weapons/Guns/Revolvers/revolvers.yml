@@ -10,7 +10,9 @@
   # - type: Craftable  # #Misfits Remove: Stalker14 crafting system
   - type: Tag
     tags:
+    - Sidearm # BaseWeaponRevolver's tag; holsters whitelist it
     - Gun
+
 - type: entity
   name: 9mm revolver
   parent: N14WeaponRevolverBase

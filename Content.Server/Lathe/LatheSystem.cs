@@ -1,3 +1,4 @@
+using Content.Shared._f14.Crafting; // #F14 Add - item ingredients
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -61,6 +62,7 @@ namespace Content.Server.Lathe
         [Dependency] private SharedSpecialSystem _special = default!;
         [Dependency] private SharedSolutionContainerSystem _solution = default!;
         [Dependency] private StackSystem _stack = default!;
+        [Dependency] private LatheItemIngredientSystem _itemIngredients = default!; // #F14 Add - item ingredients
         [Dependency] private TransformSystem _transform = default!;
 
         /// <summary>
@@ -242,6 +244,7 @@ namespace Content.Server.Lathe
                 if (!_materialStorage.TryConsumeAvailableMaterial(uid, mat, -adjustedAmount))
                     return false;
             }
+            _itemIngredients.TakeItems(uid, recipe); // #F14 Add - take the recipe's items from the workbench storage
             component.Queue.Add(recipe);
             component.QueueActors.Add(actor);
 
@@ -587,7 +590,13 @@ namespace Content.Server.Lathe
                                 }).Where(x => x != null)!);
 
                             Log.Warning($"LatheQueueRecipe: FAILED to queue {args.ID} for actor={args.Actor}. hasRecipe={hasRecipe}, canProduce={canProduce}, Missing={missing}");
-                            _popup.PopupEntity(Loc.GetString("lathe-blueprint-queue-failed"), uid, args.Actor);
+                            // #F14 Change - name the missing items instead of the generic failure, one popup only
+                            var missingItems = new Dictionary<EntProtoId, int>();
+                            var failMessage = _itemIngredients.HasItems(uid, recipe, 1, missingItems)
+                                ? Loc.GetString("lathe-blueprint-queue-failed")
+                                : Loc.GetString("lathe-item-ingredients-missing",
+                                    ("items", string.Join(", ", missingItems.Select(m => $"{_proto.Index(m.Key).Name} x{m.Value}"))));
+                            _popup.PopupEntity(failMessage, uid, args.Actor);
                         }
 
                         break;

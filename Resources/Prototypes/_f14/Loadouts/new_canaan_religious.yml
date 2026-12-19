@@ -1,0 +1,116 @@
+- type: loadout
+  id: MisfitsLoadoutNewCanaanCrucifix
+  category: Neck
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutNeck
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingNeckCrucifix
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanScapular
+  category: Neck
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutNeck
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingNeckScapular
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanChaplainStole
+  category: Neck
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutNeck
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingNeckStoleChaplain
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanPriestRobes
+  category: Outer
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutOuter
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - MisfitsClothingOuterNewCanaanPriestRobes
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanNunRobe
+  category: Outer
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutOuter
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingOuterNunRobe
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanChaplainHoodie
+  category: Outer
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutOuter
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingOuterHoodieChaplain
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanChaplainHood
+  category: Head
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutHead
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingHeadHatHoodChaplainHood
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanMonasticRobeDark
+  category: Uniform
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutUniform
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingUniformJumpsuitMonasticRobeDark
+
+- type: loadout
+  id: MisfitsLoadoutNewCanaanMonasticRobeLight
+  category: Uniform
+  cost: 0
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: N14LoadoutUniform
+  - !type:CharacterDepartmentRequirement
+    departments:
+    - NewCanaan
+  items:
+  - ClothingUniformJumpsuitMonasticRobeLight

@@ -494,7 +494,7 @@
   - !type:CharacterDepartmentRequirement # Forge-Change
     inverted: false
     departments:
-    - Townsfolk
+    - NewCanaan # #Misfits Change - New Canaan gear, was Townsfolk
   items:
   - MisfitsClothingOuterNewCanaanLeatherVest
 
@@ -510,7 +510,7 @@
   - !type:CharacterDepartmentRequirement # Forge-Change
     inverted: false
     departments:
-    - Townsfolk
+    - NewCanaan # #Misfits Change - New Canaan gear, was Townsfolk
   items:
   - MisfitsClothingOuterNewCanaanPoliceVest
 

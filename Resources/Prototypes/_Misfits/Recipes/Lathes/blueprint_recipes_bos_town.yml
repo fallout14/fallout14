@@ -2503,11 +2503,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanLeatherVest
   result: MisfitsClothingOuterNewCanaanLeatherVest
-  category: N14BlueprintTownArmorT1
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Steel: 500
     Cloth: 500
@@ -2518,11 +2518,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanShemagh
   result: MisfitsClothingNeckNewCanaanShemagh
-  category: N14BlueprintTownArmorT1
+  category: MisfitsBlueprintNewCanaan
   completetime: 5
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Cloth: 200
     N14Silver: 100
@@ -2561,11 +2561,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanPoliceVest
   result: MisfitsClothingOuterNewCanaanPoliceVest
-  category: N14BlueprintTownArmorT2
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Steel: 3000
     Cloth: 1500
@@ -2635,11 +2635,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_duster
   result: MisfitsClothingOuterNewCanaanDuster
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Steel: 8000
     Cloth: 6000
@@ -2651,11 +2651,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_helm
   result: MisfitsClothingHeadHelmetNewCanaanRiot
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Steel: 2000
     Cloth: 1000
@@ -2666,11 +2666,11 @@
 - type: latheRecipe
   id: MisfitsBPNewCanaanRiot_gasmask
   result: MisfitsClothingMaskGasNewCanaanRiot
-  category: N14BlueprintTownArmorT4
+  category: MisfitsBlueprintNewCanaan
   completetime: 10
   requiresBlueprint: true
   availableFaction:
-  - Townsfolk
+  - NewCanaan # #Misfits Change - New Canaan only, was Townsfolk
   materials:
     Steel: 1000
     Circuitry: 100

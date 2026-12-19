@@ -66,6 +66,10 @@ namespace Content.Shared.Research.Prototypes
         [DataField]
         public bool ApplyMaterialDiscount = true;
 
+        // #F14 Add - items (not materials) the recipe also takes from the workbench storage, e.g. herbs for blessing books
+        [DataField]
+        public Dictionary<EntProtoId, int> Items = new();
+
         /// <summary>
         /// A category used for visually sorting lathe recipes in the UI.
         /// </summary>

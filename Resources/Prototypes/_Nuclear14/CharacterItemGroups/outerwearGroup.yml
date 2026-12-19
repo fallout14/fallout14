@@ -153,3 +153,10 @@
       id: MisfitsLoadoutOuterWhiteLegsArmor
     - type: loadout
       id: MisfitsClothingOuterNewCanaanPoliceVest
+    # #Misfits Add - New Canaan religious clothing
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanPriestRobes
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanNunRobe
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanChaplainHoodie

@@ -205,3 +205,8 @@
       id: MisfitsLoadoutUniformWhiteLegsUniform
     - type: loadout # Misfits
       id: MisfitsLoadoutUniformHospitaller
+    # #Misfits Add - New Canaan religious clothing
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanMonasticRobeDark
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanMonasticRobeLight

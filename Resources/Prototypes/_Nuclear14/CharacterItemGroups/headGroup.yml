@@ -165,3 +165,6 @@
       id: MisfitsLoadoutHeadKhanFurHelmet
     - type: loadout
       id: MisfitsLoadoutHeadKhanFullHelmet
+    # #Misfits Add - New Canaan religious clothing
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanChaplainHood

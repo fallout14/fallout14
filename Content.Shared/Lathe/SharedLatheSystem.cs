@@ -1,3 +1,4 @@
+using Content.Shared._f14.Crafting; // #F14 Add - item ingredients
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.Emag.Systems;
@@ -20,6 +21,7 @@ public abstract class SharedLatheSystem : EntitySystem
     // bench's Storage container, not only the internal MaterialStorage pool.
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedMaterialStorageSystem _materialStorage = default!;
+    [Dependency] private readonly LatheItemIngredientSystem _itemIngredients = default!; // #F14 Add - item ingredients
 
     private readonly Dictionary<string, List<LatheRecipePrototype>> _inverseRecipeDictionary = new();
 
@@ -63,7 +65,7 @@ public abstract class SharedLatheSystem : EntitySystem
             if (_materialStorage.GetAvailableMaterialAmount(uid, material) < adjustedAmount * amount)
                 return false;
         }
-        return true;
+        return _itemIngredients.HasItems(uid, recipe, amount); // #F14 Add - item ingredients must be in the workbench storage
     }
 
     /// <summary>
@@ -95,7 +97,7 @@ public abstract class SharedLatheSystem : EntitySystem
             if (_materialStorage.GetAvailableMaterialAmount(uid, material) < adjustedAmount * amount)
                 return false;
         }
-        return true;
+        return _itemIngredients.HasItems(uid, recipe, amount); // #F14 Add - item ingredients must be in the workbench storage
     }
 
     public bool CanProduce(EntityUid uid, LatheRecipePrototype recipe, int amount, Dictionary<ProtoId<MaterialPrototype>, int> availableMaterials, float materialUseMultiplier, LatheComponent? component = null)
@@ -112,7 +114,7 @@ public abstract class SharedLatheSystem : EntitySystem
             if (available < adjustedAmount * amount)
                 return false;
         }
-        return true;
+        return _itemIngredients.HasItems(uid, recipe, amount); // #F14 Add - item ingredients must be in the workbench storage
     }
 
     private void OnEmagged(EntityUid uid, EmagLatheRecipesComponent component, ref GotEmaggedEvent args)

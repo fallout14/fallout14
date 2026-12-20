@@ -212,6 +212,10 @@
   id: N14WeaponPistol45Colt
   description: A rugged handgun chambered in .45.
   components:
+  - type: Tag
+    tags:
+    - Gun
+    - MisfitsPistol45
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/colt.rsi
     layers:
@@ -610,6 +614,7 @@
     tags:
     - Sidearm
     - Gun
+    - MisfitsPistol45
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Pistols/m1911.rsi
     layers:

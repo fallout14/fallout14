@@ -1,0 +1,10 @@
+- type: entity
+  parent: BoxCandle
+  id: MisfitsBoxCandleMagic
+  name: magic candle box
+  description: Three candles that never burn out.
+  components:
+  - type: StorageFill
+    contents:
+    - id: CandleInfinite
+      amount: 3

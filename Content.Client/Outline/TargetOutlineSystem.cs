@@ -1,10 +1,12 @@
 using System.Numerics;
+using Content.Client.Gameplay; // #F14 Fix - hovered entity lookup
 using Content.Shared.Interaction;
 using Content.Shared.Whitelist;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
+using Robust.Client.State; // #F14 Fix - hovered entity lookup
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -23,6 +25,7 @@ public sealed class TargetOutlineSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private readonly IStateManager _stateManager = default!; // #F14 Fix - hovered entity lookup
 
     private bool _enabled = false;
 
@@ -121,9 +124,14 @@ public sealed class TargetOutlineSystem : EntitySystem
 
         // find possible targets on screen
         // TODO: Duplicated in SpriteSystem and DragDropSystem. Should probably be cached somewhere for a frame?
-        var mousePos = _eyeManager.PixelToMap(_inputManager.MouseScreenPosition).Position;
+        var mouseMap = _eyeManager.PixelToMap(_inputManager.MouseScreenPosition); // #F14 Fix - kept for the hovered entity lookup
+        var mousePos = mouseMap.Position;
         var bounds = new Box2(mousePos - LookupVector, mousePos + LookupVector);
         var pvsEntities = _lookup.GetEntitiesIntersecting(_eyeManager.CurrentMap, bounds, LookupFlags.Approximate | LookupFlags.Static);
+        // #F14 Fix - mobs are not static, so people never got outlined. Add only the entity under the cursor,
+        // the one a click actually targets, so a single-target action never outlines several people.
+        if (_stateManager.CurrentState is GameplayStateBase screen && screen.GetClickedEntity(mouseMap) is { } hovered)
+            pvsEntities.Add(hovered);
         var spriteQuery = GetEntityQuery<SpriteComponent>();
 
         foreach (var entity in pvsEntities)

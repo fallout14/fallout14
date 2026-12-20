@@ -127,3 +127,6 @@
 
 - type: Tag
   id: Gun
+
+- type: Tag
+  id: MisfitsPistol45

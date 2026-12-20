@@ -613,6 +613,22 @@
   - type: Construction
     graph: N14WorkbenchMetal
     node: WorkbenchMetal
+  # #Misfits Add - storage so the workbench can hold blueprints and recipe item ingredients
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+      enum.LatheUiKey.Key:
+        type: LatheBoundUserInterface
+  - type: Storage
+    craft: true
+    maxItemSize: Ginormous
+    grid:
+    - 0,0,12,9
+  # #Misfits Add end
   - type: MaterialStorage
     whitelist:
       tags:

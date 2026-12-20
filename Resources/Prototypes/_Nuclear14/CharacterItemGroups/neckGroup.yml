@@ -79,3 +79,10 @@
       id: MisfitsNeckTownNewCanaanShemagh
     - type: loadout # Misfits
       id: MisfitsNeckHospitallerShemagh
+    # #Misfits Add - New Canaan religious clothing
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanCrucifix
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanScapular
+    - type: loadout
+      id: MisfitsLoadoutNewCanaanChaplainStole

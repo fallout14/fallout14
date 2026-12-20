@@ -13972,3 +13972,12 @@ Entries:
   id: 6639
   time: '2026-12-16T01:29:00.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/152
+- author: JohnKieser
+  changes:
+    - type: Tweak
+      message: Bleed damage is less extreme now
+    - type: Tweak
+      message: '.25-> .35 bleed per 1 point of slash '
+  id: 6640
+  time: '2026-12-20T17:42:38.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/211

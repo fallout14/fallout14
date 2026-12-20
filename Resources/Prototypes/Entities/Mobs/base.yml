@@ -242,12 +242,11 @@
   - type: Bloodstream
     bloodlossDamage:
       types:
-        Bloodloss: 1.5 # bloodloss damage was very negligible, this is intended to fix it.
+        Bloodloss: 0.5
     bloodlossHealDamage:
       types:
-        Bloodloss: -0.25
-    bloodRefreshAmount: 0.5
-    bloodRegenerationHunger: 1
-    bloodRegenerationThirst: 1.5
+        Bloodloss: -1.5
+    bloodRefreshAmount: 1.5
+    bloodRegenerationHunger: .9
+    bloodRegenerationThirst: 1.25
     bleedReductionAmount: 0.4
-    maxBleedAmount: 8.0
